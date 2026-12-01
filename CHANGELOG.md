@@ -11,9 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Oxygen-supply caches in ruins can now hold Nerospace's Pathfinder Suit helmet and boots. The older
-  oxygen-suit pieces and the radiation lining can still turn up, so nothing changes for worlds on an
-  older Nerospace, and none of these appear when Nerospace is not installed.
+- Oxygen-supply caches in ruins now hold Nerospace's Pathfinder Suit helmet and boots in place of the
+  old oxygen-suit pieces, at the same odds as before. The radiation lining can still turn up. With a
+  Nerospace older than 2.7.0 these caches give no suit pieces, and none of these appear when Nerospace
+  is not installed.
 
 ## [0.8.0] - 2026-11-27
 
