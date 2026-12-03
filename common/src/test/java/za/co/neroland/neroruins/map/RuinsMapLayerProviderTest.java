@@ -31,7 +31,7 @@ import za.co.neroland.neroruins.expedition.RelicPassives;
 /**
  * The ruins layer shows only the viewer's own discovered hubs: Core's conformance fixture with two viewers, a
  * third player's records, an absent dimension and far bounds, plus the claimed state and the omissions.
- * NeroRuins has no link module, so there is no map-versus-link parity test.
+ * The link module sends no positions (see link/RuinsLinkTest), so there is no map-versus-link parity test.
  */
 class RuinsMapLayerProviderTest {
     private static final String OVERWORLD_ID = "minecraft:overworld";

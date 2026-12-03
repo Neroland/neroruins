@@ -68,5 +68,10 @@ public final class NeroRuinsCommon {
 
         // 8. Map layers for a Neroland map consumer (Core map API): the viewer's own discovered ruins only.
         za.co.neroland.neroruins.map.RuinsMapLayers.register();
+
+        // 9. NeroLink module (Core link API), LAST: the requester's own archive, expeditions, vault counts and
+        //    milestones plus a static catalogue. Snapshot only, no coordinates; registration swallows its own
+        //    failures so a link problem never reaches gameplay.
+        za.co.neroland.neroruins.link.RuinsLinkModule.init();
     }
 }

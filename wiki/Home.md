@@ -49,13 +49,14 @@ layout, room choices and satellites vary between worlds but are fixed for a give
 - [Expedition tools](Expedition-Tools.md) — the Expedition Map, Survey Scanner and Surveyor's Compass.
 - [Data shards and the archive](Data-Shards.md) — logs, terminals and the Codex.
 - [Expedition Notes](Expedition-Notes.md) — progression milestones and the quest chapter.
+- [NeroLink](NeroLink.md) — your own NeroRuins progress in the NeroLink companion app.
 - [Commands](Commands.md) · [Configuration](Configuration.md) · [Privacy](Privacy.md)
 
 ## Not yet included
 
 Per-world decay for most families, NeroAgriculture planters in colony farms, named cemetery markers, an
 Ark cryopod block, uses for the Reach Thermal Core and Rootglass Vessel beyond their held effects, an admin
-placement command, the NeroLink link module and companion-app pages.
+placement command and companion-app pages.
 
 ## Error reporting
 

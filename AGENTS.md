@@ -7,15 +7,19 @@
 ## The mod
 
 - **NeroRuins** — part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
-  This repository is currently a **multiloader skeleton** (no gameplay content yet); add
-  shared content under `common/` and wire it through each loader entry point.
+  It ships six ruin families, puzzles, guardians, vaults, the data-log archive and expedition tools
+  (see `README.md` and `wiki/`); add shared content under `common/` and wire it through each loader entry point.
+- **NeroLink link module** (`common/.../link/`, `USING-NEROLINK.md`): snapshot only, schema 1, registered LAST in
+  `NeroRuinsCommon.init()` and swallowing its own failures. Every player section reads only the requester's own
+  rows through `RuinsLinkSource`; never a coordinate (not even the requester's own), a UUID, a name or another
+  player's records. It stores nothing; bump `RuinsLinkModule.SCHEMA_VERSION` on any section shape change.
 - **Progression seams already exist** (`common/.../progression/`): structure code reports milestones
   through `RuinMilestones` (record gates + the `neroruins:vault_claimed` channel, scope = structure
   type, never coordinates); `QuestHooks` handles the quest pack's `mod_hook` rewards. The NeroQuests
   pack under `data/neroruins/neroquests/` is inert data — **never add a dependency on NeroQuests**.
 - Mod id: **`neroruins`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroruins`. Author: **Neroland**.
-- Version: **0.4.1-alpha.1**.
+- Version: **0.9.0** (`mod_version` in `gradle.properties` is the source of truth).
 - **Development and runtime acceptance target: MC 26.3** on all three loaders.
 - Targets **MC 1.20 through 26.3** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5), and
   Fabric** → **54 cells**, the same matrix as Neroland Core. **Java 17** for 1.20-1.20.4, **Java 21** for
