@@ -20,6 +20,9 @@ ruin type only — never who or where.
 
 With a Neroland map mod installed, your discovered ruins (and which you claimed a vault at) also appear on your own map only.
 
+With the NeroLink bridge installed, the companion app shows your own archive, expeditions, vault counts and
+milestones, without any coordinates and to you only. It stores nothing new. See [NeroLink](NeroLink.md).
+
 ## Your rights
 
 - **See your data:** `/neroruins privacy export` writes your archive, read times, vault claims, held rewards

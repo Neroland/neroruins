@@ -81,6 +81,14 @@ Expedition Record, their recovery backups and the export file, together with the
 participating Neroland mods; if any part cannot be erased, Core reports the erasure as incomplete so it
 can be retried.
 
+**NeroLink link module.** When the NeroLink bridge mod is installed, NeroRuins' `neroruins` link module lets the
+companion app read the requesting player's own archive (log IDs, first-read times, chapter progress), Expedition
+Record (structure type, family, size class, world, first-entry time), vault claim and held-reward **counts** per
+world, and which NeroRuins record gates they have opened, plus static catalogue data. It sends **no coordinates**
+(not even the player's own), no UUID or name, no held items, and nothing about any other player. It is read-only,
+publishes no events or notifications and stores nothing of its own, so erasure and export of the stores above
+cover it.
+
 Neroland Core's `/neroland data exportme` (Core 1.20.1 or later) includes the same records under
 `neroruins`, without the player's UUID. It is read from the saved stores, so it also works for a player
 who is offline, and is handed to the requester only: it is never logged and never written to disk.

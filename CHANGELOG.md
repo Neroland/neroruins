@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0]
+
+### Added
+
+- A NeroLink link module (`neroruins`, schema 1). With the NeroLink bridge installed, the companion app can show a
+  player their own data-log archive and Codex progress, the ruins they have entered, how many vaults they have
+  claimed and how many held rewards wait for them (per world), and which NeroRuins milestones they have reached,
+  plus a catalogue of ruin families, sizes, loot tiers and Codex chapters. It is read-only, sends no coordinates
+  and nothing about other players, and stores nothing new. See the wiki's NeroLink page and `USING-NEROLINK.md`.
+
 ## [0.8.3] - 2026-12-02
 
 ### Changed

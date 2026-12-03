@@ -22,6 +22,8 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
   optional sibling-mod entries (`neroruins:mod_loaded`) and nine relics (`neroruins:relic_chance`).
 - The data-log archive and Codex, the Expedition Record, Expedition Map and Survey Scanner.
 - Operator commands `/neroruins gallery [family]` and `/neroruins bench <structure> [samples]`.
+- A read-only NeroLink link module (`link/`, [USING-NEROLINK.md](USING-NEROLINK.md)): the requester's own
+  archive, expeditions, vault counts and milestones, with no coordinates.
 
 ## Build targets
 
