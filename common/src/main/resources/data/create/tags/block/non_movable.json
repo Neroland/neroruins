@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "neroruins:vault_cache",
+    "neroruins:sealed_door",
+    "neroruins:glyph_lock",
+    "neroruins:glyph_clue",
+    "neroruins:conduit",
+    "neroruins:conduit_source",
+    "neroruins:conduit_lock",
+    "neroruins:resonance_pylon",
+    "neroruins:resonance_clue",
+    "neroruins:card_reader",
+    "neroruins:relic_socket",
+    "neroruins:ballast_plate",
+    "neroruins:ruin_spawner",
+    "neroruins:reinforced_survey_hull",
+    "neroruins:reinforced_rusted_survey_hull",
+    "neroruins:reinforced_latticework",
+    "neroruins:reinforced_lattice_floor"
+  ]
+}

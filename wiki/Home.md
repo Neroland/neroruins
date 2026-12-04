@@ -18,7 +18,7 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 - **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2 or
   26.3 on NeoForge, Forge or Fabric.
-- **Neroland Core 1.24.0 or later** (below 2.0), on the same loader and
+- **Neroland Core 1.26.4 or later** (below 2.0), on the same loader and
   Minecraft release.
 - **Nerospace** (optional, but needed for most ruins): every family except the Earth bunker generates on
   Nerospace's moons and planets, and the Halcyon Ark generates in its station dimension. Without
@@ -49,6 +49,8 @@ layout, room choices and satellites vary between worlds but are fixed for a give
 - [Expedition tools](Expedition-Tools.md) — the Expedition Map, Survey Scanner and Surveyor's Compass.
 - [Data shards and the archive](Data-Shards.md) — logs, terminals and the Codex.
 - [Expedition Notes](Expedition-Notes.md) — progression milestones and the quest chapter.
+- [Create compatibility](Create-Compatibility.md) — the ruin blocks a Create contraption leaves in place;
+  loads only when Create is installed.
 - [NeroLink](NeroLink.md) — your own NeroRuins progress in the NeroLink companion app.
 - [Commands](Commands.md) · [Configuration](Configuration.md) · [Privacy](Privacy.md)
 
