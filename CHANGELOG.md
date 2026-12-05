@@ -5,10 +5,20 @@ All notable changes to **NeroRuins** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.10.0] - 2026-12-05
 
 ### Added
 
+- **Ruin rooms on the map.** A new map layer, `neroruins:rooms` (Neroland Core 1.27.0 map API): for each ruin in the
+  viewer's own Expedition Record that still holds its position, one area per room (structure piece) with the room's
+  height band, so a map such as NeroMaps 1.0.0 can show the ruin floor by floor. Room shapes come from structure data
+  the server already holds for loaded chunks and are remembered in memory until the server stops; nothing is loaded
+  or generated for the map, nothing new is stored, and nobody else's expeditions are used.
+- **Chart fragments in vaults (with NeroMaps).** When NeroMaps is installed, a vault claim may also hold one
+  `neromaps:chart_fragment` (`loot.chartFragmentChance`, default 0.25, 0 turns it off). Three fragments make a chart
+  to another NeroRuins complex this world has already generated, of the same size or one size up, marked
+  "Charted ruin". The same vault always gives the same piece. Fragments name no player, and NeroRuins still does not
+  depend on NeroMaps.
 - **Create compatibility (optional, data only).** The Vault Cache, every puzzle fixture (Sealed Door, Glyph Lock,
   Glyph Clue, Conduit, Conduit Source, Conduit Lock, Resonance Pylon, Tuning Crystal, Card Reader, Relic Socket,
   Ballast Plate), the Ruin Spawner and the four reinforced shell blocks are tagged `create:non_movable`, so a
@@ -18,7 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Neroland Core 1.26.4 is the compiled version.
+- Neroland Core 1.27.0 is the compiled version (its map API carries the rooms' height bands).
 - Loader patch updates: NeoForge 21.1.268 (1.21.1), 26.1.2.130, 26.2.0.95 and 26.3.0.119; Forge 66.1.9 (26.3); Fabric API 0.92.13 (1.20.1), 0.116.19 (1.21.1), 0.141.7 (1.21.11), 0.155.4 (26.1.2),
   0.161.1 (26.2) and 0.169.0 (26.3).
 

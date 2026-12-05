@@ -4,7 +4,10 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.Level;
 import za.co.neroland.nerolandcore.map.MapViewer;
 import za.co.neroland.neroruins.config.NeroRuinsConfig;
 import za.co.neroland.neroruins.data.ClaimLedger;
@@ -29,6 +32,12 @@ interface RuinsMapSource {
      */
     Optional<RelicPassives.CompassReading> compass(MapViewer viewer);
 
+    /**
+     * The rooms of the ruin whose hub is at {@code hub} in {@code dimension}. Asked only for hubs from the viewer's
+     * own {@link #discoveries}; answered from structure data the server already holds, never by loading a chunk.
+     */
+    List<RoomPlans.Room> rooms(MapViewer viewer, ResourceKey<Level> dimension, ExpeditionRecord.Hub hub);
+
     RuinsMapSource SERVER = new RuinsMapSource() {
         @Override
         public Optional<RelicPassives.CompassReading> compass(MapViewer viewer) {
@@ -44,6 +53,14 @@ interface RuinsMapSource {
             // hourly sweep has dropped the ones already stored.
             if (server == null || !NeroRuinsConfig.RECORD_POSITIONS.get()) return List.of();
             return ExpeditionRecord.get(server).export(viewer.id());
+        }
+
+        @Override
+        public List<RoomPlans.Room> rooms(MapViewer viewer, ResourceKey<Level> dimension, ExpeditionRecord.Hub hub) {
+            MinecraftServer server = viewer.server();
+            if (server == null) return List.of();
+            ServerLevel level = server.getLevel(dimension);
+            return level == null ? List.of() : RuinRooms.of(level, hub);
         }
 
         @Override

@@ -441,5 +441,7 @@
   "map.layer.neroruins.ruins": "Ruins",
   "map.neroruins.ruin.claimed": "Vault claimed",
   "map.layer.neroruins.expedition_target": "Expedition bearing",
-  "map.neroruins.expedition_target": "Surveyor's Compass bearing"
+  "map.neroruins.expedition_target": "Surveyor's Compass bearing",
+  "map.layer.neroruins.rooms": "Ruin rooms",
+  "chart.neroruins.ruin": "Charted ruin"
 }

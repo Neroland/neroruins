@@ -47,6 +47,10 @@ public final class NeroRuinsConfig {
             "worldgen.bunker.enabled", true, true, "Generate bunkers.");
     public static final ConfigValue<Double> RELIC_RARITY = SCHEMA.doubleRange(
             "loot.relicRarity", 1.0, 0.25, 4.0, true, "Multiplier for relic drop chances.");
+    public static final ConfigValue<Double> CHART_FRAGMENT_CHANCE = SCHEMA.doubleRange(
+            "loot.chartFragmentChance", 0.25, 0.0, 1.0, true,
+            "Chance that a vault claim also holds one NeroMaps chart fragment to another known ruin (only with "
+                    + "NeroMaps installed); 0 disables.");
     public static final ConfigValue<Boolean> VAULTS_ENABLED = SCHEMA.bool(
             "vaults.enabled", true, true, "Enable vault interactions.");
     public static final ConfigValue<String> VAULT_MODE = SCHEMA.string(

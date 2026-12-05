@@ -22,4 +22,9 @@ farther for rarer ruins); satellites do not register, only hubs. Survey Scanners
 The chapter-one relic. While held, it points toward the nearest ruin **you have not entered yet**, based on
 your own Expedition Record. See [Vaults and loot](Vaults-and-Loot.md#relics).
 
+## On a map
+
+With a Neroland map mod such as NeroMaps installed, the ruins you have entered, their rooms floor by floor and
+the compass bearing also show on your own map. See [Map layers](Map-Layers.md).
+
 [Home](Home.md)

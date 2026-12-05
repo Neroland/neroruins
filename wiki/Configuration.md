@@ -12,6 +12,7 @@ Settings live in `config/neroruins.properties`, created on first launch.
 | `worldgen.colonyField.enabled` | `true` | Generate Colony Fields. |
 | `worldgen.crashSite.enabled` | `true` | Generate Crash Sites. |
 | `loot.relicRarity` | `1.0` | Multiplier for relic drop chances, `0.25`–`4.0`. See [Vaults and loot](Vaults-and-Loot.md#relic-drop-rate-the-shared-balance-lever). |
+| `loot.chartFragmentChance` | `0.25` | Chance, `0.0`–`1.0`, that a vault claim also holds one NeroMaps chart fragment (NeroMaps installed only); `0` turns them off. See [Vaults and loot](Vaults-and-Loot.md#chart-fragments-with-neromaps). |
 | `vaults.enabled` | `true` | Allow vault claims. |
 | `vaults.mode` | `per_player` | `per_player`, `first_come` or `timed(hours)`. See [Puzzles](Puzzles.md#vault-modes). |
 | `archive.keepShards` | `false` | Keep data shards after reading them. |

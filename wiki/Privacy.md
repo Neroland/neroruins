@@ -18,7 +18,10 @@ Compass works from your own record in memory and stores nothing. Progression mil
 Core's progression store, covered by Core's own privacy page. A world-level vault ledger counts claims per
 ruin type only — never who or where.
 
-With a Neroland map mod installed, your discovered ruins (and which you claimed a vault at) also appear on your own map only.
+With a Neroland map mod installed, your discovered ruins (and which you claimed a vault at) and their rooms also
+appear on your own map only. Room shapes are read from the world and kept in memory until the server stops; they
+are world data and say nothing about who visited. Chart fragments from vaults name no player and are never drawn
+from anyone's expedition record.
 
 With the NeroLink bridge installed, the companion app shows your own archive, expeditions, vault counts and
 milestones, without any coordinates and to you only. It stores nothing new. See [NeroLink](NeroLink.md).

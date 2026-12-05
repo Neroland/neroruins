@@ -17,9 +17,19 @@
   through `RuinMilestones` (record gates + the `neroruins:vault_claimed` channel, scope = structure
   type, never coordinates); `QuestHooks` handles the quest pack's `mod_hook` rewards. The NeroQuests
   pack under `data/neroruins/neroquests/` is inert data — **never add a dependency on NeroQuests**.
+- **Map layers** (`common/.../map/`, Core map API): `neroruins:ruins`, `neroruins:expedition_target` and (0.10.0)
+  `neroruins:rooms` — one `MapArea.Rect` per structure piece with `withHeight(minY, maxY)`, only for positioned hubs in
+  the viewer's OWN Expedition Record (`RoomPlans` pure rules, `RuinRooms` reads loaded chunks with `getChunkNow` only
+  plus an in-memory cache cleared in `ServerState.serverStopped`). Never load a chunk for the map.
+- **Chart fragments** (0.10.0, `loot/ChartFragment*`): with `neromaps` loaded (resolved once at init) and
+  `neromaps:chart_fragment` in the item registry, `VaultRewardService.roll` may add one fragment
+  (`loot.chartFragmentChance`). Target = an already generated complex hub (`START_PRESENT` only) of the same or next
+  size class, never the vault's own; data follows NeroMaps' "Chart fragments" contract (`ChartFragmentRules`, pure and
+  tested); the stack is written by id through `ItemStack.CODEC` (`ChartFragmentItem`). No NeroMaps class, no
+  reflection, no manifest entry, no player in the data.
 - Mod id: **`neroruins`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroruins`. Author: **Neroland**.
-- Version: **0.9.0** (`mod_version` in `gradle.properties` is the source of truth).
+- Version: **0.10.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.27.0.
 - **Development and runtime acceptance target: MC 26.3** on all three loaders.
 - Targets **MC 1.20 through 26.3** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5), and
   Fabric** → **54 cells**, the same matrix as Neroland Core. **Java 17** for 1.20-1.20.4, **Java 21** for
