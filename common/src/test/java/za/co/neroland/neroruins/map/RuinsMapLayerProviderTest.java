@@ -17,6 +17,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import org.junit.jupiter.api.Test;
+import za.co.neroland.nerolandcore.map.MapArea;
 import za.co.neroland.nerolandcore.map.MapBounds;
 import za.co.neroland.nerolandcore.map.MapLayerConformance;
 import za.co.neroland.nerolandcore.map.MapLayerRegistry;
@@ -63,6 +64,15 @@ class RuinsMapLayerProviderTest {
         /** A compass target's true position per holder; the source reduces it to point and band. */
         final Map<UUID, long[]> compassTargets = new HashMap<>();
         String compassDimension = OVERWORLD_ID;
+        /** Room geometry per hub, as the server would hold it for loaded chunks. */
+        final Map<ExpeditionRecord.Hub, List<RoomPlans.Room>> rooms = new HashMap<>();
+        final List<ExpeditionRecord.Hub> roomsAsked = new java.util.ArrayList<>();
+
+        @Override
+        public List<RoomPlans.Room> rooms(MapViewer viewer, ResourceKey<Level> dimension, ExpeditionRecord.Hub hub) {
+            roomsAsked.add(hub);
+            return rooms.getOrDefault(hub, List.of());
+        }
 
         @Override
         public Optional<RelicPassives.CompassReading> compass(MapViewer viewer) {
@@ -94,6 +104,12 @@ class RuinsMapLayerProviderTest {
         store.discoveries.put(THIRD, List.of(hub(OVERWORLD_ID, 60, 60)));
         // The third player claimed a vault at the entitled viewer's first ruin: that must not mark it claimed.
         store.claims.put(THIRD, List.of(new ClaimLedger.Location(OVERWORLD_ID, 41, 50, 41)));
+        // Two floors at the entitled viewer's first ruin, one room at the third player's ruin.
+        store.rooms.put(new ExpeditionRecord.Hub(40, 60, 40), List.of(
+                new RoomPlans.Room(0, 30, 50, 30, 50, 59, 50),
+                new RoomPlans.Room(1, 30, 60, 30, 50, 69, 50),
+                new RoomPlans.Room(2, 40, 60, 40, 40, 60, 40)));
+        store.rooms.put(new ExpeditionRecord.Hub(60, 60, 60), List.of(new RoomPlans.Room(0, 55, 55, 55, 65, 65, 65)));
         return store;
     }
 
@@ -114,6 +130,7 @@ class RuinsMapLayerProviderTest {
                 .forbiddenIds(THIRD)
                 .forbiddenText("Trudy")
                 .expectEntitledSees(RuinsMapLayers.RUINS, 2)
+                .expectEntitledSees(RuinsMapLayers.ROOMS, 2)
                 .expectEntitledSees(RuinsMapLayers.EXPEDITION_TARGET, 1)
                 .verify();
     }
@@ -134,6 +151,34 @@ class RuinsMapLayerProviderTest {
         assertEquals(1, first.details().size(), "another player's claim does not mark this ruin claimed");
         assertEquals(RuinsMapLayers.ICON_CLAIMED, second.icon(), "the viewer's own claim marks the ruin claimed");
         assertEquals("family.neroruins.bunker", first.label().text());
+    }
+
+    @Test
+    void roomsOfTheViewersOwnRuinsCarryTheirHeightBands() {
+        Store store = seeded();
+        MapQueryResult result = query(store, online(ENTITLED, 0, 0), OVERWORLD, MapBounds.around(0, 0, 512));
+        List<MapArea> rooms = result.areas().stream().filter(a -> RuinsMapLayers.ROOMS.equals(a.layer())).toList();
+        assertEquals(2, rooms.size(), "the single-block piece is left out; the third player's ruin is not asked");
+        for (MapArea room : rooms) {
+            assertTrue(room.hasHeight());
+            assertTrue(room.id().startsWith("room/40_60_40/"));
+        }
+        assertEquals(50, rooms.get(0).minY());
+        assertEquals(59, rooms.get(0).maxY());
+        assertEquals(60, rooms.get(1).minY());
+        assertEquals(69, rooms.get(1).maxY());
+        assertTrue(store.roomsAsked.stream().allMatch(hub -> hub.x() != 60), "never another player's ruin");
+    }
+
+    @Test
+    void noRoomsForAStrangerOrWithoutGeometry() {
+        Store store = seeded();
+        MapQueryResult stranger = query(store, online(STRANGER, 0, 0), OVERWORLD, MapBounds.around(0, 0, 512));
+        assertTrue(stranger.areas().isEmpty());
+        store.rooms.clear();
+        MapQueryResult bare = query(store, online(ENTITLED, 0, 0), OVERWORLD, MapBounds.around(0, 0, 512));
+        assertTrue(bare.areas().isEmpty(), "a ruin whose pieces the server does not hold draws no rooms");
+        assertEquals(2, bare.markers().stream().filter(m -> RuinsMapLayers.RUINS.equals(m.layer())).count());
     }
 
     @Test

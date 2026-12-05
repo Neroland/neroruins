@@ -8,7 +8,7 @@ The Minecraft 1.20 series is supported on Fabric from 1.20 through 1.20.6, Forge
 through 1.20.4 and on 1.20.6, and NeoForge on 1.20.2 through 1.20.6. Later builds cover 1.21.1, 1.21.3, 1.21.4,
 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 and 26.3 on all three loaders.
 
-> **Status: 0.7.1.** Everything on these pages is in the mod and covered by automated tests, but
+> **Status: 0.10.0.** Everything on these pages is in the mod and covered by automated tests, but
 > most structures have not yet been played through end to end in survival. Please report anything that
 > breaks.
 
@@ -18,7 +18,7 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 - **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2 or
   26.3 on NeoForge, Forge or Fabric.
-- **Neroland Core 1.26.4 or later** (below 2.0), on the same loader and
+- **Neroland Core 1.27.0 or later** (below 2.0), on the same loader and
   Minecraft release.
 - **Nerospace** (optional, but needed for most ruins): every family except the Earth bunker generates on
   Nerospace's moons and planets, and the Halcyon Ark generates in its station dimension. Without
@@ -45,8 +45,9 @@ layout, room choices and satellites vary between worlds but are fixed for a give
 
 - [Puzzles](Puzzles.md) — the six puzzle types, Sealed Doors and vault modes.
 - [Guardians](Guardians.md) — Sentinels, Ruin Spawners and Arc Grates.
-- [Vaults and loot](Vaults-and-Loot.md) — per-player vault rolls, loot tiers and the nine relics.
+- [Vaults and loot](Vaults-and-Loot.md) — per-player vault rolls, loot tiers, the nine relics and chart fragments.
 - [Expedition tools](Expedition-Tools.md) — the Expedition Map, Survey Scanner and Surveyor's Compass.
+- [Map layers](Map-Layers.md) — your ruins, their rooms floor by floor and the compass bearing on a Neroland map.
 - [Data shards and the archive](Data-Shards.md) — logs, terminals and the Codex.
 - [Expedition Notes](Expedition-Notes.md) — progression milestones and the quest chapter.
 - [Create compatibility](Create-Compatibility.md) — the ruin blocks a Create contraption leaves in place;

@@ -24,6 +24,7 @@ import za.co.neroland.neroruins.NeroRuinsCommon;
 import za.co.neroland.neroruins.config.NeroRuinsConfig;
 import za.co.neroland.neroruins.data.ClaimLedger;
 import za.co.neroland.neroruins.data.VaultClaimPolicy;
+import za.co.neroland.neroruins.loot.ChartFragmentLoot;
 import za.co.neroland.neroruins.progression.RuinMilestones;
 import za.co.neroland.neroruins.puzzle.BallastPlateBlock;
 import za.co.neroland.neroruins.puzzle.BallastPuzzle;
@@ -173,10 +174,15 @@ public final class VaultRewardService {
                 player.getUUID(), previous);
         List<ItemStack> rewards;
         try {
-            rewards = lootTable.getRandomItems(params, seed);
+            rewards = new ArrayList<>(lootTable.getRandomItems(params, seed));
         } catch (RuntimeException failure) {
             NeroRuinsCommon.LOGGER.warn("[NeroRuins] Could not roll vault loot ({})", failure.getClass().getName());
             return Optional.empty();
+        }
+        // Code-driven extra: with NeroMaps installed, maybe one chart fragment to another ruin this world knows. It
+        // is part of the reserved roll, so a retry delivers the same fragment.
+        if (!rewards.isEmpty() && rewards.size() < ClaimLedger.MAX_RESERVED_STACKS) {
+            ChartFragmentLoot.addTo(rewards, level, pos, seed);
         }
         var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
         List<CompoundTag> encoded = new ArrayList<>();

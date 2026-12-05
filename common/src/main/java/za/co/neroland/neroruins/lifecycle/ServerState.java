@@ -12,6 +12,8 @@ import net.minecraft.server.MinecraftServer;
  * after the last one closed) honestly answers "nothing" instead of guessing from a stale reference.
  * In single-player the JVM outlives the world, which is why the reference must be cleared.
  *
+ * <p>Stopping also drops the map layer's in-memory room geometry (world data, never saved).
+ *
  * <p><b>Privacy (POPIA/GDPR):</b> nothing here holds, logs or clears player data.
  */
 public final class ServerState {
@@ -39,5 +41,6 @@ public final class ServerState {
     /** Forgets the server. Loaders fire it on the server thread after stop. */
     public static void serverStopped() {
         currentServer = null;
+        za.co.neroland.neroruins.map.RuinsMapLayers.serverStopped();
     }
 }

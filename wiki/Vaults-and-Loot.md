@@ -56,6 +56,23 @@ chance: `0.5` halves it, `2.0` doubles it (capped at 100%). The loot condition b
 `neroruins:relic_chance`, which other data packs can use too. Guaranteed relics in specific vaults are not
 affected.
 
+## Chart fragments (with NeroMaps)
+
+With **NeroMaps** installed, a vault claim may also hold one **chart fragment** (`loot.chartFragmentChance`,
+default `0.25`; `0` turns them off). It is part of the claim's roll, so it is held and delivered like the rest.
+
+- Three fragments make a chart. Join all three at NeroMaps' Cartography Desk to read it: the chart marks
+  another ruin as **Charted ruin** on your map and adds it to your waypoints. It shows where the ruin is, not
+  the land around it.
+- The charted ruin is another NeroRuins complex this world has **already generated**, of the same size as the
+  vault's ruin or one size up (an outpost's vault charts an outpost or a complex, a complex's a complex or a
+  citadel, a citadel's another citadel), and never the vault's own ruin. If the world knows no such ruin near the
+  vault yet, no fragment drops.
+- Every fragment of one ruin belongs to the same set. A vault always gives the same piece of its set, and
+  different vaults give different pieces, so explore a few vaults to complete a chart.
+- Fragments name no player and are never drawn from anyone's expedition record. Without NeroMaps there are no
+  fragments, and NeroRuins does not need NeroMaps.
+
 ## Getting the items
 
 NeroRuins has no crafting recipes yet. Everything it adds is found, not made:

@@ -53,6 +53,8 @@ public final class NeroRuinsCommon {
         ModItems.init();
         ModCreativeTab.init();
         ModLootConditions.init();
+        // Whether NeroMaps is present, resolved once here: vault rolls may then add one chart fragment by id.
+        za.co.neroland.neroruins.loot.ChartFragmentLoot.init();
         ModWorldgen.init();
         RuinsNetwork.init();
         // Entity attributes go through Core's seam after the types exist (Fabric applies them at once).
@@ -66,7 +68,8 @@ public final class NeroRuinsCommon {
         //    (QuestHooks.onJoin) so a hook that opened while a player was offline is delivered.
         QuestHooks.init();
 
-        // 8. Map layers for a Neroland map consumer (Core map API): the viewer's own discovered ruins only.
+        // 8. Map layers for a Neroland map consumer (Core map API): the viewer's own discovered ruins and their
+        //    rooms (with height bands) only.
         za.co.neroland.neroruins.map.RuinsMapLayers.register();
 
         // 9. NeroLink module (Core link API), LAST: the requester's own archive, expeditions, vault counts and

@@ -101,7 +101,7 @@ public final class RuinLocator {
         return Optional.of(new Found(id.toString(), hub.family(), centre.getX(), centre.getZ()));
     }
 
-    static Identifier structureId(ServerLevel level, ComplexHub hub) {
+    public static Identifier structureId(ServerLevel level, ComplexHub hub) {
         //? if >=1.21.2 {
         return level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(hub);
         //?} else {
