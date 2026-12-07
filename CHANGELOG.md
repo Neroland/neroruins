@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The Last 30 Seconds.** Play the crew's reconstructed final moments at a restored Mars lab,
   follow fresh footprints after the signal cuts, and collect a placeable Martian Trace Fossil.
   The first specimen is shared per lab; the recording can be replayed.
+- **Frontier Recovery gallery.** Creative operators can run `/neroruins gallery recovery` to
+  rehearse the full sequence without needing Nerospace or changing survival progress.
 
 ## [0.10.0] - 2026-12-05
 

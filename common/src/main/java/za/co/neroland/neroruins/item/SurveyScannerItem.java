@@ -1,6 +1,8 @@
 package za.co.neroland.neroruins.item;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
+import za.co.neroland.neroruins.command.GalleryCommands;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
@@ -44,12 +46,16 @@ public final class SurveyScannerItem extends Item {
             //?} else {
             /*player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
             *///?}
-            Component reading = player.isShiftKeyDown() && FrontierRecovery.isMars(server)
-                    ? roverSignal(server, serverPlayer) : RuinLocator.nearest(server, serverPlayer.blockPosition(), found -> false)
-                    .<Component>map(found -> Component.translatable("message.neroruins.scanner.signal",
-                            Component.translatable("family.neroruins." + found.family()),
-                            Bearing.describe(found.x() - serverPlayer.getBlockX(), found.z() - serverPlayer.getBlockZ())))
-                    .orElseGet(() -> Component.translatable("message.neroruins.scanner.none"));
+            var gallery = player.isShiftKeyDown() ? GalleryCommands.recoveryTarget(server, serverPlayer)
+                    : java.util.Optional.<BlockPos>empty();
+            Component reading = gallery.isPresent() ? roverBearing(serverPlayer, gallery.get(),
+                    "message.neroruins.recovery.gallery_bearing")
+                    : player.isShiftKeyDown() && FrontierRecovery.isMars(server) ? roverSignal(server, serverPlayer)
+                    : RuinLocator.nearest(server, serverPlayer.blockPosition(), found -> false)
+                            .<Component>map(found -> Component.translatable("message.neroruins.scanner.signal",
+                                    Component.translatable("family.neroruins." + found.family()),
+                                    Bearing.describe(found.x() - serverPlayer.getBlockX(), found.z() - serverPlayer.getBlockZ())))
+                            .orElseGet(() -> Component.translatable("message.neroruins.scanner.none"));
             serverPlayer.connection.send(new ClientboundSetActionBarTextPacket(reading));
         }
         //? if >=1.21.2 {
@@ -61,9 +67,13 @@ public final class SurveyScannerItem extends Item {
     private static Component roverSignal(ServerLevel level, ServerPlayer player) {
         var pos = level.findNearestMapStructure(FRONTIER_ROVERS, player.blockPosition(), ROVER_SEARCH_RADIUS, false);
         if (pos == null) return Component.translatable("message.neroruins.recovery.no_signal_found");
+        return roverBearing(player, pos, "message.neroruins.recovery.bearing");
+    }
+
+    private static Component roverBearing(ServerPlayer player, BlockPos pos, String key) {
         int dx = pos.getX() - player.getBlockX();
         int dz = pos.getZ() - player.getBlockZ();
-        return Component.translatable("message.neroruins.recovery.bearing", Bearing.describe(dx, dz),
+        return Component.translatable(key, Bearing.describe(dx, dz),
                 Math.round(Math.hypot(dx, dz)));
     }
 }

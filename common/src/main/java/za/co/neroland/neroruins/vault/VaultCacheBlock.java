@@ -47,7 +47,7 @@ public final class VaultCacheBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
             BlockEntityType<T> type) {
-        if (!(level instanceof ServerLevel server) || !FrontierRecovery.isMars(server) || state.getValue(SEALED)) return null;
+        if (!(level instanceof ServerLevel) || state.getValue(SEALED)) return null;
         return createTickerHelper(type, ModBlockEntities.VAULT_CACHE.get(), FrontierRecovery::tick);
     }
 
@@ -59,6 +59,14 @@ public final class VaultCacheBlock extends BaseEntityBlock {
     *///?}
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof VaultCacheBlockEntity cache) {
+            if (level instanceof ServerLevel galleryLevel && cache.galleryRole() != VaultCacheBlockEntity.GalleryRole.NONE) {
+                if (!player.isShiftKeyDown() || (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty())) {
+                    FrontierRecovery.galleryHint(serverPlayer, cache);
+                } else {
+                    FrontierRecovery.use(serverPlayer, galleryLevel, cache, hit.getDirection() == Direction.UP);
+                }
+                return InteractionResult.SUCCESS;
+            }
             if (level instanceof ServerLevel serverLevel && player.isShiftKeyDown()
                     && player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty()
                     && FrontierRecovery.use(serverPlayer, serverLevel, cache, hit.getDirection() == Direction.UP)) {

@@ -34,6 +34,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.structure.templatesystem.JigsawReplacementProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -50,6 +52,7 @@ import za.co.neroland.neroruins.registry.ModBlocks;
 import za.co.neroland.neroruins.registry.ModEntities;
 import za.co.neroland.neroruins.registry.ModItems;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
+import za.co.neroland.neroruins.vault.VaultCacheBlockEntity.GalleryRole;
 
 /**
  * {@code /neroruins gallery [family]} and {@code /neroruins gallery clear [family]} (operator, creative, player
@@ -63,6 +66,7 @@ import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
  */
 public final class GalleryCommands {
     private static final int FLOAT_ABOVE = 3;
+    private static final String RECOVERY_MARKER = "neroruins.gallery_recovery_target";
 
     private GalleryCommands() { }
 
@@ -72,9 +76,18 @@ public final class GalleryCommands {
                         .requires(source -> source.getPlayer() != null && operator().test(source))
                         .executes(context -> safely(context.getSource(), "gallery",
                                 () -> build(context.getSource(), Optional.empty())))
+                        .then(LiteralArgumentBuilder.<CommandSourceStack>literal("recovery")
+                                .executes(context -> safely(context.getSource(), "gallery recovery",
+                                        () -> buildRecovery(context.getSource())))
+                                .then(LiteralArgumentBuilder.<CommandSourceStack>literal("clear")
+                                        .executes(context -> safely(context.getSource(), "gallery recovery clear",
+                                                () -> clearRecovery(context.getSource())))))
                         .then(LiteralArgumentBuilder.<CommandSourceStack>literal("clear")
                                 .executes(context -> safely(context.getSource(), "gallery clear",
                                         () -> clear(context.getSource(), Optional.empty())))
+                                .then(LiteralArgumentBuilder.<CommandSourceStack>literal("recovery")
+                                        .executes(context -> safely(context.getSource(), "gallery clear recovery",
+                                                () -> clearRecovery(context.getSource()))))
                                 .then(family().executes(context -> safely(context.getSource(), "gallery clear",
                                         () -> clear(context.getSource(), family(context))))))
                         .then(family().executes(context -> safely(context.getSource(), "gallery",
@@ -293,6 +306,92 @@ public final class GalleryCommands {
         return Command.SINGLE_SUCCESS;
     }
 
+    private static int buildRecovery(CommandSourceStack source) {
+        ServerPlayer player = creativePlayer(source);
+        if (player == null || !(player.level() instanceof ServerLevel level)) return 0;
+        var bounds = GalleryLayout.Recovery.BOUNDS;
+        BlockPos origin = player.blockPosition();
+        if (!level.isInWorldBounds(origin.offset(bounds.minX(), bounds.minY(), bounds.minZ()))
+                || !level.isInWorldBounds(origin.offset(bounds.maxX(), bounds.maxY(), bounds.maxZ()))) {
+            source.sendFailure(Component.translatable("command.neroruins.gallery.recovery.bounds"));
+            return 0;
+        }
+        clearBox(level, origin, bounds);
+
+        BlockPos lab = origin.offset(GalleryLayout.Recovery.LAB_X, GalleryLayout.Recovery.Y, GalleryLayout.Recovery.Z);
+        BlockPos rover = origin.offset(GalleryLayout.Recovery.ROVER_X, GalleryLayout.Recovery.Y, GalleryLayout.Recovery.Z);
+        BlockState hull = ModBlocks.SURVEY_HULL.get().defaultBlockState();
+        BlockState rust = ModBlocks.RUSTED_SURVEY_HULL.get().defaultBlockState();
+        for (int x = bounds.minX(); x <= bounds.maxX(); x++) {
+            for (int z = bounds.minZ(); z <= bounds.maxZ(); z++) {
+                level.setBlock(origin.offset(x, 0, z), x < 18 ? hull : rust, Block.UPDATE_CLIENTS);
+            }
+        }
+        // A low, open wreck silhouette, built with NeroRuins blocks so no planet mod is required.
+        for (int dx : new int[] {-2, 2}) {
+            for (int dz = -2; dz <= 3; dz++) {
+                level.setBlock(rover.offset(dx, 0, dz), rust, Block.UPDATE_CLIENTS);
+                if (dz >= 0) level.setBlock(rover.offset(dx, 1, dz), hull, Block.UPDATE_CLIENTS);
+            }
+            level.setBlock(rover.offset(dx, 0, -3), hull, Block.UPDATE_CLIENTS);
+        }
+        level.setBlock(rover.offset(0, 0, 3), rust, Block.UPDATE_CLIENTS);
+        if (!galleryPanel(level, lab, GalleryRole.LAB) || !galleryPanel(level, rover, GalleryRole.ROVER)) {
+            clearBox(level, origin, bounds);
+            return 0;
+        }
+        BlockPos signal = lab.offset(GalleryLayout.Recovery.SIGNAL_X_OFFSET, 0, 0);
+        BlockPos air = lab.offset(0, 0, GalleryLayout.Recovery.AIR_Z_OFFSET);
+        BlockState lever = Blocks.LEVER.defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR);
+        level.setBlock(signal, lever, Block.UPDATE_ALL);
+        level.setBlock(air, lever, Block.UPDATE_ALL);
+        label(level, signal.above(2), Component.translatable("command.neroruins.gallery.recovery.signal"));
+        label(level, air.above(2), Component.translatable("command.neroruins.gallery.recovery.air"));
+        label(level, lab.above(3), Component.translatable("command.neroruins.gallery.recovery.lab"));
+        label(level, rover.above(3), Component.translatable("command.neroruins.gallery.recovery.rover"))
+                .addTag(RECOVERY_MARKER);
+        BlockPos display = origin.offset(GalleryLayout.Recovery.DISPLAY_X, 1, GalleryLayout.Recovery.DISPLAY_Z);
+        level.setBlock(display, ModBlocks.MARTIAN_TRACE_FOSSIL.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+        label(level, display.above(2), Component.translatable("command.neroruins.gallery.recovery.display"));
+        source.sendSuccess(() -> Component.translatable("command.neroruins.gallery.recovery.built"), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
+    private static boolean galleryPanel(ServerLevel level, BlockPos at, GalleryRole role) {
+        level.setBlock(at, ModBlocks.VAULT_CACHE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+        if (!(level.getBlockEntity(at) instanceof VaultCacheBlockEntity cache)) return false;
+        cache.setRecoveryGallery(role);
+        return true;
+    }
+
+    /** A nearby gallery-only scanner target. The real Mars scan is unchanged outside the test range. */
+    public static Optional<BlockPos> recoveryTarget(ServerLevel level, ServerPlayer player) {
+        if (!player.getAbilities().instabuild) return Optional.empty();
+        return level.getEntitiesOfClass(ArmorStand.class, player.getBoundingBox().inflate(36, 8, 36),
+                GalleryCommands::isRecoveryMarker).stream().map(entity -> entity.blockPosition().below(3))
+                .filter(pos -> level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null
+                        && level.getBlockEntity(pos) instanceof VaultCacheBlockEntity cache
+                        && cache.galleryRole() == GalleryRole.ROVER)
+                .min(Comparator.comparingDouble(pos -> player.distanceToSqr(
+                        pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5)));
+    }
+
+    private static boolean isRecoveryMarker(ArmorStand marker) {
+        //? if >=26.3 {
+        return marker.entityTags().contains(RECOVERY_MARKER);
+        //?} else {
+        /*return marker.getTags().contains(RECOVERY_MARKER);
+        *///?}
+    }
+
+    private static int clearRecovery(CommandSourceStack source) {
+        ServerPlayer player = creativePlayer(source);
+        if (player == null || !(player.level() instanceof ServerLevel level)) return 0;
+        int[] counts = clearBox(level, player.blockPosition(), GalleryLayout.Recovery.BOUNDS);
+        source.sendSuccess(() -> Component.translatable("command.neroruins.gallery.cleared", counts[0], counts[1]), false);
+        return Command.SINGLE_SUCCESS;
+    }
+
     private static int clear(CommandSourceStack source, Optional<String> family) {
         ServerPlayer player = creativePlayer(source);
         if (player == null || !(player.level() instanceof ServerLevel level)) return 0;
@@ -323,7 +422,7 @@ public final class GalleryCommands {
         return new int[] { blocks, entities };
     }
 
-    private static void label(ServerLevel level, BlockPos pos, Component name) {
+    private static ArmorStand label(ServerLevel level, BlockPos pos, Component name) {
         ArmorStand stand = new ArmorStand(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         stand.setCustomName(name);
         stand.setCustomNameVisible(true);
@@ -335,5 +434,6 @@ public final class GalleryCommands {
         /*stand.setInvulnerable(true);
         *///?}
         level.addFreshEntity(stand);
+        return stand;
     }
 }

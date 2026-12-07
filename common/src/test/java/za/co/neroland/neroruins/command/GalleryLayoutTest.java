@@ -2,12 +2,15 @@ package za.co.neroland.neroruins.command;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.mojang.brigadier.CommandDispatcher;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.commands.CommandSourceStack;
 import org.junit.jupiter.api.Test;
 
 class GalleryLayoutTest {
@@ -117,4 +120,30 @@ class GalleryLayoutTest {
         assertThrows(IllegalArgumentException.class, () -> GalleryLayout.plan(-1, 0, 0, 0, List.of()));
         assertThrows(IllegalArgumentException.class, () -> GalleryLayout.plan(0, 0, 0, 0, null));
     }
+    @Test
+    void recoveryGalleryRegistersBuildAndClearAlongsideTheExistingFamilyCommand() {
+        var dispatcher = new CommandDispatcher<CommandSourceStack>();
+        GalleryCommands.register(dispatcher);
+        var gallery = dispatcher.getRoot().getChild("neroruins").getChild("gallery");
+        assertNotNull(gallery.getChild("family").getCommand());
+        assertNotNull(gallery.getChild("recovery").getCommand());
+        assertNotNull(gallery.getChild("recovery").getChild("clear").getCommand());
+        assertNotNull(gallery.getChild("clear").getChild("recovery").getCommand());
+    }
+
+    @Test
+    void recoveryRangeCoversItsPanelsControlsMarkerAndFossilWithoutClearingThePlayer() {
+        var box = GalleryLayout.Recovery.BOUNDS;
+        int lab = GalleryLayout.Recovery.LAB_X;
+        int rover = GalleryLayout.Recovery.ROVER_X;
+        int y = GalleryLayout.Recovery.Y;
+        int z = GalleryLayout.Recovery.Z;
+        assertFalse(box.contains(0, 0, 0));
+        assertTrue(box.contains(lab + GalleryLayout.Recovery.SIGNAL_X_OFFSET, y + 2, z));
+        assertTrue(box.contains(lab, y + 2, z + GalleryLayout.Recovery.AIR_Z_OFFSET));
+        assertTrue(box.contains(rover, y + 3, z));
+        assertTrue(box.contains(GalleryLayout.Recovery.DISPLAY_X, y + 2, GalleryLayout.Recovery.DISPLAY_Z));
+        assertTrue(rover - lab > 14 && rover - lab < 36);
+    }
+
 }

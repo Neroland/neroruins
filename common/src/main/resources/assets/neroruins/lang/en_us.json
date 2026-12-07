@@ -481,5 +481,22 @@
   "message.neroruins.echo.full": "Your inventory is full. The sample is still here.",
   "message.neroruins.echo.recovered": "CATALOGUED: Martian Trace Fossil. Place it back at base to display the tracks.",
   "message.neroruins.echo.catalogued": "The trace was already collected. Only an impression remains.",
-  "block.neroruins.martian_trace_fossil": "Martian Trace Fossil"
+  "block.neroruins.martian_trace_fossil": "Martian Trace Fossil",
+  "command.neroruins.gallery.recovery.bounds": "The recovery range does not fit at this height.",
+  "command.neroruins.gallery.recovery.built": "Recovery test range built to the southeast. Toggle POWER and SIMULATED AIR. With empty hands, sneak-use the lab panel. Take a Survey Scanner from Creative to test the rover bearing. Clear from this same spot with /neroruins gallery clear recovery.",
+  "command.neroruins.gallery.recovery.lab": "FRONTIER RECOVERY / LAB PANEL",
+  "command.neroruins.gallery.recovery.signal": "POWER",
+  "command.neroruins.gallery.recovery.air": "SIMULATED AIR",
+  "command.neroruins.gallery.recovery.rover": "ROVER 07 / PRACTICE BLACK BOX",
+  "command.neroruins.gallery.recovery.display": "MARTIAN TRACE FOSSIL / DISPLAY",
+  "message.neroruins.recovery.gallery_creative": "This is a creative-mode gallery prop, not a survival vault.",
+  "message.neroruins.recovery.gallery_panel_hint": "Gallery: toggle POWER and SIMULATED AIR. With empty hands, sneak-use the panel.",
+  "message.neroruins.recovery.gallery_rover_hint": "Gallery: with empty hands, sneak-use to collect the practice Black Box.",
+  "message.neroruins.recovery.gallery_scan": "Gallery: sneak-use a Survey Scanner to find the practice rover. Sneak-use the rover vault with empty hands, then return here.",
+  "message.neroruins.recovery.gallery_bearing": "GALLERY ROVER SIGNAL: %1$s (%2$s blocks)",
+  "message.neroruins.recovery.gallery_commission_first": "Gallery: commission the lab panel before recovering the practice Black Box.",
+  "message.neroruins.recovery.gallery_box": "Practice Black Box recorded. Return to the powered lab and sneak-use its panel with empty hands.",
+  "message.neroruins.recovery.gallery_decoded": "Gallery decode complete. The survival lab would award the O₂ Reclaimer.",
+  "message.neroruins.recovery.gallery_resupply": "Gallery resupply preview: the survival lab exchanges 16 raw hematite for 2 hull plating. No items moved.",
+  "message.neroruins.echo.gallery_sample": "Gallery fossil recovered. See the example display at the edge of the range, or place one from Creative."
 }

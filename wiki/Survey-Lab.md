@@ -31,7 +31,7 @@ The complex is a shorter version (admin, server and sample levels); outposts are
 
 The **Sample Vault** in the bottom room of a Martian Citadel doubles as the lab control panel.
 The regular vault is unchanged: right-click it normally to claim the loot. Commissioning is not
-available at the smaller labs, the relic vault, or gallery copies.
+available at smaller labs or the relic vault. Operators can rehearse it in the [gallery test range](Commands.md#frontier-recovery-test-range).
 
 1. Solve and claim the Sample Vault. Connect a redstone signal to it, then use Nerospace life
    support to make the block above the panel breathable. A suit alone does not supply the room.

@@ -44,6 +44,9 @@
   personal data; minimise data, set retention limits, support export/erasure and opt-out.
 - **NEVER commit or push automatically.** Leave changes **staged**; the developer reviews and commits
   with native git (the source of truth).
+- **Gallery coverage:** add new features and gameplay mechanics to the gallery commands in the same change.
+  Make mechanics playable in the test range, not just visible as blocks or items. Gallery-only interactions
+  must not write survival claims or award progression.
 - **Use relative paths only** — never hard-code machine-specific absolute paths in committed files.
 - **Never run commands against production databases.** Treat any DB command as illustrative.
 

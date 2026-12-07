@@ -16,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 import za.co.neroland.neroruins.expedition.Bearing;
 import za.co.neroland.neroruins.registry.ModItems;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
+import za.co.neroland.neroruins.vault.VaultCacheBlockEntity.GalleryRole;
 import za.co.neroland.neroruins.vault.VaultInventoryPlan;
 
 /** A bounded, server-driven scene. It neither places blocks nor spawns persistent entities. */
@@ -72,6 +73,7 @@ public final class FrontierEchoes {
             return;
         }
         var viewers = level.players().stream().filter(player -> !player.isSpectator()
+                && (cache.galleryRole() != GalleryRole.LAB || player.getAbilities().instabuild)
                 && player.distanceToSqr(origin.getX() + 0.5, origin.getY() + 0.5, origin.getZ() + 0.5)
                     <= VIEW_RADIUS * VIEW_RADIUS).toList();
         if (viewers.isEmpty()) return;
@@ -157,6 +159,13 @@ public final class FrontierEchoes {
         scene.lastAdvance = now;
         if (scene.extraction < EchoSequence.EXTRACTION_TICKS) {
             show(collector, "extracting", 100 * scene.extraction / EchoSequence.EXTRACTION_TICKS);
+            return;
+        }
+        if (cache.galleryRole() == GalleryRole.LAB) {
+            cache.claimEchoFossil();
+            cache.echoSession(null);
+            level.playSound(null, tile, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.8F, 1.3F);
+            viewers.forEach(player -> show(player, "gallery_sample"));
             return;
         }
         var inventory = collector.getInventory();

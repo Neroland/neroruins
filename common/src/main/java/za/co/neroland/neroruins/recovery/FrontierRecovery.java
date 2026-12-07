@@ -18,13 +18,17 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import za.co.neroland.neroruins.command.GalleryLayout;
 import za.co.neroland.neroruins.config.NeroRuinsConfig;
 import za.co.neroland.neroruins.data.ClaimLedger;
 import za.co.neroland.neroruins.registry.ModItems;
 import za.co.neroland.neroruins.vault.VaultCacheBlock;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
 import za.co.neroland.neroruins.vault.VaultInventoryPlan;
+import za.co.neroland.neroruins.vault.VaultCacheBlockEntity.GalleryRole;
 
 /** The recovery panel reuses the Sample Vault, including in already generated Citadels. */
 public final class FrontierRecovery {
@@ -45,7 +49,8 @@ public final class FrontierRecovery {
 
     /** Supplies are checked in place, never by loading a neighbouring chunk or scanning a room. */
     public static void tick(Level level, BlockPos pos, BlockState state, VaultCacheBlockEntity cache) {
-        if (!(level instanceof ServerLevel server) || cache.recoveryStage() == 0 || !isSite(server, cache)) return;
+        if (!(level instanceof ServerLevel server) || cache.recoveryStage() == 0
+                || (cache.galleryRole() != GalleryRole.LAB && !isSite(server, cache))) return;
         if (Math.floorMod(level.getGameTime() + pos.asLong(), LIGHT_INTERVAL) == 0) {
             tickLight(server, pos, state, cache);
         }
@@ -58,7 +63,7 @@ public final class FrontierRecovery {
     private static void tickLight(ServerLevel server, BlockPos pos, BlockState state, VaultCacheBlockEntity cache) {
         int previous = state.getValue(VaultCacheBlock.RECOVERY_LIGHT);
         boolean supplied = NeroRuinsConfig.VAULTS_ENABLED.get() && suppliedPower(server, pos)
-                && NerospaceAir.at(server, pos.above()) == NerospaceAir.State.BREATHABLE;
+                && air(server, cache) == NerospaceAir.State.BREATHABLE;
         if (!supplied) FrontierEchoes.cancel(server, pos, cache);
         int next = RecoveryRules.light(previous, true, supplied);
         if (previous == next) return;
@@ -96,14 +101,17 @@ public final class FrontierRecovery {
 
     /** True when this interaction belongs to the recovery panel rather than the regular vault menu. */
     public static boolean use(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache, boolean topFace) {
-        if (!isSite(level, cache)) return false;
+        boolean gallery = cache.galleryRole() != GalleryRole.NONE;
+        if (!gallery && !isSite(level, cache)) return false;
+        if (gallery && !player.getAbilities().instabuild) return tell(player, "gallery_creative");
         if (player.isSpectator() || !cache.stillValid(player)) return true;
         if (!NeroRuinsConfig.VAULTS_ENABLED.get()) return tell(player, "disabled");
 
+        if (cache.galleryRole() == GalleryRole.ROVER) return galleryRover(player, level, cache);
         var stage = RecoveryRules.readStage(cache.recoveryStage());
         var pos = cache.getBlockPos();
-        boolean claimed = false;
-        if (stage == RecoveryRules.Stage.OFFLINE && !cache.sealed()) {
+        boolean claimed = gallery;
+        if (!gallery && stage == RecoveryRules.Stage.OFFLINE && !cache.sealed()) {
             var location = new ClaimLedger.Location(level.dimension().identifier().toString(),
                     pos.getX(), pos.getY(), pos.getZ());
             claimed = ClaimLedger.get(level.getServer()).lastClaim(location, player.getUUID()) != null;
@@ -111,7 +119,7 @@ public final class FrontierRecovery {
         if (cache.sealed() || (stage == RecoveryRules.Stage.OFFLINE && !claimed)) return tell(player, "open_vault");
 
         boolean signal = suppliedPower(level, pos);
-        var air = signal ? NerospaceAir.at(level, pos.above()) : NerospaceAir.State.VACUUM;
+        var air = signal ? air(level, cache) : NerospaceAir.State.VACUUM;
         if (air == NerospaceAir.State.UNAVAILABLE) return tell(player, "air_unavailable");
         boolean booted = cache.getBlockState().getValue(VaultCacheBlock.RECOVERY_LIGHT) == RecoveryRules.LIGHT_STABLE;
         return switch (RecoveryRules.action(stage, claimed, signal, air == NerospaceAir.State.BREATHABLE, booted)) {
@@ -121,11 +129,18 @@ public final class FrontierRecovery {
             case BOOTING -> tell(player, "booting");
             case COMMISSION -> {
                 cache.setRecoveryStage(1);
+                if (gallery) tell(player, "gallery_scan");
                 yield tell(player, "online");
             }
-            case DECODE -> exchange(player, level, cache, true);
+            case DECODE -> {
+                if (!gallery) yield exchange(player, level, cache, true);
+                if (!cache.galleryBlackBox()) yield tell(player, "gallery_scan");
+                cache.setRecoveryStage(2);
+                transmission(player);
+                yield tell(player, "gallery_decoded");
+            }
             case RESUPPLY -> {
-                if (!topFace) yield exchange(player, level, cache, false);
+                if (!topFace) yield gallery ? tell(player, "gallery_resupply") : exchange(player, level, cache, false);
                 FrontierEchoes.start(player, level, cache);
                 yield true;
             }
@@ -156,12 +171,39 @@ public final class FrontierRecovery {
         if (decode) cache.setRecoveryStage(2);
         inventory.setChanged();
         player.inventoryMenu.broadcastChanges();
-        if (decode) {
-            tell(player, "transmission_one");
-            tell(player, "transmission_two");
-            tell(player, "echo_hint");
-        }
+        if (decode) transmission(player);
         return tell(player, decode ? "analysed" : "resupplied");
+    }
+
+    private static NerospaceAir.State air(ServerLevel level, VaultCacheBlockEntity cache) {
+        BlockPos pos = cache.getBlockPos();
+        if (cache.galleryRole() != GalleryRole.LAB) return NerospaceAir.at(level, pos.above());
+        BlockPos toggle = pos.offset(0, 0, GalleryLayout.Recovery.AIR_Z_OFFSET);
+        if (!loaded(level, toggle)) return NerospaceAir.State.VACUUM;
+        BlockState valve = level.getBlockState(toggle);
+        return valve.is(Blocks.LEVER) && valve.getValue(BlockStateProperties.POWERED)
+                ? NerospaceAir.State.BREATHABLE : NerospaceAir.State.VACUUM;
+    }
+
+    private static boolean galleryRover(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache) {
+        BlockPos lab = cache.getBlockPos().offset(GalleryLayout.Recovery.LAB_X - GalleryLayout.Recovery.ROVER_X, 0, 0);
+        if (!loaded(level, lab) || !(level.getBlockEntity(lab) instanceof VaultCacheBlockEntity panel)
+                || panel.galleryRole() != GalleryRole.LAB || panel.recoveryStage() == 0) {
+            return tell(player, "gallery_commission_first");
+        }
+        panel.setGalleryBlackBox();
+        return tell(player, "gallery_box");
+    }
+
+    public static void galleryHint(ServerPlayer player, VaultCacheBlockEntity cache) {
+        tell(player, !player.getAbilities().instabuild ? "gallery_creative"
+                : cache.galleryRole() == GalleryRole.ROVER ? "gallery_rover_hint" : "gallery_panel_hint");
+    }
+
+    private static void transmission(ServerPlayer player) {
+        tell(player, "transmission_one");
+        tell(player, "transmission_two");
+        tell(player, "echo_hint");
     }
 
     private static ItemStack item(ServerLevel level, Identifier id, int count) {

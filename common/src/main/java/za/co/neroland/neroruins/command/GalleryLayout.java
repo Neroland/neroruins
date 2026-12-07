@@ -53,6 +53,21 @@ public final class GalleryLayout {
         }
     }
 
+    /** Compact, dependency-free Frontier Recovery test range. Build and clear share this box. */
+    public static final class Recovery {
+        public static final Box BOUNDS = new Box(2, 0, 2, 35, 6, 18);
+        public static final int LAB_X = 7;
+        public static final int ROVER_X = 28;
+        public static final int Y = 1;
+        public static final int Z = 9;
+        public static final int AIR_Z_OFFSET = 3;
+        public static final int SIGNAL_X_OFFSET = -1;
+        public static final int DISPLAY_X = 12;
+        public static final int DISPLAY_Z = 3;
+
+        private Recovery() { }
+    }
+
     public record Plan(int blocks, int plates, int glyphs, int items, int frameColumns, List<Placement> templates,
             Box bounds) { }
 

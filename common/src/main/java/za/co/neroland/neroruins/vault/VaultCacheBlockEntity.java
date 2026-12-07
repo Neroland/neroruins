@@ -26,6 +26,9 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
     private int recoveryStage;
     private boolean echoFossilClaimed;
     private FrontierEchoes.Session echoSession;
+    public enum GalleryRole { NONE, LAB, ROVER }
+    private GalleryRole galleryRole = GalleryRole.NONE;
+    private boolean galleryBlackBox;
     public VaultCacheBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.VAULT_CACHE.get(), pos, state); }
     public String lootTable() { return lootTable; }
     public boolean puzzle() { return puzzle; }
@@ -49,9 +52,30 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         setChanged();
     }
 
+    public GalleryRole galleryRole() { return galleryRole; }
+    public boolean galleryBlackBox() { return galleryBlackBox; }
+
+    public void setGalleryBlackBox() {
+        if (galleryRole != GalleryRole.LAB || galleryBlackBox) return;
+        galleryBlackBox = true;
+        setChanged();
+    }
+
+    public void setRecoveryGallery(GalleryRole role) {
+        demonstrationOnly();
+        // No loot table, puzzle, survey identity or milestone belongs to the test props.
+        lootTable = "";
+        puzzle = false;
+        solved = false;
+        galleryRole = role;
+        setChanged();
+    }
+
     /** Detaches a showcase copy from the world's per-structure vault counts (gallery use only). */
     public void demonstrationOnly() {
         structure = "";
+        galleryRole = GalleryRole.NONE;
+        galleryBlackBox = false;
         recoveryStage = 0;
         echoFossilClaimed = false;
         echoSession = null;
@@ -94,6 +118,10 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         output.putString("structure", structure);
         if (recoveryStage != 0) output.putInt("recovery_stage", recoveryStage);
         if (echoFossilClaimed) output.putBoolean("echo_fossil_claimed", true);
+        if (galleryRole != GalleryRole.NONE) {
+            output.putInt("recovery_gallery_role", galleryRole == GalleryRole.LAB ? 1 : 2);
+            if (galleryBlackBox) output.putBoolean("recovery_gallery_box", true);
+        }
     }
 
     //? if >=1.21.6 {
@@ -119,6 +147,12 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         structure = owner.length() <= 128 && Identifier.tryParse(owner) != null ? owner : "";
         int recovered = input.getIntOr("recovery_stage", 0);
         recoveryStage = recovered == 1 || recovered == 2 ? recovered : 0;
+        galleryRole = lootTable.isEmpty() && structure.isEmpty() ? switch (input.getIntOr("recovery_gallery_role", 0)) {
+            case 1 -> GalleryRole.LAB;
+            case 2 -> GalleryRole.ROVER;
+            default -> GalleryRole.NONE;
+        } : GalleryRole.NONE;
+        galleryBlackBox = galleryRole == GalleryRole.LAB && input.getBooleanOr("recovery_gallery_box", false);
         echoFossilClaimed = recoveryStage == 2 && input.getBooleanOr("echo_fossil_claimed", false);
         echoSession = null;
     }
