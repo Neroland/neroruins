@@ -51,6 +51,20 @@ public final class VaultCacheBlock extends BaseEntityBlock {
         return createTickerHelper(type, ModBlockEntities.VAULT_CACHE.get(), FrontierRecovery::tick);
     }
 
+    //? if >=1.21.2 {
+    @Override
+    protected InteractionResult useItemOn(net.minecraft.world.item.ItemStack stack, BlockState state, Level level,
+            BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        // On the gallery console the scanner is a tool, not a competing right-click action.
+        if (stack.is(za.co.neroland.neroruins.registry.ModItems.SURVEY_SCANNER.get())
+                && level.getBlockEntity(pos) instanceof VaultCacheBlockEntity cache
+                && cache.galleryRole() != VaultCacheBlockEntity.GalleryRole.NONE) {
+            return useWithoutItem(state, level, pos, player, hit);
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+    //?}
+
     //? if >=1.20.5 {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
     //?} else {
@@ -60,11 +74,7 @@ public final class VaultCacheBlock extends BaseEntityBlock {
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof VaultCacheBlockEntity cache) {
             if (level instanceof ServerLevel galleryLevel && cache.galleryRole() != VaultCacheBlockEntity.GalleryRole.NONE) {
-                if (!player.isShiftKeyDown() || (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty())) {
-                    FrontierRecovery.galleryHint(serverPlayer, galleryLevel, cache);
-                } else {
-                    FrontierRecovery.use(serverPlayer, galleryLevel, cache, hit.getDirection() == Direction.UP);
-                }
+                FrontierRecovery.use(serverPlayer, galleryLevel, cache, !player.isShiftKeyDown());
                 return InteractionResult.SUCCESS;
             }
             if (level instanceof ServerLevel serverLevel && player.isShiftKeyDown()

@@ -2,12 +2,15 @@ package za.co.neroland.neroruins.recovery;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -22,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import za.co.neroland.neroruins.command.GalleryLayout;
 import za.co.neroland.neroruins.config.NeroRuinsConfig;
 import za.co.neroland.neroruins.data.ClaimLedger;
+import za.co.neroland.neroruins.expedition.Bearing;
 import za.co.neroland.neroruins.registry.ModItems;
 import za.co.neroland.neroruins.vault.VaultCacheBlock;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
@@ -92,10 +96,19 @@ public final class FrontierRecovery {
     }
 
     private static boolean suppliedPower(ServerLevel level, BlockPos pos) {
-        // The signal query can inspect the next block beyond its neighbour (e.g. through a solid block).
-        return loaded(level, pos.offset(-2, 0, 0)) && loaded(level, pos.offset(2, 0, 0))
-                && loaded(level, pos.offset(0, 0, -2)) && loaded(level, pos.offset(0, 0, 2))
-                && level.hasNeighborSignal(pos);
+        for (var direction : Direction.values()) {
+            var neighbor = pos.relative(direction);
+            if (!loaded(level, neighbor)) continue;
+            BlockState state = level.getBlockState(neighbor);
+            if (state.getSignal(level, neighbor, direction) > 0) return true;
+            if (!state.isRedstoneConductor(level, neighbor)) continue;
+            for (var input : Direction.values()) {
+                var source = neighbor.relative(input);
+                if (!source.equals(pos) && loaded(level, source)
+                        && level.getBlockState(source).getDirectSignal(level, source, input) > 0) return true;
+            }
+        }
+        return false;
     }
 
     private static boolean loaded(ServerLevel level, BlockPos pos) {
@@ -124,9 +137,11 @@ public final class FrontierRecovery {
         if (cache.sealed() || (stage == RecoveryRules.Stage.OFFLINE && !claimed)) return tell(player, "open_vault");
 
         boolean signal = suppliedPower(level, pos);
-        var air = signal ? NerospaceAir.at(level, pos.above()) : NerospaceAir.State.VACUUM;
+        var air = NerospaceAir.at(level, pos.above());
+        int light = cache.getBlockState().getValue(VaultCacheBlock.RECOVERY_LIGHT);
+        status(player, stage, signal, air, light);
         if (air == NerospaceAir.State.UNAVAILABLE) return tell(player, "air_unavailable");
-        boolean booted = cache.getBlockState().getValue(VaultCacheBlock.RECOVERY_LIGHT) == RecoveryRules.LIGHT_STABLE;
+        boolean booted = light == RecoveryRules.LIGHT_STABLE;
         return switch (RecoveryRules.action(stage, claimed, signal, air == NerospaceAir.State.BREATHABLE, booted)) {
             case OPEN_VAULT -> tell(player, "open_vault");
             case NO_SIGNAL -> tell(player, "no_signal");
@@ -134,14 +149,14 @@ public final class FrontierRecovery {
             case BOOTING -> tell(player, "booting");
             case COMMISSION -> {
                 cache.setRecoveryStage(1);
-                if (gallery) tell(player, "gallery_scan");
                 yield tell(player, "online");
             }
             case DECODE -> {
                 if (!gallery) yield exchange(player, level, cache, true);
-                if (!cache.galleryBlackBox()) yield tell(player, "gallery_scan");
+                if (!cache.galleryBlackBox()) yield guideToRover(player, cache);
                 cache.setRecoveryStage(2);
-                transmission(player);
+                tell(player, "transmission_one");
+                tell(player, "transmission_two");
                 yield tell(player, "gallery_decoded");
             }
             case RESUPPLY -> {
@@ -186,15 +201,41 @@ public final class FrontierRecovery {
                 || panel.galleryRole() != GalleryRole.LAB || panel.recoveryStage() == 0) {
             return tell(player, "gallery_commission_first");
         }
+        if (panel.galleryBlackBox()) return tell(player, "gallery_box");
         panel.setGalleryBlackBox();
+        level.playSound(null, cache.getBlockPos(), SoundEvents.NOTE_BLOCK_CHIME.value(),
+                SoundSource.BLOCKS, 0.9F, 1.2F);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, cache.getBlockPos().getX() + 0.5,
+                cache.getBlockPos().getY() + 0.9, cache.getBlockPos().getZ() + 0.5,
+                16, 0.3, 0.13, 0.3, 0.02);
         return tell(player, "gallery_box");
     }
 
-    public static void galleryHint(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache) {
-        tell(player, !player.getAbilities().instabuild ? "gallery_creative"
-                : !nerospaceAvailable() ? "air_unavailable"
-                : !isMars(level) ? "gallery_mars_only"
-                : cache.galleryRole() == GalleryRole.ROVER ? "gallery_rover_hint" : "gallery_panel_hint");
+    private static boolean guideToRover(ServerPlayer player, VaultCacheBlockEntity cache) {
+        BlockPos rover = cache.getBlockPos().offset(GalleryLayout.Recovery.ROVER_X - GalleryLayout.Recovery.LAB_X, 0, 0);
+        int dx = rover.getX() - player.getBlockX();
+        int dz = rover.getZ() - player.getBlockZ();
+        player.sendSystemMessage(Component.translatable("message.neroruins.recovery.gallery_scan",
+                Bearing.describe(dx, dz), Math.round(Math.hypot(dx, dz))));
+        return true;
+    }
+
+    private static void status(ServerPlayer player, RecoveryRules.Stage stage, boolean signal,
+            NerospaceAir.State air, int light) {
+        var power = message(signal ? "status_power_on" : "status_power_off")
+                .withStyle(signal ? ChatFormatting.GREEN : ChatFormatting.RED);
+        var pressure = message(switch (air) {
+            case BREATHABLE -> "status_air_on";
+            case VACUUM -> "status_air_off";
+            case UNAVAILABLE -> "status_air_unknown";
+        }).withStyle(air == NerospaceAir.State.BREATHABLE ? ChatFormatting.GREEN : ChatFormatting.RED);
+        var task = message(!signal || air != NerospaceAir.State.BREATHABLE ? "status_restore"
+                : stage == RecoveryRules.Stage.OFFLINE ? "status_commission"
+                : light < RecoveryRules.LIGHT_STABLE ? "status_boot"
+                : stage == RecoveryRules.Stage.ONLINE ? "status_find_box" : "status_replay")
+                .withStyle(ChatFormatting.AQUA);
+        player.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable(
+                "message.neroruins.recovery.status", power, pressure, task)));
     }
 
     private static void transmission(ServerPlayer player) {
@@ -218,7 +259,7 @@ public final class FrontierRecovery {
 
     public static void hint(ServerPlayer player) { tell(player, "hint"); }
 
-    private static Component message(String key) { return Component.translatable("message.neroruins.recovery." + key); }
+    private static MutableComponent message(String key) { return Component.translatable("message.neroruins.recovery." + key); }
 
     private static boolean tell(ServerPlayer player, String key) {
         player.sendSystemMessage(message(key));

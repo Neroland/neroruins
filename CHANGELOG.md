@@ -18,7 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   follow fresh footprints after the signal cuts, and collect a placeable Martian Trace Fossil.
   The first specimen is shared per lab; the recording can be replayed.
 - **Frontier Recovery gallery.** Creative operators can run `/neroruins gallery recovery` to
-  rehearse the full sequence on NeroSpace Mars with a real Oxygen Generator, without changing survival progress.
+  rehearse the full sequence on NeroSpace Mars. A live power and oxygen readout, lit route, and normal
+  right-clicks guide you from commissioning to the fossil without changing survival progress.
 
 ## [0.10.0] - 2026-12-05
 

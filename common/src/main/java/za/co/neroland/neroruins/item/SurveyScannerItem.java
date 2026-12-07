@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import za.co.neroland.neroruins.worldgen.structure.FrontierRover;
 import za.co.neroland.neroruins.recovery.FrontierRecovery;
 import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -46,11 +47,10 @@ public final class SurveyScannerItem extends Item {
             //?} else {
             /*player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
             *///?}
-            var gallery = player.isShiftKeyDown() ? GalleryCommands.recoveryTarget(server, serverPlayer)
-                    : java.util.Optional.<BlockPos>empty();
+            var gallery = GalleryCommands.recoveryTarget(server, serverPlayer);
             Component reading = gallery.isPresent() ? roverBearing(serverPlayer, gallery.get(),
                     "message.neroruins.recovery.gallery_bearing")
-                    : player.isShiftKeyDown() && FrontierRecovery.isMars(server) ? roverSignal(server, serverPlayer)
+                    : player.isShiftKeyDown() && FrontierRecovery.isMars(server) && FrontierRecovery.nerospaceAvailable() ? roverSignal(server, serverPlayer)
                     : RuinLocator.nearest(server, serverPlayer.blockPosition(), found -> false)
                             .<Component>map(found -> Component.translatable("message.neroruins.scanner.signal",
                                     Component.translatable("family.neroruins." + found.family()),
@@ -67,6 +67,22 @@ public final class SurveyScannerItem extends Item {
     private static Component roverSignal(ServerLevel level, ServerPlayer player) {
         var pos = level.findNearestMapStructure(FRONTIER_ROVERS, player.blockPosition(), ROVER_SEARCH_RADIUS, false);
         if (pos == null) return Component.translatable("message.neroruins.recovery.no_signal_found");
+        // Vanilla locate returns the placement grid, not the wreck itself. Once the start chunk is
+        // present, give the actual outline center and elevation without pulling in any extra chunks.
+        var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk != null) {
+            for (var start : chunk.getAllStarts().entrySet()) {
+                if (start.getKey() instanceof FrontierRover && start.getValue().isValid()) {
+                    BlockPos center = start.getValue().getBoundingBox().getCenter();
+                    int dx = center.getX() - player.getBlockX();
+                    int dz = center.getZ() - player.getBlockZ();
+                    long distance = Math.round(Math.hypot(dx, dz));
+                    if (distance <= 3) return Component.translatable("message.neroruins.recovery.rover_here", center.getY());
+                    return Component.translatable("message.neroruins.recovery.rover_precise",
+                            Bearing.describe(dx, dz), distance, center.getY());
+                }
+            }
+        }
         return roverBearing(player, pos, "message.neroruins.recovery.bearing");
     }
 

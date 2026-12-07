@@ -39,8 +39,9 @@ available at smaller labs or the relic vault. Operators can rehearse it in the [
    four amber light strips come on. The panel turns teal and lights the room once the atmosphere is
    stable. If power or air fails, it goes dark and reboots when supplies are restored.
 3. The lab reports a weak rover signal. At the Martian surface, **sneak-use a Survey Scanner** for
-   a bearing and approximate distance to the nearest wreck. Normal use still finds ruins. Follow
-   the signal, find the partly buried rover, and claim its salvage vault to get the **Rover Black
+   a bearing and approximate distance to the nearest wreck. Once the rover's chunk loads, the scanner
+   reports a precise bearing and elevation, and tells you when you are directly over the wreck. Normal
+   use still finds ruins. Claim the rover's salvage vault to get the **Rover Black
    Box**. If a wreck has already been claimed under your server's vault rules, move into another
    area and scan again for a different rover.
 4. Return to the working lab and sneak-use the panel with the Black Box in your inventory. The lab

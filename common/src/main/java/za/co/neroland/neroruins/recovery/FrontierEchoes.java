@@ -108,8 +108,12 @@ public final class FrontierEchoes {
         if (beat != scene.subtitle) {
             scene.subtitle = beat;
             viewers.forEach(player -> show(player, "recording_" + beat));
-            level.playSound(null, first, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS,
-                    0.6F, 0.65F + beat * 0.12F);
+            level.playSound(null, first, switch (beat) {
+                case 1 -> SoundEvents.IRON_DOOR_CLOSE;
+                case 2 -> SoundEvents.STONE_STEP;
+                case 3 -> SoundEvents.NOTE_BLOCK_BASS.value();
+                default -> SoundEvents.NOTE_BLOCK_CHIME.value();
+            }, SoundSource.BLOCKS, beat == 3 ? 0.7F : 0.45F, 0.72F + beat * 0.09F);
         }
         // One survivor stays at the console, while the second crosses the room and kneels by the vent.
         silhouette(level, Vec3.atBottomCenterOf(at(origin, scene.route.get(0))), -0.26, false);
@@ -134,14 +138,16 @@ public final class FrontierEchoes {
                     // The noise is part of the encounter, not a new guardian or persistent entity.
                     level.playSound(null, tile, SoundEvents.IRON_DOOR_CLOSE, SoundSource.BLOCKS, 0.7F, 0.52F);
                     level.sendParticles(ParticleTypes.ASH, where.x, where.y + 0.65, where.z, 16, 0.22, 0.28, 0.22, 0);
-                    viewers.forEach(player -> show(player, "sample"));
+                    viewers.forEach(player -> show(player, cache.galleryRole() == GalleryRole.LAB
+                            ? "gallery_extract" : "sample"));
                 }
             }
             return;
         }
         mark(level, where);
         if (scene.extraction == 0 && (now - scene.start) % (STEP_TICKS * 3) == 0) {
-            for (ServerPlayer player : viewers) point(player, "sample_direction", tile);
+            for (ServerPlayer player : viewers) point(player, cache.galleryRole() == GalleryRole.LAB
+                    ? "gallery_extract_direction" : "sample_direction", tile);
         }
         if (cache.echoFossilClaimed()) {
             if (viewers.stream().anyMatch(player -> close(player, where, 0.72))) {
@@ -151,7 +157,8 @@ public final class FrontierEchoes {
             return;
         }
         ServerPlayer collector = viewers.stream().filter(player -> player.isShiftKeyDown() && close(player, where, 0.72)
-                && player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty()).findFirst().orElse(null);
+                && (cache.galleryRole() == GalleryRole.LAB
+                || (player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty()))).findFirst().orElse(null);
         scene.extraction = EchoSequence.nextExtraction(scene.extraction, collector != null, STEP_TICKS);
         if (collector == null) {
             return;
@@ -165,7 +172,10 @@ public final class FrontierEchoes {
             cache.claimEchoFossil();
             cache.echoSession(null);
             level.playSound(null, tile, SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.8F, 1.3F);
-            viewers.forEach(player -> show(player, "gallery_sample"));
+            viewers.forEach(player -> {
+                show(player, "gallery_sample");
+                player.sendSystemMessage(Component.translatable(KEY + "gallery_complete"));
+            });
             return;
         }
         var inventory = collector.getInventory();
@@ -201,11 +211,17 @@ public final class FrontierEchoes {
     }
 
     private static void silhouette(ServerLevel level, Vec3 base, double offset, boolean kneeling) {
-        double height = kneeling ? 0.75 : 1.35;
+        double height = kneeling ? 0.85 : 1.58;
         double x = base.x + offset;
-        level.sendParticles(ParticleTypes.END_ROD, x, base.y + height + 0.24, base.z, 3, 0.08, 0.09, 0.08, 0);
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, base.y + height - 0.12, base.z, 6, 0.19, 0.18, 0.08, 0);
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, base.y + height / 3, base.z, 4, 0.13, 0.19, 0.09, 0);
+        level.sendParticles(ParticleTypes.END_ROD, x, base.y + height, base.z, 1, 0, 0, 0, 0);
+        for (int side : FEET) {
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x + side * 0.21,
+                    base.y + height * 0.78, base.z, 2, 0.025, 0.025, 0.025, 0.006);
+            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x + side * 0.13,
+                    base.y + height * 0.23, base.z + (kneeling ? 0.15 : 0), 2, 0.02, 0.06, 0.02, 0.005);
+        }
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, x,
+                base.y + height * 0.55, base.z, 2, 0.03, 0.10, 0.03, 0.006);
     }
 
     private static void mark(ServerLevel level, Vec3 where) {

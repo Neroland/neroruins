@@ -18,12 +18,9 @@ Build the gallery in a flat, empty area: it clears the space it uses.
 ## Frontier Recovery test range
 
 1. On NeroSpace Mars, find empty ground away from landing pads, other oxygen equipment and terraformed terrain. In Creative, run `/neroruins gallery recovery` from the northwest corner.
-2. Turn on **PANEL POWER** and **OXYGEN SUPPLY**. The adjacent Core Creative Battery powers the real NeroSpace Oxygen Generator. Let it fill the area, then sneak-use the panel with both hands empty. Wait for the four startup lights. Turn **OXYGEN SUPPLY** off and let the oxygen dissipate to test an air outage; the panel power switch tests an independent redstone outage.
-3. Take a **Survey Scanner** from Creative and sneak-use it for a bearing to **Rover 07**. At the rover,
-   sneak-use the vault with empty hands to record the practice Black Box. Return to the panel to decode it.
-4. Sneak-use the **top** of the panel to play the crew echo, follow the footprints, and crouch at
-   the marked vent to test recovery. The display by the entrance shows the fossil you would earn in survival.
-   Sneak-use a **side** to preview the resupply offer.
+2. Turn on **PANEL POWER** and **OXYGEN SUPPLY**. The adjacent Core Creative Battery runs the real NeroSpace Oxygen Generator. Right-click the lab panel to see power, air, and the current objective. Once pressurised, the same click starts commissioning.
+3. After the startup lights, right-click the panel for the rover bearing. Follow the lit strip and right-click the Black Box. You can also right-click with a **Survey Scanner** to test the signal. Return and right-click the lab panel to decode.
+4. Right-click the panel again to play the crew echo. Follow the footprints and hold sneak at the marked vent, even with a scanner in hand. The entrance display shows the fossil you would earn in survival. Sneak-right-click the lab panel to preview resupply. Switch either input off and back on to test a recovery without losing your progress.
 5. Return to the exact starting block and run `/neroruins gallery clear recovery`.
 
 The range uses real NeroSpace oxygen, but it is isolated from survival claims, item exchanges, and progression. It does not test natural Mars structure placement. The command refuses to build without NeroSpace or outside Mars; clearing an old range remains available.

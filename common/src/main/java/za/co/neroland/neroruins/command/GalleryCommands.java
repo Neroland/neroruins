@@ -96,12 +96,18 @@ public final class GalleryCommands {
     }
 
     private static final SuggestionProvider<CommandSourceStack> FAMILY_SUGGESTIONS = (context, builder) ->
-            SharedSuggestionProvider.suggest(GalleryLayout.familiesPresent(templatePaths(context.getSource().getLevel())),
+            SharedSuggestionProvider.suggest(GalleryLayout.familiesPresent(templatePaths(context.getSource().getLevel()))
+                    .stream().filter(GalleryCommands::hasFamilyDependency),
                     builder);
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> family() {
         return RequiredArgumentBuilder.<CommandSourceStack, String>argument("family", StringArgumentType.word())
                 .suggests(FAMILY_SUGGESTIONS);
+    }
+
+    private static boolean hasFamilyDependency(String family) {
+        return !"survey_lab".equals(family)
+                || za.co.neroland.neroruins.platform.Services.PLATFORM.isModLoaded("nerospace");
     }
 
     private static Optional<String> family(CommandContext<CommandSourceStack> context) {
@@ -205,6 +211,10 @@ public final class GalleryCommands {
     private static int build(CommandSourceStack source, Optional<String> family) {
         ServerPlayer player = creativePlayer(source);
         if (player == null || !(player.level() instanceof ServerLevel level)) return 0;
+        if (family.isPresent() && !hasFamilyDependency(family.get())) {
+            source.sendFailure(Component.translatable("command.neroruins.gallery.survey_needs_nerospace"));
+            return 0;
+        }
         if (!knownFamily(source, level, family)) return 0;
         BlockPos origin = player.blockPosition();
         Showcase showcase = showcase(level, family);
@@ -344,7 +354,25 @@ public final class GalleryCommands {
                 level.setBlock(origin.offset(x, 0, z), x < 18 ? floorState : rust, Block.UPDATE_CLIENTS);
             }
         }
-        // A low, open wreck silhouette, built with NeroRuins blocks so no planet mod is required.
+        // A two-tone strip leads from the station deck to the wreck without blocking the echo route.
+        for (int x = 3; x <= 33; x++) {
+            level.setBlock(origin.offset(x, 0, 9), x < 18 ? hull : rust, Block.UPDATE_CLIENTS);
+            if (x % 4 == 1) {
+                level.setBlock(origin.offset(x, 0, 8), Blocks.OCHRE_FROGLIGHT.defaultBlockState(), Block.UPDATE_CLIENTS);
+                level.setBlock(origin.offset(x, 0, 10), Blocks.OCHRE_FROGLIGHT.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
+        // Rear gantry leaves the lab open to the real NeroSpace oxygen field.
+        for (int x = 3; x <= 15; x++) {
+            level.setBlock(origin.offset(x, 3, 16), hull, Block.UPDATE_CLIENTS);
+            if (x == 3 || x == 15) {
+                for (int y = 1; y <= 2; y++) level.setBlock(origin.offset(x, y, 16), hull, Block.UPDATE_CLIENTS);
+            } else if (x % 4 == 0) {
+                level.setBlock(origin.offset(x, 3, 16), Blocks.SEA_LANTERN.defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+        }
+        label(level, origin.offset(8, 4, 16), Component.translatable("command.neroruins.gallery.recovery.gantry"));
+        // Low open wreck gives the operator a clear approach to the Black Box.
         for (int dx : new int[] {-2, 2}) {
             for (int dz = -2; dz <= 3; dz++) {
                 level.setBlock(rover.offset(dx, 0, dz), rust, Block.UPDATE_CLIENTS);
