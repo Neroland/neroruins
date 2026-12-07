@@ -18,9 +18,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import za.co.neroland.neroruins.command.GalleryLayout;
 import za.co.neroland.neroruins.config.NeroRuinsConfig;
 import za.co.neroland.neroruins.data.ClaimLedger;
@@ -39,12 +37,17 @@ public final class FrontierRecovery {
 
     private FrontierRecovery() { }
 
+    public static boolean nerospaceAvailable() {
+        return NerospaceAir.available();
+    }
+
     public static boolean isMars(ServerLevel level) {
         return "nerospace:mars".equals(level.dimension().identifier().toString());
     }
 
     public static boolean isSite(ServerLevel level, VaultCacheBlockEntity cache) {
-        return RecoveryRules.isSite(level.dimension().identifier().toString(), cache.structure(), cache.lootTable());
+        return nerospaceAvailable()
+                && RecoveryRules.isSite(level.dimension().identifier().toString(), cache.structure(), cache.lootTable());
     }
 
     /** Supplies are checked in place, never by loading a neighbouring chunk or scanning a room. */
@@ -63,7 +66,7 @@ public final class FrontierRecovery {
     private static void tickLight(ServerLevel server, BlockPos pos, BlockState state, VaultCacheBlockEntity cache) {
         int previous = state.getValue(VaultCacheBlock.RECOVERY_LIGHT);
         boolean supplied = NeroRuinsConfig.VAULTS_ENABLED.get() && suppliedPower(server, pos)
-                && air(server, cache) == NerospaceAir.State.BREATHABLE;
+                && NerospaceAir.at(server, pos.above()) == NerospaceAir.State.BREATHABLE;
         if (!supplied) FrontierEchoes.cancel(server, pos, cache);
         int next = RecoveryRules.light(previous, true, supplied);
         if (previous == next) return;
@@ -104,6 +107,8 @@ public final class FrontierRecovery {
         boolean gallery = cache.galleryRole() != GalleryRole.NONE;
         if (!gallery && !isSite(level, cache)) return false;
         if (gallery && !player.getAbilities().instabuild) return tell(player, "gallery_creative");
+        if (gallery && !nerospaceAvailable()) return tell(player, "air_unavailable");
+        if (gallery && !isMars(level)) return tell(player, "gallery_mars_only");
         if (player.isSpectator() || !cache.stillValid(player)) return true;
         if (!NeroRuinsConfig.VAULTS_ENABLED.get()) return tell(player, "disabled");
 
@@ -119,7 +124,7 @@ public final class FrontierRecovery {
         if (cache.sealed() || (stage == RecoveryRules.Stage.OFFLINE && !claimed)) return tell(player, "open_vault");
 
         boolean signal = suppliedPower(level, pos);
-        var air = signal ? air(level, cache) : NerospaceAir.State.VACUUM;
+        var air = signal ? NerospaceAir.at(level, pos.above()) : NerospaceAir.State.VACUUM;
         if (air == NerospaceAir.State.UNAVAILABLE) return tell(player, "air_unavailable");
         boolean booted = cache.getBlockState().getValue(VaultCacheBlock.RECOVERY_LIGHT) == RecoveryRules.LIGHT_STABLE;
         return switch (RecoveryRules.action(stage, claimed, signal, air == NerospaceAir.State.BREATHABLE, booted)) {
@@ -175,16 +180,6 @@ public final class FrontierRecovery {
         return tell(player, decode ? "analysed" : "resupplied");
     }
 
-    private static NerospaceAir.State air(ServerLevel level, VaultCacheBlockEntity cache) {
-        BlockPos pos = cache.getBlockPos();
-        if (cache.galleryRole() != GalleryRole.LAB) return NerospaceAir.at(level, pos.above());
-        BlockPos toggle = pos.offset(0, 0, GalleryLayout.Recovery.AIR_Z_OFFSET);
-        if (!loaded(level, toggle)) return NerospaceAir.State.VACUUM;
-        BlockState valve = level.getBlockState(toggle);
-        return valve.is(Blocks.LEVER) && valve.getValue(BlockStateProperties.POWERED)
-                ? NerospaceAir.State.BREATHABLE : NerospaceAir.State.VACUUM;
-    }
-
     private static boolean galleryRover(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache) {
         BlockPos lab = cache.getBlockPos().offset(GalleryLayout.Recovery.LAB_X - GalleryLayout.Recovery.ROVER_X, 0, 0);
         if (!loaded(level, lab) || !(level.getBlockEntity(lab) instanceof VaultCacheBlockEntity panel)
@@ -195,8 +190,10 @@ public final class FrontierRecovery {
         return tell(player, "gallery_box");
     }
 
-    public static void galleryHint(ServerPlayer player, VaultCacheBlockEntity cache) {
+    public static void galleryHint(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache) {
         tell(player, !player.getAbilities().instabuild ? "gallery_creative"
+                : !nerospaceAvailable() ? "air_unavailable"
+                : !isMars(level) ? "gallery_mars_only"
                 : cache.galleryRole() == GalleryRole.ROVER ? "gallery_rover_hint" : "gallery_panel_hint");
     }
 

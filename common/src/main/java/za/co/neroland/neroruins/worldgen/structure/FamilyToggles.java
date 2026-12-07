@@ -3,6 +3,7 @@ package za.co.neroland.neroruins.worldgen.structure;
 import java.util.function.BooleanSupplier;
 
 import za.co.neroland.neroruins.config.NeroRuinsConfig;
+import za.co.neroland.neroruins.platform.Services;
 
 /**
  * The per-family {@code worldgen.<family>.enabled} kill switches. A disabled family's hubs find no start,
@@ -13,6 +14,7 @@ public final class FamilyToggles {
     private FamilyToggles() { }
 
     public static boolean enabled(String family) {
+        if ("survey_lab".equals(family) && !Services.PLATFORM.isModLoaded("nerospace")) return false;
         BooleanSupplier toggle = switch (family) {
             case "lattice_temple" -> NeroRuinsConfig.LATTICE_TEMPLES::get;
             case "halcyon_ark" -> NeroRuinsConfig.HALCYON_ARKS::get;

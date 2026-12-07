@@ -7,6 +7,7 @@ import za.co.neroland.neroruins.NeroRuinsCommon;
 import za.co.neroland.neroruins.platform.Services;
 import za.co.neroland.neroruins.worldgen.placement.SatellitePlacement;
 import za.co.neroland.neroruins.worldgen.structure.ComplexHub;
+import za.co.neroland.neroruins.worldgen.structure.FrontierRover;
 import za.co.neroland.neroruins.worldgen.structure.SatelliteStructure;
 
 //? if >=26.3 {
@@ -31,6 +32,13 @@ public final class ModWorldgen {
             STRUCTURES.register("satellite", key -> () -> SatelliteStructure.CODEC);
             //?} else {
             /*STRUCTURES.register("satellite", key -> () -> SatelliteStructure.CODEC.codec());
+            *///?}
+
+    public static final RegistrationProvider.RegistryEntry<StructureType<FrontierRover>> FRONTIER_ROVER =
+            //? if >=1.20.5 {
+            STRUCTURES.register("frontier_rover", key -> () -> FrontierRover.CODEC);
+            //?} else {
+            /*STRUCTURES.register("frontier_rover", key -> () -> FrontierRover.CODEC.codec());
             *///?}
 
     //? if >=26.3 {

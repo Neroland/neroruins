@@ -11,6 +11,10 @@ final class NerospaceAir {
 
     private NerospaceAir() { }
 
+    static boolean available() {
+        return Hook.QUERY != null;
+    }
+
     static State at(ServerLevel level, BlockPos position) {
         Method query = Hook.QUERY;
         if (query == null) return State.UNAVAILABLE;

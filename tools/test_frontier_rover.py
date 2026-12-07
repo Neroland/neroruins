@@ -17,7 +17,12 @@ class FrontierRoverTest(unittest.TestCase):
 
     def test_rover_is_mars_only_and_has_a_locate_tag(self):
         structure = json.loads((DATA / "worldgen/structure/frontier_rover.json").read_text())
+        self.assertEqual("neroruins:frontier_rover", structure["type"])
         self.assertEqual("#neroruins:has_structure/survey_lab", structure["biomes"])
+        self.assertEqual(structure["biomes"], structure["layout"]["biomes"])
+        self.assertEqual("neroruins:frontier_rover", structure["layout"]["start_pool"])
+        # Depth zero returns before writing the start piece in Minecraft 26.3.
+        self.assertEqual(1, structure["layout"]["size"])
         biomes = json.loads((DATA / "tags/worldgen/biome/has_structure/survey_lab.json").read_text())
         self.assertTrue(all(row["id"].startswith("nerospace:mars_") and not row["required"]
                             for row in biomes["values"]))
@@ -26,6 +31,7 @@ class FrontierRoverTest(unittest.TestCase):
 
     def test_rover_template_contains_accessible_vault_with_guaranteed_black_box(self):
         spec, = json.loads((ROOT / "tools/templates/frontier_rover.json").read_text())["templates"]
+        self.assertFalse(spec.get("connectors"), "The wreck must remain a single piece at Jigsaw depth one.")
         vault, = spec["vaults"]
         self.assertFalse(vault["puzzle"])
         self.assertEqual("neroruins:chests/frontier_rover", vault["loot_table"])

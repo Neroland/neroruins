@@ -44,6 +44,7 @@ import net.minecraft.world.phys.AABB;
 import za.co.neroland.neroruins.NeroRuinsCommon;
 import za.co.neroland.neroruins.lattice.GlyphStoneBlock;
 import za.co.neroland.neroruins.lore.LogCatalog;
+import za.co.neroland.neroruins.recovery.FrontierRecovery;
 import za.co.neroland.neroruins.puzzle.BallastPlateBlock;
 import za.co.neroland.neroruins.puzzle.BallastPuzzle;
 import za.co.neroland.neroruins.puzzle.PuzzleSeedProcessor;
@@ -309,6 +310,21 @@ public final class GalleryCommands {
     private static int buildRecovery(CommandSourceStack source) {
         ServerPlayer player = creativePlayer(source);
         if (player == null || !(player.level() instanceof ServerLevel level)) return 0;
+        if (!FrontierRecovery.nerospaceAvailable()) {
+            source.sendFailure(Component.translatable("command.neroruins.gallery.recovery.needs_nerospace"));
+            return 0;
+        }
+        if (!FrontierRecovery.isMars(level)) {
+            source.sendFailure(Component.translatable("message.neroruins.recovery.gallery_mars_only"));
+            return 0;
+        }
+        Block floor = registeredBlock("nerospace", "station_floor");
+        Block oxygen = registeredBlock("nerospace", "oxygen_generator");
+        Block battery = registeredBlock("nerolandcore", "creative_battery");
+        if (floor == Blocks.AIR || oxygen == Blocks.AIR || battery == Blocks.AIR) {
+            source.sendFailure(Component.translatable("command.neroruins.gallery.recovery.needs_equipment"));
+            return 0;
+        }
         var bounds = GalleryLayout.Recovery.BOUNDS;
         BlockPos origin = player.blockPosition();
         if (!level.isInWorldBounds(origin.offset(bounds.minX(), bounds.minY(), bounds.minZ()))
@@ -320,11 +336,12 @@ public final class GalleryCommands {
 
         BlockPos lab = origin.offset(GalleryLayout.Recovery.LAB_X, GalleryLayout.Recovery.Y, GalleryLayout.Recovery.Z);
         BlockPos rover = origin.offset(GalleryLayout.Recovery.ROVER_X, GalleryLayout.Recovery.Y, GalleryLayout.Recovery.Z);
+        BlockState floorState = floor.defaultBlockState();
         BlockState hull = ModBlocks.SURVEY_HULL.get().defaultBlockState();
         BlockState rust = ModBlocks.RUSTED_SURVEY_HULL.get().defaultBlockState();
         for (int x = bounds.minX(); x <= bounds.maxX(); x++) {
             for (int z = bounds.minZ(); z <= bounds.maxZ(); z++) {
-                level.setBlock(origin.offset(x, 0, z), x < 18 ? hull : rust, Block.UPDATE_CLIENTS);
+                level.setBlock(origin.offset(x, 0, z), x < 18 ? floorState : rust, Block.UPDATE_CLIENTS);
             }
         }
         // A low, open wreck silhouette, built with NeroRuins blocks so no planet mod is required.
@@ -341,12 +358,18 @@ public final class GalleryCommands {
             return 0;
         }
         BlockPos signal = lab.offset(GalleryLayout.Recovery.SIGNAL_X_OFFSET, 0, 0);
-        BlockPos air = lab.offset(0, 0, GalleryLayout.Recovery.AIR_Z_OFFSET);
+        BlockPos generator = lab.offset(GalleryLayout.Recovery.OXYGEN_X_OFFSET, 0, GalleryLayout.Recovery.OXYGEN_Z_OFFSET);
+        BlockPos oxygenSwitch = generator.south();
         BlockState lever = Blocks.LEVER.defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR);
         level.setBlock(signal, lever, Block.UPDATE_ALL);
-        level.setBlock(air, lever, Block.UPDATE_ALL);
+        // An adjacent wired NeroSpace 2.13 generator runs only when its lever is powered.
+        level.setBlock(oxygenSwitch, lever, Block.UPDATE_ALL);
+        // The Core battery pushes directly into adjacent receivers. NeroSpace controls the oxygen field.
+        level.setBlock(generator.east(), battery.defaultBlockState(), Block.UPDATE_ALL);
+        level.setBlock(generator, oxygen.defaultBlockState(), Block.UPDATE_ALL);
         label(level, signal.above(2), Component.translatable("command.neroruins.gallery.recovery.signal"));
-        label(level, air.above(2), Component.translatable("command.neroruins.gallery.recovery.air"));
+        label(level, oxygenSwitch.above(2), Component.translatable("command.neroruins.gallery.recovery.air"));
+        label(level, generator.above(3), Component.translatable("command.neroruins.gallery.recovery.generator"));
         label(level, lab.above(3), Component.translatable("command.neroruins.gallery.recovery.lab"));
         label(level, rover.above(3), Component.translatable("command.neroruins.gallery.recovery.rover"))
                 .addTag(RECOVERY_MARKER);
@@ -355,6 +378,10 @@ public final class GalleryCommands {
         label(level, display.above(2), Component.translatable("command.neroruins.gallery.recovery.display"));
         source.sendSuccess(() -> Component.translatable("command.neroruins.gallery.recovery.built"), false);
         return Command.SINGLE_SUCCESS;
+    }
+
+    private static Block registeredBlock(String namespace, String path) {
+        return BuiltInRegistries.BLOCK.getOptional(Identifier.fromNamespaceAndPath(namespace, path)).orElse(Blocks.AIR);
     }
 
     private static boolean galleryPanel(ServerLevel level, BlockPos at, GalleryRole role) {
@@ -366,7 +393,8 @@ public final class GalleryCommands {
 
     /** A nearby gallery-only scanner target. The real Mars scan is unchanged outside the test range. */
     public static Optional<BlockPos> recoveryTarget(ServerLevel level, ServerPlayer player) {
-        if (!player.getAbilities().instabuild) return Optional.empty();
+        if (!player.getAbilities().instabuild || !FrontierRecovery.nerospaceAvailable()
+                || !FrontierRecovery.isMars(level)) return Optional.empty();
         return level.getEntitiesOfClass(ArmorStand.class, player.getBoundingBox().inflate(36, 8, 36),
                 GalleryCommands::isRecoveryMarker).stream().map(entity -> entity.blockPosition().below(3))
                 .filter(pos -> level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null

@@ -140,7 +140,11 @@ class GalleryLayoutTest {
         int z = GalleryLayout.Recovery.Z;
         assertFalse(box.contains(0, 0, 0));
         assertTrue(box.contains(lab + GalleryLayout.Recovery.SIGNAL_X_OFFSET, y + 2, z));
-        assertTrue(box.contains(lab, y + 2, z + GalleryLayout.Recovery.AIR_Z_OFFSET));
+        int generatorX = lab + GalleryLayout.Recovery.OXYGEN_X_OFFSET;
+        int generatorZ = z + GalleryLayout.Recovery.OXYGEN_Z_OFFSET;
+        assertTrue(box.contains(generatorX, y + 3, generatorZ)); // Generator and floating label
+        assertTrue(box.contains(generatorX + 1, y, generatorZ)); // Creative Battery
+        assertTrue(box.contains(generatorX, y + 2, generatorZ + 1)); // Oxygen supply lever and label
         assertTrue(box.contains(rover, y + 3, z));
         assertTrue(box.contains(GalleryLayout.Recovery.DISPLAY_X, y + 2, GalleryLayout.Recovery.DISPLAY_Z));
         assertTrue(rover - lab > 14 && rover - lab < 36);

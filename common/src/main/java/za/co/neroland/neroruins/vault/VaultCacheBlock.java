@@ -61,7 +61,7 @@ public final class VaultCacheBlock extends BaseEntityBlock {
                 && level.getBlockEntity(pos) instanceof VaultCacheBlockEntity cache) {
             if (level instanceof ServerLevel galleryLevel && cache.galleryRole() != VaultCacheBlockEntity.GalleryRole.NONE) {
                 if (!player.isShiftKeyDown() || (!player.getMainHandItem().isEmpty() || !player.getOffhandItem().isEmpty())) {
-                    FrontierRecovery.galleryHint(serverPlayer, cache);
+                    FrontierRecovery.galleryHint(serverPlayer, galleryLevel, cache);
                 } else {
                     FrontierRecovery.use(serverPlayer, galleryLevel, cache, hit.getDirection() == Direction.UP);
                 }
