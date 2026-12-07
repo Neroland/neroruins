@@ -3,7 +3,7 @@
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
 **Status:** beta — version `0.8.1`. Six ruin families with puzzles, guardians, per-player vaults,
-relics, data logs and expedition tools. Requires **Neroland Core 1.27.0**; most ruins generate on
+relics, data logs and expedition tools. Requires **Neroland Core 1.29.0**; most ruins generate on
 **Nerospace**'s worlds. Player documentation lives in the [wiki](wiki/Home.md).
 
 The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta, respectively.
