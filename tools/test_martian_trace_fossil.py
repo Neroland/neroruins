@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from gen_assets import ASSETS, RESOURCES, fossil_display_assets
+from gen_assets import ASSETS, FOSSIL_LOOT, OVERLAY_26_3, RESOURCES, fossil_display_assets, generated_overlay_assets
 
 NAME = "martian_trace_fossil"
 ID = f"neroruins:{NAME}"
@@ -35,6 +35,15 @@ class MartianTraceFossilAssetsTest(unittest.TestCase):
         self.assertEqual([{"type": "minecraft:item", "name": ID}], pool["entries"])
         for path, content in outputs.items():
             self.assertEqual(content, (RESOURCES / path).read_bytes(), str(path))
+
+    def test_26_3_loot_overlay_keeps_the_drop_and_uses_modern_explosion_condition(self):
+        overlay = dict(generated_overlay_assets())[FOSSIL_LOOT]
+        self.assertEqual(overlay, (OVERLAY_26_3 / FOSSIL_LOOT).read_bytes())
+        pool, = json.loads(overlay)["pools"]
+        self.assertEqual({"type": "minecraft:survives_explosion"}, pool["condition"])
+        self.assertNotIn("conditions", pool)
+        self.assertEqual(1, pool["rolls"])
+        self.assertEqual([{"type": "minecraft:item", "name": ID}], pool["entries"])
 
 
 if __name__ == "__main__":

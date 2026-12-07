@@ -9,6 +9,9 @@ from build_templates import SPEC_DIRECTORY, build_template
 
 RESOURCES = Path(__file__).resolve().parents[1] / "common/src/main/resources"
 ASSETS = Path("assets/neroruins")
+OVERLAY_26_3 = RESOURCES.with_name("resources-26.3")
+FOSSIL_NAME = "martian_trace_fossil"
+FOSSIL_LOOT = Path(f"data/neroruins/loot_table/blocks/{FOSSIL_NAME}.json")
 
 
 def png_bytes(pixels):
@@ -135,7 +138,7 @@ def fossil_display_housing():
 
 
 def fossil_display_assets():
-    name = "martian_trace_fossil"
+    name = FOSSIL_NAME
     stem = f"block/{name}"
     block_id = f"neroruins:{stem}"
     variants = {}
@@ -171,14 +174,24 @@ def fossil_display_assets():
     yield ASSETS / f"items/{name}.json", json_bytes({
         "model": {"type": "minecraft:model", "model": f"neroruins:item/{name}"},
     })
-    yield Path(f"data/neroruins/loot_table/blocks/{name}.json"), json_bytes({
+    yield FOSSIL_LOOT, fossil_loot_bytes(modern=False)
+
+
+def fossil_loot_bytes(*, modern):
+    condition = ({"condition": {"type": "minecraft:survives_explosion"}} if modern
+                 else {"conditions": [{"condition": "minecraft:survives_explosion"}]})
+    return json_bytes({
         "type": "minecraft:block",
         "pools": [{
             "rolls": 1,
-            "entries": [{"type": "minecraft:item", "name": f"neroruins:{name}"}],
-            "conditions": [{"condition": "minecraft:survives_explosion"}],
+            "entries": [{"type": "minecraft:item", "name": f"neroruins:{FOSSIL_NAME}"}],
+            **condition,
         }],
     })
+
+
+def generated_overlay_assets():
+    yield FOSSIL_LOOT, fossil_loot_bytes(modern=True)
 
 
 def generated_assets():
@@ -224,14 +237,15 @@ def main():
     parser.add_argument("--check", action="store_true", help="verify checked-in assets without rewriting them")
     args = parser.parse_args()
     stale = []
-    for relative_path, content in generated_assets():
-        path = RESOURCES / relative_path
-        if args.check:
-            if not path.is_file() or path.read_bytes() != content:
-                stale.append(relative_path.as_posix())
-        else:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(content)
+    for root, outputs in ((RESOURCES, generated_assets()), (OVERLAY_26_3, generated_overlay_assets())):
+        for relative_path, content in outputs:
+            path = root / relative_path
+            if args.check:
+                if not path.is_file() or path.read_bytes() != content:
+                    stale.append(f"{root.name}/{relative_path.as_posix()}")
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
     if stale:
         parser.exit(1, "Run python tools/gen_assets.py to regenerate:\n" + "\n".join(stale) + "\n")
 
