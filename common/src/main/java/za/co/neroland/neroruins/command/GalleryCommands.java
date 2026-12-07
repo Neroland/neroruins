@@ -424,6 +424,16 @@ public final class GalleryCommands {
 
     private static ArmorStand label(ServerLevel level, BlockPos pos, Component name) {
         ArmorStand stand = new ArmorStand(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        // Invisible alone leaves a hitbox that catches clicks aimed down at the block under the label.
+        var labelData = new net.minecraft.nbt.CompoundTag();
+        labelData.putBoolean("Marker", true);
+        //? if >=1.21.6 {
+        stand.load(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING,
+                level.registryAccess(), labelData));
+        //?} else {
+        /*stand.load(labelData);
+        *///?}
+        stand.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
         stand.setCustomName(name);
         stand.setCustomNameVisible(true);
         stand.setInvisible(true);
