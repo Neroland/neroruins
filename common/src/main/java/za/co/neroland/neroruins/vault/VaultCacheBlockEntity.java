@@ -21,15 +21,26 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
     private boolean solved;
     /** The structure this cache belongs to, for the scoped {@code vault_claimed} milestone channel. */
     private String structure = "";
+    // World block state only: no player identifier, position history or telemetry.
+    private int recoveryStage;
     public VaultCacheBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.VAULT_CACHE.get(), pos, state); }
     public String lootTable() { return lootTable; }
     public boolean puzzle() { return puzzle; }
     public boolean sealed() { return puzzle && !solved; }
     public String structure() { return structure; }
 
+    public int recoveryStage() { return recoveryStage; }
+
+    public void setRecoveryStage(int stage) {
+        if (stage != recoveryStage + 1 || stage > 2) return;
+        recoveryStage = stage;
+        setChanged();
+    }
+
     /** Detaches a showcase copy from the world's per-structure vault counts (gallery use only). */
     public void demonstrationOnly() {
         structure = "";
+        recoveryStage = 0;
         setChanged();
     }
 
@@ -67,6 +78,7 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         output.putBoolean("puzzle", puzzle);
         output.putBoolean("solved", solved);
         output.putString("structure", structure);
+        if (recoveryStage != 0) output.putInt("recovery_stage", recoveryStage);
     }
 
     //? if >=1.21.6 {
@@ -90,6 +102,8 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         solved = input.getBooleanOr("solved", false);
         String owner = input.getStringOr("structure", "");
         structure = owner.length() <= 128 && Identifier.tryParse(owner) != null ? owner : "";
+        int recovered = input.getIntOr("recovery_stage", 0);
+        recoveryStage = recovered == 1 || recovered == 2 ? recovered : 0;
     }
 
     public Component getDisplayName() { return Component.translatable("container.neroruins.vault_cache"); }

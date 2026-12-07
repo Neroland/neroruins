@@ -5,6 +5,15 @@ All notable changes to **NeroRuins** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Frontier Recovery (Mars pilot).** After claiming a Martian Survey Lab sample vault, restore its
+  redstone interlock and breathable air to commission it. Return with hematite for an O₂ Reclaimer
+  and subsequent hull-plating resupplies. The vault remains an ordinary vault on normal use.
+  No required sibling mod, worldgen change, or new telemetry.
+
 ## [0.10.0] - 2026-12-05
 
 ### Added

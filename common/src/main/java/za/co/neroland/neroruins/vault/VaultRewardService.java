@@ -26,6 +26,7 @@ import za.co.neroland.neroruins.data.ClaimLedger;
 import za.co.neroland.neroruins.data.VaultClaimPolicy;
 import za.co.neroland.neroruins.loot.ChartFragmentLoot;
 import za.co.neroland.neroruins.progression.RuinMilestones;
+import za.co.neroland.neroruins.recovery.FrontierRecovery;
 import za.co.neroland.neroruins.puzzle.BallastPlateBlock;
 import za.co.neroland.neroruins.puzzle.BallastPuzzle;
 
@@ -101,6 +102,7 @@ public final class VaultRewardService {
         Result result = deliver(player, level, cache);
         if (result == Result.CLAIMED && cache.puzzle()) {
             RuinMilestones.firstVault(player);
+            if (FrontierRecovery.isSite(level, cache) && cache.recoveryStage() == 0) FrontierRecovery.hint(player);
             Identifier structure = Identifier.tryParse(cache.structure());
             if (structure != null && !cache.structure().isEmpty()) RuinMilestones.vaultClaimed(level.getServer(), structure);
         }

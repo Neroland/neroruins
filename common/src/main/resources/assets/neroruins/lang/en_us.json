@@ -443,5 +443,18 @@
   "map.layer.neroruins.expedition_target": "Expedition bearing",
   "map.neroruins.expedition_target": "Surveyor's Compass bearing",
   "map.layer.neroruins.rooms": "Ruin rooms",
-  "chart.neroruins.ruin": "Charted ruin"
+  "chart.neroruins.ruin": "Charted ruin",
+  "message.neroruins.recovery.hint": "Frontier Recovery: This sample vault doubles as the lab control panel. With both hands empty, sneak-use it to begin.",
+  "message.neroruins.recovery.disabled": "Frontier Recovery is disabled while vaults are disabled.",
+  "message.neroruins.recovery.open_vault": "Solve and claim this sample vault before commissioning the lab.",
+  "message.neroruins.recovery.no_signal": "Lab offline: connect a redstone signal to the sample vault.",
+  "message.neroruins.recovery.no_air": "Lab offline: use Nerospace life support to make the air above the sample vault breathable.",
+  "message.neroruins.recovery.air_unavailable": "This Nerospace build does not expose the breathable-zone check needed for Frontier Recovery.",
+  "message.neroruins.recovery.online": "Lab commissioned. Bring 8 raw hematite from Mars and sneak-use this panel again to analyse it.",
+  "message.neroruins.recovery.need_samples": "Sample analysis needs 8 raw hematite in your inventory.",
+  "message.neroruins.recovery.need_resupply": "The lab can exchange 16 raw hematite for 2 hull plating.",
+  "message.neroruins.recovery.analysed": "Initial analysis complete: O₂ Reclaimer received. Bring 16 more raw hematite any time for a hull-plating resupply.",
+  "message.neroruins.recovery.resupplied": "Resupply complete: 2 hull plating received.",
+  "message.neroruins.recovery.full": "Make room in your inventory. No samples were used.",
+  "message.neroruins.recovery.unavailable": "The recovery supplies are not available with these installed mods."
 }

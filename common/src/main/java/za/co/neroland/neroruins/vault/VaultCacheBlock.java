@@ -2,6 +2,7 @@ package za.co.neroland.neroruins.vault;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import za.co.neroland.nerolandcore.registry.BlockCodecs;
 import za.co.neroland.neroruins.menu.MenuOpener;
+import za.co.neroland.neroruins.recovery.FrontierRecovery;
 
 public final class VaultCacheBlock extends BaseEntityBlock {
     public static final MapCodec<VaultCacheBlock> CODEC = BlockCodecs.simple(VaultCacheBlock::new);
@@ -44,6 +46,9 @@ public final class VaultCacheBlock extends BaseEntityBlock {
     *///?}
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof VaultCacheBlockEntity cache) {
+            if (level instanceof ServerLevel serverLevel && player.isShiftKeyDown()
+                    && player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty()
+                    && FrontierRecovery.use(serverPlayer, serverLevel, cache)) return InteractionResult.SUCCESS;
             return MenuOpener.openOrConsume(serverPlayer, cache);
         }
         return InteractionResult.SUCCESS;
