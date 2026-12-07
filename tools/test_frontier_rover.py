@@ -3,12 +3,18 @@ import json
 import unittest
 
 from build_templates import ROOT, build_template
+from gen_assets import RESOURCES, generated_assets
 
 DATA = ROOT / "common/src/main/resources/data/neroruins"
 ASSETS = ROOT / "common/src/main/resources/assets/neroruins"
 
 
 class FrontierRoverTest(unittest.TestCase):
+    def test_generated_assets_match_shipped_files(self):
+        for relative_path, content in generated_assets():
+            with self.subTest(path=relative_path):
+                self.assertEqual(content, (RESOURCES / relative_path).read_bytes())
+
     def test_rover_is_mars_only_and_has_a_locate_tag(self):
         structure = json.loads((DATA / "worldgen/structure/frontier_rover.json").read_text())
         self.assertEqual("#neroruins:has_structure/survey_lab", structure["biomes"])

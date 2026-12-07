@@ -1,9 +1,33 @@
 {
   "variants": {
-    "sealed=false": {
+    "sealed=false,recovery_light=0": {
       "model": "neroruins:block/vault_cache_open"
     },
-    "sealed=true": {
+    "sealed=false,recovery_light=1": {
+      "model": "neroruins:block/vault_recovery_1"
+    },
+    "sealed=false,recovery_light=2": {
+      "model": "neroruins:block/vault_recovery_2"
+    },
+    "sealed=false,recovery_light=3": {
+      "model": "neroruins:block/vault_recovery_3"
+    },
+    "sealed=false,recovery_light=4": {
+      "model": "neroruins:block/vault_recovery_4"
+    },
+    "sealed=true,recovery_light=0": {
+      "model": "neroruins:block/vault_cache"
+    },
+    "sealed=true,recovery_light=1": {
+      "model": "neroruins:block/vault_cache"
+    },
+    "sealed=true,recovery_light=2": {
+      "model": "neroruins:block/vault_cache"
+    },
+    "sealed=true,recovery_light=3": {
+      "model": "neroruins:block/vault_cache"
+    },
+    "sealed=true,recovery_light=4": {
       "model": "neroruins:block/vault_cache"
     }
   }
