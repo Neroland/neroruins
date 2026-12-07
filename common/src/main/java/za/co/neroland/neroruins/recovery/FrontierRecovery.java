@@ -45,26 +45,36 @@ public final class FrontierRecovery {
 
     /** Supplies are checked in place, never by loading a neighbouring chunk or scanning a room. */
     public static void tick(Level level, BlockPos pos, BlockState state, VaultCacheBlockEntity cache) {
-        if (!(level instanceof ServerLevel server) || cache.recoveryStage() == 0 || !isSite(server, cache)
-                || Math.floorMod(level.getGameTime() + pos.asLong(), LIGHT_INTERVAL) != 0) return;
+        if (!(level instanceof ServerLevel server) || cache.recoveryStage() == 0 || !isSite(server, cache)) return;
+        if (Math.floorMod(level.getGameTime() + pos.asLong(), LIGHT_INTERVAL) == 0) {
+            tickLight(server, pos, state, cache);
+        }
+        if (cache.echoSession() != null
+                && cache.getBlockState().getValue(VaultCacheBlock.RECOVERY_LIGHT) == RecoveryRules.LIGHT_STABLE) {
+            FrontierEchoes.tick(server, pos, cache);
+        }
+    }
+
+    private static void tickLight(ServerLevel server, BlockPos pos, BlockState state, VaultCacheBlockEntity cache) {
         int previous = state.getValue(VaultCacheBlock.RECOVERY_LIGHT);
         boolean supplied = NeroRuinsConfig.VAULTS_ENABLED.get() && suppliedPower(server, pos)
                 && NerospaceAir.at(server, pos.above()) == NerospaceAir.State.BREATHABLE;
+        if (!supplied) FrontierEchoes.cancel(server, pos, cache);
         int next = RecoveryRules.light(previous, true, supplied);
         if (previous == next) return;
         // No neighbours are modified: the panel's actual light level rises as its four strips illuminate.
-        level.setBlock(pos, state.setValue(VaultCacheBlock.RECOVERY_LIGHT, next), Block.UPDATE_CLIENTS);
+        server.setBlock(pos, state.setValue(VaultCacheBlock.RECOVERY_LIGHT, next), Block.UPDATE_CLIENTS);
         if (next == 0) {
-            level.playSound(null, pos, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.5F, 0.7F);
+            server.playSound(null, pos, SoundEvents.PISTON_CONTRACT, SoundSource.BLOCKS, 0.5F, 0.7F);
             return;
         }
         float pitch = 0.65F + next * 0.12F;
-        level.playSound(null, pos, next == 1 ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.NOTE_BLOCK_HAT.value(),
+        server.playSound(null, pos, next == 1 ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.NOTE_BLOCK_HAT.value(),
                 SoundSource.BLOCKS, 0.7F, pitch);
         server.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 1.05,
                 pos.getZ() + 0.5, next * 3, 0.32, 0.08, 0.32, 0.03);
         if (next == RecoveryRules.LIGHT_STABLE) {
-            level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.65F, 0.9F);
+            server.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.65F, 0.9F);
             for (ServerPlayer player : server.players()) {
                 if (player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 144.0) {
                     player.connection.send(new ClientboundSetActionBarTextPacket(message("stable")));
@@ -85,7 +95,7 @@ public final class FrontierRecovery {
     }
 
     /** True when this interaction belongs to the recovery panel rather than the regular vault menu. */
-    public static boolean use(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache) {
+    public static boolean use(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache, boolean topFace) {
         if (!isSite(level, cache)) return false;
         if (player.isSpectator() || !cache.stillValid(player)) return true;
         if (!NeroRuinsConfig.VAULTS_ENABLED.get()) return tell(player, "disabled");
@@ -114,7 +124,11 @@ public final class FrontierRecovery {
                 yield tell(player, "online");
             }
             case DECODE -> exchange(player, level, cache, true);
-            case RESUPPLY -> exchange(player, level, cache, false);
+            case RESUPPLY -> {
+                if (!topFace) yield exchange(player, level, cache, false);
+                FrontierEchoes.start(player, level, cache);
+                yield true;
+            }
         };
     }
 
@@ -145,6 +159,7 @@ public final class FrontierRecovery {
         if (decode) {
             tell(player, "transmission_one");
             tell(player, "transmission_two");
+            tell(player, "echo_hint");
         }
         return tell(player, decode ? "analysed" : "resupplied");
     }

@@ -2,6 +2,7 @@ package za.co.neroland.neroruins.vault;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -60,7 +61,9 @@ public final class VaultCacheBlock extends BaseEntityBlock {
                 && level.getBlockEntity(pos) instanceof VaultCacheBlockEntity cache) {
             if (level instanceof ServerLevel serverLevel && player.isShiftKeyDown()
                     && player.getMainHandItem().isEmpty() && player.getOffhandItem().isEmpty()
-                    && FrontierRecovery.use(serverPlayer, serverLevel, cache)) return InteractionResult.SUCCESS;
+                    && FrontierRecovery.use(serverPlayer, serverLevel, cache, hit.getDirection() == Direction.UP)) {
+                return InteractionResult.SUCCESS;
+            }
             return MenuOpener.openOrConsume(serverPlayer, cache);
         }
         return InteractionResult.SUCCESS;

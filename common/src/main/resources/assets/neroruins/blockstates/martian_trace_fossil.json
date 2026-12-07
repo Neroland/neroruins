@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "neroruins:block/martian_trace_fossil"
+    },
+    "facing=east": {
+      "model": "neroruins:block/martian_trace_fossil",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "neroruins:block/martian_trace_fossil",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "neroruins:block/martian_trace_fossil",
+      "y": 270
+    }
+  }
+}

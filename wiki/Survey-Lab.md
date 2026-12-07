@@ -45,7 +45,18 @@ available at the smaller labs, the relic vault, or gallery copies.
    area and scan again for a different rover.
 4. Return to the working lab and sneak-use the panel with the Black Box in your inventory. The lab
    decodes the crew's last transmission and issues one **O₂ Reclaimer** per lab. After that, it
-   trades **16 raw hematite for 2 hull plating** on return visits. A full inventory consumes nothing.
+   trades **16 raw hematite for 2 hull plating** on return visits: sneak-use a **side face** of
+   the panel with both hands empty. A full inventory consumes nothing.
+5. **The Last 30 Seconds.** With both hands empty, sneak-use the **top face** of the working panel
+   to project the crew's local recording into the room. Stay nearby, watch the two figures, and
+   follow the fresh footsteps when the recording ends. Captions point to the next footprint.
+6. At the marked floor vent, hold **sneak** for two seconds with both hands empty. The
+   **Martian Trace Fossil** is shared loot (one per lab). Place the display back at base;
+   breaking the exhibit returns it. You can replay the scene even after a fossil has been found.
+
+The echo only uses clear, loaded floor space on the vault's level; it doesn't add a room or alter
+terrain. Leave a walkable path around the panel. If power or breathable air goes out, restore
+the lab and restart the recording. The scene itself is temporary, but fossil claims are saved.
 
 Commissioning and decoding progress is shared at the physical vault and survives world restarts.
 The player commissioning the lab must have claimed it; anyone who can reach the commissioned panel

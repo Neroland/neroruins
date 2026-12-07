@@ -40,6 +40,10 @@ public final class ModItems {
     public static final RegistrationProvider.RegistryEntry<Item> ROVER_BLACK_BOX =
             ITEMS.register("rover_black_box", key -> new Item(PropertiesCompat.item(key).stacksTo(1).rarity(Rarity.RARE)));
 
+    public static final RegistrationProvider.RegistryEntry<BlockItem> MARTIAN_TRACE_FOSSIL =
+            ITEMS.register("martian_trace_fossil", key -> new BlockItem(ModBlocks.MARTIAN_TRACE_FOSSIL.get(),
+                    PropertiesCompat.item(key).rarity(Rarity.RARE)));
+
     public static final RegistrationProvider.RegistryEntry<Item> DATA_SHARD =
             ITEMS.register("data_shard", key -> new DataShardItem(PropertiesCompat.item(key).stacksTo(1)));
     public static final RegistrationProvider.RegistryEntry<BlockItem> SURVEY_HULL =

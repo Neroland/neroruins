@@ -83,7 +83,107 @@ def json_bytes(document):
     return (json.dumps(document, indent=2) + "\n").encode("utf-8")
 
 
+def fossil_display_face():
+    """Engraved tracks in red shale, mounted behind a teal inspection bezel."""
+    marks = {}
+    toes = ((-2, -2), (0, -3), (2, -2), (-1, -1), (0, -1), (1, -1), (0, 0), (0, 1))
+    for index, (cx, cy) in enumerate(((6, 11), (10, 7), (6, 5))):
+        for dx, dy in toes:
+            x, y = cx + (-dx if index == 1 else dx), cy + dy
+            marks[x, y] = ((246, 211, 157) if dy < 0 else (205, 155, 102))
+    pixels = []
+    for y in range(16):
+        row = []
+        for x in range(16):
+            grain = ((x * 17 + y * 13 + (x ^ y) * 5) % 13)
+            if x == 0 or x == 15 or y == 0 or y == 15:
+                color = (21, 33, 37)
+            elif x in (1, 14) or y in (1, 13):
+                color = (90, 116, 115) if x == 1 or y == 1 else (42, 60, 64)
+            elif y == 14:
+                color = (247, 167, 73) if x in (3, 4, 5) else (94, 194, 176) if x in (11, 12) else (35, 48, 51)
+            else:
+                stratum = 9 if (x + y * 4) % 13 < 3 else 0
+                color = (103 + grain + stratum, 52 + grain + stratum, 38 + grain)
+                if (x, y + 1) in marks:
+                    color = (72, 39, 31)
+                if (x, y) in marks:
+                    color = marks[x, y]
+            row.append((*color, 255))
+        pixels.append(row)
+    return pixels
+
+
+def fossil_display_housing():
+    out = []
+    for y in range(16):
+        row = []
+        for x in range(16):
+            grain = ((x * 3 + y * 5) ^ x) % 7
+            color = (35 + grain, 48 + grain, 49 + grain)
+            if x == 0 or y == 0:
+                color = (76, 96, 95)
+            if x == 15 or y in (11, 15):
+                color = (21, 30, 33)
+            if y in (4, 5, 7, 8) and 4 <= x <= 11:
+                color = (26, 39, 41)
+            if y == 13 and x in (3, 4, 5, 12):
+                color = (82, 167, 153)
+            row.append((*color, 255))
+        out.append(row)
+    return out
+
+
+def fossil_display_assets():
+    name = "martian_trace_fossil"
+    stem = f"block/{name}"
+    block_id = f"neroruins:{stem}"
+    variants = {}
+    for direction, angle in zip(("north", "east", "south", "west"), (0, 90, 180, 270)):
+        variants[f"facing={direction}"] = {"model": block_id, **({"y": angle} if angle else {})}
+
+    def element(start, end, display=False):
+        sides = ("north", "south", "east", "west", "up", "down")
+        faces = {side: {"texture": "#housing"} for side in sides}
+        if display:
+            faces["north"] = {"texture": "#sample", "uv": [0, 0, 16, 16]}
+        return {"from": start, "to": end, "faces": faces}
+
+    yield ASSETS / f"textures/{stem}.png", png_bytes(fossil_display_face())
+    yield ASSETS / f"textures/{stem}_housing.png", png_bytes(fossil_display_housing())
+    yield ASSETS / f"blockstates/{name}.json", json_bytes({"variants": variants})
+    yield ASSETS / f"models/{stem}.json", json_bytes({
+        "parent": "minecraft:block/block",
+        "ambientocclusion": False,
+        "textures": {
+            "particle": f"{block_id}_housing",
+            "housing": f"{block_id}_housing",
+            "sample": block_id,
+        },
+        "elements": [
+            element([1, 0, 1], [15, 2, 15]),
+            element([3, 2, 6], [13, 5, 12]),
+            element([2, 3, 4], [14, 14, 8], display=True),
+            element([4, 5, 8], [12, 12, 10]),
+        ],
+    })
+    yield ASSETS / f"models/item/{name}.json", json_bytes({"parent": block_id})
+    yield ASSETS / f"items/{name}.json", json_bytes({
+        "model": {"type": "minecraft:model", "model": f"neroruins:item/{name}"},
+    })
+    yield Path(f"data/neroruins/loot_table/blocks/{name}.json"), json_bytes({
+        "type": "minecraft:block",
+        "pools": [{
+            "rolls": 1,
+            "entries": [{"type": "minecraft:item", "name": f"neroruins:{name}"}],
+            "conditions": [{"condition": "minecraft:survives_explosion"}],
+        }],
+    })
+
+
 def generated_assets():
+    yield from fossil_display_assets()
+
     variants = {"sealed=false,recovery_light=0": {"model": "neroruins:block/vault_cache_open"}}
     for frame in range(1, 5):
         stem = f"block/vault_recovery_{frame}"

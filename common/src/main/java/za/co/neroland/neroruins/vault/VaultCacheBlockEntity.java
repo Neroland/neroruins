@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import za.co.neroland.neroruins.recovery.FrontierEchoes;
 import za.co.neroland.neroruins.registry.ModBlockEntities;
 
 public final class VaultCacheBlockEntity extends BlockEntity implements MenuProvider {
@@ -23,6 +24,8 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
     private String structure = "";
     // World block state only: no player identifier, position history or telemetry.
     private int recoveryStage;
+    private boolean echoFossilClaimed;
+    private FrontierEchoes.Session echoSession;
     public VaultCacheBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.VAULT_CACHE.get(), pos, state); }
     public String lootTable() { return lootTable; }
     public boolean puzzle() { return puzzle; }
@@ -37,10 +40,21 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         setChanged();
     }
 
+    public FrontierEchoes.Session echoSession() { return echoSession; }
+    public void echoSession(FrontierEchoes.Session value) { echoSession = value; }
+    public boolean echoFossilClaimed() { return echoFossilClaimed; }
+
+    public void claimEchoFossil() {
+        echoFossilClaimed = true;
+        setChanged();
+    }
+
     /** Detaches a showcase copy from the world's per-structure vault counts (gallery use only). */
     public void demonstrationOnly() {
         structure = "";
         recoveryStage = 0;
+        echoFossilClaimed = false;
+        echoSession = null;
         setChanged();
     }
 
@@ -79,6 +93,7 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         output.putBoolean("solved", solved);
         output.putString("structure", structure);
         if (recoveryStage != 0) output.putInt("recovery_stage", recoveryStage);
+        if (echoFossilClaimed) output.putBoolean("echo_fossil_claimed", true);
     }
 
     //? if >=1.21.6 {
@@ -104,6 +119,8 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         structure = owner.length() <= 128 && Identifier.tryParse(owner) != null ? owner : "";
         int recovered = input.getIntOr("recovery_stage", 0);
         recoveryStage = recovered == 1 || recovered == 2 ? recovered : 0;
+        echoFossilClaimed = recoveryStage == 2 && input.getBooleanOr("echo_fossil_claimed", false);
+        echoSession = null;
     }
 
     public Component getDisplayName() { return Component.translatable("container.neroruins.vault_cache"); }

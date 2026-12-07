@@ -7,6 +7,7 @@ import net.minecraft.world.level.material.MapColor;
 import za.co.neroland.nerolandcore.registry.PropertiesCompat;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.neroruins.NeroRuinsCommon;
+import za.co.neroland.neroruins.block.MartianTraceFossilBlock;
 import za.co.neroland.neroruins.platform.Services;
 import za.co.neroland.neroruins.puzzle.BallastPlateBlock;
 import za.co.neroland.neroruins.lattice.GlyphStoneBlock;
@@ -16,6 +17,10 @@ import za.co.neroland.neroruins.vault.VaultCacheBlock;
 public final class ModBlocks {
     private static final RegistrationProvider<Block> BLOCKS =
             Services.REGISTRATION.provider(Registries.BLOCK, NeroRuinsCommon.MOD_ID);
+
+    public static final RegistrationProvider.RegistryEntry<MartianTraceFossilBlock> MARTIAN_TRACE_FOSSIL =
+            BLOCKS.register("martian_trace_fossil", key -> new MartianTraceFossilBlock(PropertiesCompat.block(key)
+                    .mapColor(MapColor.METAL).strength(1.0F).sound(SoundType.METAL).noOcclusion()));
 
     public static final RegistrationProvider.RegistryEntry<Block> SURVEY_HULL = hull("survey_hull");
     public static final RegistrationProvider.RegistryEntry<Block> RUSTED_SURVEY_HULL = hull("rusted_survey_hull");

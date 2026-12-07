@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Return with the Black Box to decode the crew's final log and earn an O₂ Reclaimer. Recovered labs
   remember their progress, light up when supplied, and trade hematite for hull plating.
   Existing Survey Labs still work; recovery rovers generate in new Mars terrain. No new telemetry.
+- **The Last 30 Seconds.** Play the crew's reconstructed final moments at a restored Mars lab,
+  follow fresh footprints after the signal cuts, and collect a placeable Martian Trace Fossil.
+  The first specimen is shared per lab; the recording can be replayed.
 
 ## [0.10.0] - 2026-12-05
 
