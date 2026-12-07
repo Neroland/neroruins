@@ -27,27 +27,32 @@ vault and the only ladder down are behind it. The lower floor of each level hold
 
 The complex is a shorter version (admin, server and sample levels); outposts are a hut over one level.
 
-## Frontier Recovery (Mars pilot)
+## Frontier Recovery
 
-The **Sample Vault** on the bottom level of the Martian Citadel doubles as a recovery panel.
-The Complex, Outpost, relic vault and gallery copies are not recovery sites. Existing Citadels
-work without regenerating chunks.
+The **Sample Vault** in the bottom room of a Martian Citadel doubles as the lab control panel.
+The regular vault is unchanged: right-click it normally to claim the loot. Commissioning is not
+available at the smaller labs, the relic vault, or gallery copies.
 
-1. Solve and claim the Sample Vault. Use the vault normally to access its loot, as before.
-2. Feed a redstone signal into the vault (a lever on an adjacent block works) and set up a
-   Nerospace oxygen source so the space immediately above the vault is breathable. A suit protects
-   you but does not supply the lab.
-3. With both hands empty, sneak-use the vault to commission it. Bring back **8 raw hematite**
-   and sneak-use it again for the site's one **O₂ Reclaimer** (a suit upgrade).
-4. After the first analysis, the lab exchanges **16 raw hematite for 2 hull plating** on
-   subsequent visits. The signal and breathable air must still be present. No samples are
-   consumed if the output will not fit.
+1. Solve and claim the Sample Vault. Connect a redstone signal to it, then use Nerospace life
+   support to make the block above the panel breathable. A suit alone does not supply the room.
+2. With empty hands, sneak-use the panel to commission it. Listen for the startup and watch the
+   four amber light strips come on. The panel turns teal and lights the room once the atmosphere is
+   stable. If power or air fails, it goes dark and reboots when supplies are restored.
+3. The lab reports a weak rover signal. At the Martian surface, **sneak-use a Survey Scanner** for
+   a bearing and approximate distance to the nearest wreck. Normal use still finds ruins. Follow
+   the signal, find the partly buried rover, and claim its salvage vault to get the **Rover Black
+   Box**. If a wreck has already been claimed under your server's vault rules, move into another
+   area and scan again for a different rover.
+4. Return to the working lab and sneak-use the panel with the Black Box in your inventory. The lab
+   decodes the crew's last transmission and issues one **O₂ Reclaimer** per lab. After that, it
+   trades **16 raw hematite for 2 hull plating** on return visits. A full inventory consumes nothing.
 
-Commissioning and first analysis are shared for that physical vault and persist across restarts.
-On a multiplayer server, the player who has successfully claimed the vault can commission it;
-after that anyone with access to the room can use the lab. This feature needs a Nerospace build
-with the breathable-zone check (verified in 2.13.0). Missing or incompatible Nerospace leaves
-regular vaults unchanged. This adds no tracking or network requests.
+Commissioning and decoding progress is shared at the physical vault and survives world restarts.
+The player commissioning the lab must have claimed it; anyone who can reach the commissioned panel
+can bring the Black Box or trade. The lab keeps its progress through outages. Existing Citadels
+remain valid, but older worlds need to explore **new Mars chunks** to find recovery rovers.
+No sibling dependency is added; the recovery panel requires a Nerospace build with the breathable-zone
+check (present in 2.13.0). No new telemetry or player tracking is added.
 
 ## Guardians
 

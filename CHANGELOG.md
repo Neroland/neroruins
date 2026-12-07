@@ -9,10 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Frontier Recovery (Mars pilot).** After claiming a Martian Survey Lab sample vault, restore its
-  redstone interlock and breathable air to commission it. Return with hematite for an O₂ Reclaimer
-  and subsequent hull-plating resupplies. The vault remains an ordinary vault on normal use.
-  No required sibling mod, worldgen change, or new telemetry.
+- **Frontier Recovery.** Bring a Martian Survey Lab back online with redstone and breathable air.
+  Watch the panel boot and track a buried rover with the Survey Scanner's Mars distress-scan mode.
+  Return with the Black Box to decode the crew's final log and earn an O₂ Reclaimer. Recovered labs
+  remember their progress, light up when supplied, and trade hematite for hull plating.
+  Existing Survey Labs still work; recovery rovers generate in new Mars terrain. No new telemetry.
 
 ## [0.10.0] - 2026-12-05
 

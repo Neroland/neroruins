@@ -115,9 +115,12 @@ def build_template(spec):
         occupied_containers.add(pos)
         loot_table = resource(vault["loot_table"])
         structure = resource(vault["structure"])
-        blocks[pos] = (state({"id": "neroruins:vault_cache", "properties": {"sealed": "true"}}), compound(
+        puzzle = vault.get("puzzle", True)
+        if type(puzzle) is not bool:
+            raise ValueError("Vault puzzle must be a boolean")
+        blocks[pos] = (state({"id": "neroruins:vault_cache", "properties": {"sealed": str(puzzle).lower()}}), compound(
             tag(8, "id", nbt_string("neroruins:vault_cache")), tag(8, "loot_table", nbt_string(loot_table)),
-            tag(1, "puzzle", b"\x01"), tag(8, "structure", nbt_string(structure))))
+            tag(1, "puzzle", bytes([int(puzzle)])), tag(8, "structure", nbt_string(structure))))
     for spawner in spec.get("spawners", []):
         pos = point(spawner["pos"], size)
         if pos in occupied_containers:

@@ -24,7 +24,8 @@ public final class ModBlocks {
                     .mapColor(MapColor.METAL).strength(3.5F).requiresCorrectToolForDrops().sound(SoundType.METAL)));
     public static final RegistrationProvider.RegistryEntry<VaultCacheBlock> VAULT_CACHE =
             BLOCKS.register("vault_cache", key -> new VaultCacheBlock(PropertiesCompat.block(key)
-                    .mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).sound(SoundType.METAL)));
+                    .mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).sound(SoundType.METAL)
+                    .lightLevel(state -> Math.min(15, state.getValue(VaultCacheBlock.RECOVERY_LIGHT) * 4))));
 
     public static final RegistrationProvider.RegistryEntry<BallastPlateBlock> BALLAST_PLATE =
             BLOCKS.register("ballast_plate", key -> new BallastPlateBlock(PropertiesCompat.block(key)

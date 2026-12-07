@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "neroruins:block/vault_recovery_3",
+    "bottom": "neroruins:block/vault_cache_bottom",
+    "side": "neroruins:block/vault_recovery_3",
+    "particle": "neroruins:block/vault_cache_side"
+  }
+}

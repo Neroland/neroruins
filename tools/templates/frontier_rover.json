@@ -1,0 +1,611 @@
+{
+  "templates": [
+    {
+      "name": "frontier_rover",
+      "size": [
+        9,
+        6,
+        11
+      ],
+      "fills": [
+        {
+          "from": [
+            2,
+            1,
+            1
+          ],
+          "to": [
+            6,
+            1,
+            9
+          ],
+          "block": "neroruins:rusted_survey_hull"
+        },
+        {
+          "from": [
+            2,
+            2,
+            2
+          ],
+          "to": [
+            2,
+            2,
+            8
+          ],
+          "block": "neroruins:survey_hull"
+        },
+        {
+          "from": [
+            6,
+            2,
+            1
+          ],
+          "to": [
+            6,
+            2,
+            8
+          ],
+          "block": "neroruins:rusted_survey_hull"
+        },
+        {
+          "from": [
+            3,
+            2,
+            1
+          ],
+          "to": [
+            5,
+            2,
+            1
+          ],
+          "block": "neroruins:survey_hull"
+        },
+        {
+          "from": [
+            3,
+            3,
+            1
+          ],
+          "to": [
+            5,
+            3,
+            2
+          ],
+          "block": "minecraft:tinted_glass"
+        },
+        {
+          "from": [
+            2,
+            4,
+            1
+          ],
+          "to": [
+            6,
+            4,
+            2
+          ],
+          "block": "neroruins:survey_hull"
+        },
+        {
+          "from": [
+            6,
+            3,
+            2
+          ],
+          "to": [
+            6,
+            3,
+            2
+          ],
+          "block": "minecraft:iron_bars"
+        },
+        {
+          "from": [
+            3,
+            5,
+            1
+          ],
+          "to": [
+            3,
+            5,
+            1
+          ],
+          "block": "minecraft:lightning_rod"
+        },
+        {
+          "from": [
+            2,
+            3,
+            7
+          ],
+          "to": [
+            2,
+            3,
+            7
+          ],
+          "block": "minecraft:chain"
+        },
+        {
+          "from": [
+            5,
+            3,
+            2
+          ],
+          "to": [
+            5,
+            3,
+            2
+          ],
+          "block": "minecraft:yellow_stained_glass"
+        },
+        {
+          "from": [
+            3,
+            2,
+            8
+          ],
+          "to": [
+            3,
+            2,
+            8
+          ],
+          "block": "minecraft:orange_stained_glass"
+        },
+        {
+          "from": [
+            5,
+            2,
+            8
+          ],
+          "to": [
+            5,
+            2,
+            8
+          ],
+          "block": "minecraft:orange_stained_glass"
+        },
+        {
+          "from": [
+            3,
+            1,
+            9
+          ],
+          "to": [
+            5,
+            1,
+            10
+          ],
+          "block": "minecraft:cut_copper"
+        },
+        {
+          "from": [
+            6,
+            3,
+            5
+          ],
+          "to": [
+            6,
+            3,
+            5
+          ],
+          "block": "minecraft:daylight_detector"
+        },
+        {
+          "from": [
+            7,
+            3,
+            5
+          ],
+          "to": [
+            7,
+            3,
+            5
+          ],
+          "block": "minecraft:daylight_detector"
+        },
+        {
+          "from": [
+            1,
+            2,
+            8
+          ],
+          "to": [
+            1,
+            2,
+            8
+          ],
+          "block": "neroruins:rusted_survey_hull"
+        },
+        {
+          "from": [
+            7,
+            2,
+            9
+          ],
+          "to": [
+            7,
+            2,
+            9
+          ],
+          "block": "neroruins:survey_hull"
+        },
+        {
+          "from": [
+            0,
+            1,
+            10
+          ],
+          "to": [
+            0,
+            1,
+            10
+          ],
+          "block": "neroruins:rusted_survey_hull"
+        },
+        {
+          "from": [
+            1,
+            1,
+            2
+          ],
+          "to": [
+            1,
+            1,
+            2
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            1,
+            2,
+            2
+          ],
+          "to": [
+            1,
+            2,
+            2
+          ],
+          "block": "minecraft:polished_blackstone"
+        },
+        {
+          "from": [
+            1,
+            1,
+            3
+          ],
+          "to": [
+            1,
+            1,
+            3
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            1,
+            1,
+            5
+          ],
+          "to": [
+            1,
+            1,
+            5
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            1,
+            2,
+            5
+          ],
+          "to": [
+            1,
+            2,
+            5
+          ],
+          "block": "minecraft:polished_blackstone"
+        },
+        {
+          "from": [
+            1,
+            1,
+            6
+          ],
+          "to": [
+            1,
+            1,
+            6
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            1,
+            1,
+            8
+          ],
+          "to": [
+            1,
+            1,
+            8
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            1,
+            2,
+            8
+          ],
+          "to": [
+            1,
+            2,
+            8
+          ],
+          "block": "minecraft:polished_blackstone"
+        },
+        {
+          "from": [
+            1,
+            1,
+            9
+          ],
+          "to": [
+            1,
+            1,
+            9
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            7,
+            1,
+            2
+          ],
+          "to": [
+            7,
+            1,
+            2
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            7,
+            2,
+            2
+          ],
+          "to": [
+            7,
+            2,
+            2
+          ],
+          "block": "minecraft:polished_blackstone"
+        },
+        {
+          "from": [
+            7,
+            1,
+            3
+          ],
+          "to": [
+            7,
+            1,
+            3
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            7,
+            1,
+            5
+          ],
+          "to": [
+            7,
+            1,
+            5
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            7,
+            2,
+            5
+          ],
+          "to": [
+            7,
+            2,
+            5
+          ],
+          "block": "minecraft:polished_blackstone"
+        },
+        {
+          "from": [
+            7,
+            1,
+            6
+          ],
+          "to": [
+            7,
+            1,
+            6
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            7,
+            1,
+            8
+          ],
+          "to": [
+            7,
+            1,
+            8
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            7,
+            2,
+            8
+          ],
+          "to": [
+            7,
+            2,
+            8
+          ],
+          "block": "minecraft:polished_blackstone"
+        },
+        {
+          "from": [
+            7,
+            1,
+            9
+          ],
+          "to": [
+            7,
+            1,
+            9
+          ],
+          "block": "minecraft:blackstone"
+        },
+        {
+          "from": [
+            2,
+            2,
+            9
+          ],
+          "to": [
+            2,
+            2,
+            9
+          ],
+          "block": "nerospace:red_regolith"
+        },
+        {
+          "from": [
+            2,
+            2,
+            10
+          ],
+          "to": [
+            2,
+            2,
+            10
+          ],
+          "block": "nerospace:red_regolith"
+        },
+        {
+          "from": [
+            3,
+            2,
+            9
+          ],
+          "to": [
+            3,
+            2,
+            9
+          ],
+          "block": "nerospace:red_regolith"
+        },
+        {
+          "from": [
+            4,
+            2,
+            10
+          ],
+          "to": [
+            4,
+            2,
+            10
+          ],
+          "block": "nerospace:red_regolith"
+        },
+        {
+          "from": [
+            5,
+            2,
+            9
+          ],
+          "to": [
+            5,
+            2,
+            9
+          ],
+          "block": "nerospace:red_regolith"
+        },
+        {
+          "from": [
+            6,
+            2,
+            8
+          ],
+          "to": [
+            6,
+            2,
+            8
+          ],
+          "block": "nerospace:red_regolith"
+        },
+        {
+          "from": [
+            6,
+            2,
+            9
+          ],
+          "to": [
+            6,
+            2,
+            9
+          ],
+          "block": "nerospace:red_regolith"
+        },
+        {
+          "from": [
+            6,
+            3,
+            9
+          ],
+          "to": [
+            6,
+            3,
+            9
+          ],
+          "block": "nerospace:red_regolith"
+        },
+        {
+          "from": [
+            7,
+            1,
+            10
+          ],
+          "to": [
+            7,
+            1,
+            10
+          ],
+          "block": "nerospace:red_regolith"
+        }
+      ],
+      "vaults": [
+        {
+          "pos": [
+            4,
+            2,
+            7
+          ],
+          "loot_table": "neroruins:chests/frontier_rover",
+          "structure": "neroruins:frontier_rover",
+          "puzzle": false
+        }
+      ]
+    }
+  ]
+}

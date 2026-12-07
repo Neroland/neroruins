@@ -1,6 +1,11 @@
 package za.co.neroland.neroruins.item;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import za.co.neroland.neroruins.recovery.FrontierRecovery;
 import net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,6 +24,10 @@ import za.co.neroland.neroruins.expedition.RuinLocator;
  */
 public final class SurveyScannerItem extends Item {
     public static final int COOLDOWN_TICKS = 200;
+    private static final TagKey<Structure> FRONTIER_ROVERS = TagKey.create(Registries.STRUCTURE,
+            Identifier.fromNamespaceAndPath("neroruins", "frontier_rovers"));
+    // Vanilla structure locate searches by placement grid. Cap both range and query frequency.
+    private static final int ROVER_SEARCH_RADIUS = 3;
 
     public SurveyScannerItem(Properties properties) { super(properties); }
 
@@ -35,7 +44,8 @@ public final class SurveyScannerItem extends Item {
             //?} else {
             /*player.getCooldowns().addCooldown(this, COOLDOWN_TICKS);
             *///?}
-            Component reading = RuinLocator.nearest(server, serverPlayer.blockPosition(), found -> false)
+            Component reading = player.isShiftKeyDown() && FrontierRecovery.isMars(server)
+                    ? roverSignal(server, serverPlayer) : RuinLocator.nearest(server, serverPlayer.blockPosition(), found -> false)
                     .<Component>map(found -> Component.translatable("message.neroruins.scanner.signal",
                             Component.translatable("family.neroruins." + found.family()),
                             Bearing.describe(found.x() - serverPlayer.getBlockX(), found.z() - serverPlayer.getBlockZ())))
@@ -47,5 +57,13 @@ public final class SurveyScannerItem extends Item {
         //?} else {
         /*return net.minecraft.world.InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         *///?}
+    }
+    private static Component roverSignal(ServerLevel level, ServerPlayer player) {
+        var pos = level.findNearestMapStructure(FRONTIER_ROVERS, player.blockPosition(), ROVER_SEARCH_RADIUS, false);
+        if (pos == null) return Component.translatable("message.neroruins.recovery.no_signal_found");
+        int dx = pos.getX() - player.getBlockX();
+        int dz = pos.getZ() - player.getBlockZ();
+        return Component.translatable("message.neroruins.recovery.bearing", Bearing.describe(dx, dz),
+                Math.round(Math.hypot(dx, dz)));
     }
 }
