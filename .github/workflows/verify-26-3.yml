@@ -41,3 +41,29 @@ jobs:
           LOADER: ${{ matrix.loader }}
         # Keep the shared convention plugin's 26.2 bootstrap node, without building its jar.
         run: bash ./gradlew ":$LOADER:26.3:build" -Pmc_versions=26.2,26.3 --console=plain --stacktrace
+
+  windows-neoforge:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    name: Fresh Windows NeoForge 26.3
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Assemble with the Windows playtest runner's Gradle arguments
+        shell: pwsh
+        env:
+          GITHUB_ACTOR: ${{ github.actor }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          .\gradlew.bat :neoforge:26.3:assemble "-Pmc_versions=26.2,26.3" --console=plain --no-build-cache
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Get-ChildItem neoforge/versions/26.3/build/libs -Filter 'neroruins-neoforge-26.3-*.jar' -File)) {
+            throw 'NeroRuins NeoForge 26.3 jar was not produced'
+          }
