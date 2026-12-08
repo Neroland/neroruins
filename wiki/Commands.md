@@ -13,7 +13,7 @@
 | `/neroruins bench <structure> [samples]` | operator (level 2) | Measures how long a NeroRuins structure takes to generate in the current dimension, without placing anything. Reports how many sampled positions produced the structure, mean / 95th-percentile / maximum time, piece counts and the largest size. `samples` is 1–256 (default 32). The server pauses while it runs. |
 | `/neroland data eraseme` | any player | Neroland Core's erasure request; removes your NeroRuins data along with other Neroland mods'. |
 
-Build the gallery in a flat, empty area: it clears the space it uses.
+Build ordinary family galleries in a flat, empty area: they clear the space they use. For Frontier Recovery, the command checks for an empty area instead.
 
 ## Frontier Recovery test range
 
@@ -21,8 +21,8 @@ Build the gallery in a flat, empty area: it clears the space it uses.
 2. Turn on **PANEL POWER** and **OXYGEN SUPPLY**. The adjacent Core Creative Battery runs the real NeroSpace Oxygen Generator. Right-click the lab panel to see power, air, and the current objective. Once pressurised, the same click starts commissioning.
 3. After the startup lights, right-click the panel for the rover bearing. Follow the lit strip and right-click the Black Box. You can also right-click with a **Survey Scanner** to test the signal. Return and right-click the lab panel to decode.
 4. Right-click the panel again to play the crew echo. Follow the footprints and hold sneak at the marked vent, even with a scanner in hand. The entrance display shows the fossil you would earn in survival. Sneak-right-click the lab panel to preview resupply. Switch either input off and back on to test a recovery without losing your progress.
-5. Return to the exact starting block and run `/neroruins gallery clear recovery`.
+5. Return to the exact starting block and run `/neroruins gallery clear recovery`. Clear requires the origin marker and both gallery vaults. It removes matching gallery blocks and labels, not other entities or unrelated blocks. Galleries made by older draft versions have no origin marker; clear refuses to erase them.
 
-The range uses real NeroSpace oxygen, but it is isolated from survival claims, item exchanges, and progression. It does not test natural Mars structure placement. The command refuses to build without NeroSpace or outside Mars; clearing an old range remains available.
+The range uses real NeroSpace oxygen, but it is isolated from survival claims, item exchanges, and progression. It does not test natural Mars structure placement. The command refuses to build without NeroSpace or outside Mars.
 
 [Home](Home.md)

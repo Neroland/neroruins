@@ -3,6 +3,8 @@ package za.co.neroland.neroruins.command;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
 
@@ -67,6 +69,7 @@ import za.co.neroland.neroruins.vault.VaultCacheBlockEntity.GalleryRole;
  */
 public final class GalleryCommands {
     private static final int FLOAT_ABOVE = 3;
+    private static final String RECOVERY_OWNER = "neroruins.recovery_origin.";
     private static final String RECOVERY_MARKER = "neroruins.gallery_recovery_target";
 
     private GalleryCommands() { }
@@ -342,70 +345,142 @@ public final class GalleryCommands {
             source.sendFailure(Component.translatable("command.neroruins.gallery.recovery.bounds"));
             return 0;
         }
-        clearBox(level, origin, bounds);
+        for (BlockPos pos : BlockPos.betweenClosed(
+                origin.offset(bounds.minX(), bounds.minY(), bounds.minZ()),
+                origin.offset(bounds.maxX(), bounds.maxY(), bounds.maxZ()))) {
+            if (!level.getBlockState(pos).isAir()) {
+                source.sendFailure(Component.translatable("command.neroruins.gallery.recovery.occupied",
+                        pos.getX(), pos.getY(), pos.getZ()));
+                return 0;
+            }
+        }
+        var area = recoveryArea(origin);
+        if (!level.getEntitiesOfClass(Entity.class, area, entity -> !entity.isRemoved()).isEmpty()) {
+            source.sendFailure(Component.translatable("command.neroruins.gallery.recovery.entities"));
+            return 0;
+        }
+        var blocks = recoveryBlocks(origin, floor, oxygen, battery);
+        var placed = new LinkedHashMap<BlockPos, BlockState>();
+        BlockPos lab = recoveryPanel(origin, GalleryLayout.Recovery.LAB_X);
+        BlockPos rover = recoveryPanel(origin, GalleryLayout.Recovery.ROVER_X);
+        for (var entry : blocks.entrySet()) {
+            BlockPos pos = entry.getKey();
+            BlockState state = entry.getValue();
+            int flags = state.is(Blocks.LEVER) || state.is(battery) || state.is(oxygen)
+                    ? Block.UPDATE_ALL : Block.UPDATE_CLIENTS;
+            if (!level.getBlockState(pos).isAir() || !level.setBlock(pos, state, flags)) {
+                removeRecoveryBlocks(level, placed);
+                source.sendFailure(Component.translatable("command.neroruins.gallery.failed"));
+                return 0;
+            }
+            placed.put(pos, state);
+        }
+        if (!galleryPanel(level, lab, GalleryRole.LAB) || !galleryPanel(level, rover, GalleryRole.ROVER)) {
+            removeRecoveryBlocks(level, placed);
+            source.sendFailure(Component.translatable("command.neroruins.gallery.failed"));
+            return 0;
+        }
+        BlockPos signal = lab.offset(GalleryLayout.Recovery.SIGNAL_X_OFFSET, 0, 0);
+        BlockPos generator = recoveryGenerator(lab);
+        recoveryLabel(level, origin, origin.offset(8, 4, 16), "gantry");
+        recoveryLabel(level, origin, signal.above(2), "signal");
+        recoveryLabel(level, origin, generator.south().above(2), "air");
+        recoveryLabel(level, origin, generator.above(3), "generator");
+        recoveryLabel(level, origin, lab.above(3), "lab");
+        recoveryLabel(level, origin, rover.above(3), "rover").addTag(RECOVERY_MARKER);
+        recoveryLabel(level, origin, recoveryDisplay(origin).above(2), "display");
+        source.sendSuccess(() -> Component.translatable("command.neroruins.gallery.recovery.built"), false);
+        return Command.SINGLE_SUCCESS;
+    }
 
-        BlockPos lab = origin.offset(GalleryLayout.Recovery.LAB_X, GalleryLayout.Recovery.Y, GalleryLayout.Recovery.Z);
-        BlockPos rover = origin.offset(GalleryLayout.Recovery.ROVER_X, GalleryLayout.Recovery.Y, GalleryLayout.Recovery.Z);
+    private static AABB recoveryArea(BlockPos origin) {
+        var bounds = GalleryLayout.Recovery.BOUNDS;
+        return new AABB(origin.getX() + bounds.minX(), origin.getY() + bounds.minY(), origin.getZ() + bounds.minZ(),
+                origin.getX() + bounds.maxX() + 1, origin.getY() + bounds.maxY() + 1, origin.getZ() + bounds.maxZ() + 1);
+    }
+
+    private static BlockPos recoveryPanel(BlockPos origin, int x) {
+        return origin.offset(x, GalleryLayout.Recovery.Y, GalleryLayout.Recovery.Z);
+    }
+
+    private static BlockPos recoveryGenerator(BlockPos lab) {
+        return lab.offset(GalleryLayout.Recovery.OXYGEN_X_OFFSET, 0, GalleryLayout.Recovery.OXYGEN_Z_OFFSET);
+    }
+
+    private static BlockPos recoveryDisplay(BlockPos origin) {
+        return origin.offset(GalleryLayout.Recovery.DISPLAY_X, 1, GalleryLayout.Recovery.DISPLAY_Z);
+    }
+
+    /** One placement plan shared by build and clear. No empty-space position is ever written. */
+    private static Map<BlockPos, BlockState> recoveryBlocks(BlockPos origin, Block floor, Block oxygen, Block battery) {
+        var blocks = new LinkedHashMap<BlockPos, BlockState>();
+        var bounds = GalleryLayout.Recovery.BOUNDS;
+        BlockPos lab = recoveryPanel(origin, GalleryLayout.Recovery.LAB_X);
+        BlockPos rover = recoveryPanel(origin, GalleryLayout.Recovery.ROVER_X);
         BlockState floorState = floor.defaultBlockState();
         BlockState hull = ModBlocks.SURVEY_HULL.get().defaultBlockState();
         BlockState rust = ModBlocks.RUSTED_SURVEY_HULL.get().defaultBlockState();
         for (int x = bounds.minX(); x <= bounds.maxX(); x++) {
             for (int z = bounds.minZ(); z <= bounds.maxZ(); z++) {
-                level.setBlock(origin.offset(x, 0, z), x < 18 ? floorState : rust, Block.UPDATE_CLIENTS);
+                blocks.put(origin.offset(x, 0, z), x < 18 ? floorState : rust);
             }
         }
         // A two-tone strip leads from the station deck to the wreck without blocking the echo route.
         for (int x = 3; x <= 33; x++) {
-            level.setBlock(origin.offset(x, 0, 9), x < 18 ? hull : rust, Block.UPDATE_CLIENTS);
+            blocks.put(origin.offset(x, 0, 9), x < 18 ? hull : rust);
             if (x % 4 == 1) {
-                level.setBlock(origin.offset(x, 0, 8), Blocks.OCHRE_FROGLIGHT.defaultBlockState(), Block.UPDATE_CLIENTS);
-                level.setBlock(origin.offset(x, 0, 10), Blocks.OCHRE_FROGLIGHT.defaultBlockState(), Block.UPDATE_CLIENTS);
+                blocks.put(origin.offset(x, 0, 8), Blocks.OCHRE_FROGLIGHT.defaultBlockState());
+                blocks.put(origin.offset(x, 0, 10), Blocks.OCHRE_FROGLIGHT.defaultBlockState());
             }
         }
         // Rear gantry leaves the lab open to the real NeroSpace oxygen field.
         for (int x = 3; x <= 15; x++) {
-            level.setBlock(origin.offset(x, 3, 16), hull, Block.UPDATE_CLIENTS);
+            blocks.put(origin.offset(x, 3, 16), hull);
             if (x == 3 || x == 15) {
-                for (int y = 1; y <= 2; y++) level.setBlock(origin.offset(x, y, 16), hull, Block.UPDATE_CLIENTS);
+                for (int y = 1; y <= 2; y++) blocks.put(origin.offset(x, y, 16), hull);
             } else if (x % 4 == 0) {
-                level.setBlock(origin.offset(x, 3, 16), Blocks.SEA_LANTERN.defaultBlockState(), Block.UPDATE_CLIENTS);
+                blocks.put(origin.offset(x, 3, 16), Blocks.SEA_LANTERN.defaultBlockState());
             }
         }
-        label(level, origin.offset(8, 4, 16), Component.translatable("command.neroruins.gallery.recovery.gantry"));
         // Low open wreck gives the operator a clear approach to the Black Box.
         for (int dx : new int[] {-2, 2}) {
             for (int dz = -2; dz <= 3; dz++) {
-                level.setBlock(rover.offset(dx, 0, dz), rust, Block.UPDATE_CLIENTS);
-                if (dz >= 0) level.setBlock(rover.offset(dx, 1, dz), hull, Block.UPDATE_CLIENTS);
+                blocks.put(rover.offset(dx, 0, dz), rust);
+                if (dz >= 0) blocks.put(rover.offset(dx, 1, dz), hull);
             }
-            level.setBlock(rover.offset(dx, 0, -3), hull, Block.UPDATE_CLIENTS);
+            blocks.put(rover.offset(dx, 0, -3), hull);
         }
-        level.setBlock(rover.offset(0, 0, 3), rust, Block.UPDATE_CLIENTS);
-        if (!galleryPanel(level, lab, GalleryRole.LAB) || !galleryPanel(level, rover, GalleryRole.ROVER)) {
-            clearBox(level, origin, bounds);
-            return 0;
-        }
+        blocks.put(rover.offset(0, 0, 3), rust);
+        blocks.put(lab, ModBlocks.VAULT_CACHE.get().defaultBlockState());
+        blocks.put(rover, ModBlocks.VAULT_CACHE.get().defaultBlockState());
         BlockPos signal = lab.offset(GalleryLayout.Recovery.SIGNAL_X_OFFSET, 0, 0);
-        BlockPos generator = lab.offset(GalleryLayout.Recovery.OXYGEN_X_OFFSET, 0, GalleryLayout.Recovery.OXYGEN_Z_OFFSET);
-        BlockPos oxygenSwitch = generator.south();
+        BlockPos generator = recoveryGenerator(lab);
         BlockState lever = Blocks.LEVER.defaultBlockState().setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR);
-        level.setBlock(signal, lever, Block.UPDATE_ALL);
-        // An adjacent wired NeroSpace 2.13 generator runs only when its lever is powered.
-        level.setBlock(oxygenSwitch, lever, Block.UPDATE_ALL);
-        // The Core battery pushes directly into adjacent receivers. NeroSpace controls the oxygen field.
-        level.setBlock(generator.east(), battery.defaultBlockState(), Block.UPDATE_ALL);
-        level.setBlock(generator, oxygen.defaultBlockState(), Block.UPDATE_ALL);
-        label(level, signal.above(2), Component.translatable("command.neroruins.gallery.recovery.signal"));
-        label(level, oxygenSwitch.above(2), Component.translatable("command.neroruins.gallery.recovery.air"));
-        label(level, generator.above(3), Component.translatable("command.neroruins.gallery.recovery.generator"));
-        label(level, lab.above(3), Component.translatable("command.neroruins.gallery.recovery.lab"));
-        label(level, rover.above(3), Component.translatable("command.neroruins.gallery.recovery.rover"))
-                .addTag(RECOVERY_MARKER);
-        BlockPos display = origin.offset(GalleryLayout.Recovery.DISPLAY_X, 1, GalleryLayout.Recovery.DISPLAY_Z);
-        level.setBlock(display, ModBlocks.MARTIAN_TRACE_FOSSIL.get().defaultBlockState(), Block.UPDATE_CLIENTS);
-        label(level, display.above(2), Component.translatable("command.neroruins.gallery.recovery.display"));
-        source.sendSuccess(() -> Component.translatable("command.neroruins.gallery.recovery.built"), false);
-        return Command.SINGLE_SUCCESS;
+        blocks.put(signal, lever);
+        blocks.put(generator.south(), lever);
+        if (battery != Blocks.AIR) blocks.put(generator.east(), battery.defaultBlockState());
+        if (oxygen != Blocks.AIR) blocks.put(generator, oxygen.defaultBlockState());
+        blocks.put(recoveryDisplay(origin), ModBlocks.MARTIAN_TRACE_FOSSIL.get().defaultBlockState());
+        return blocks;
+    }
+
+    private static ArmorStand recoveryLabel(ServerLevel level, BlockPos origin, BlockPos at, String key) {
+        var marker = label(level, at, Component.translatable("command.neroruins.gallery.recovery." + key));
+        marker.addTag(RECOVERY_OWNER + origin.asLong());
+        return marker;
+    }
+
+    private static int removeRecoveryBlocks(ServerLevel level, Map<BlockPos, BlockState> blocks) {
+        int removed = 0;
+        var entries = new ArrayList<>(blocks.entrySet());
+        // Remove attachments and machinery before the deck. Don't update unrelated neighboring shapes.
+        for (int i = entries.size() - 1; i >= 0; i--) {
+            var entry = entries.get(i);
+            if (!entry.getValue().isAir() && level.getBlockState(entry.getKey()).is(entry.getValue().getBlock())
+                    && level.setBlock(entry.getKey(), Blocks.AIR.defaultBlockState(),
+                            Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) removed++;
+        }
+        return removed;
     }
 
     private static Block registeredBlock(String namespace, String path) {
@@ -413,7 +488,6 @@ public final class GalleryCommands {
     }
 
     private static boolean galleryPanel(ServerLevel level, BlockPos at, GalleryRole role) {
-        level.setBlock(at, ModBlocks.VAULT_CACHE.get().defaultBlockState(), Block.UPDATE_CLIENTS);
         if (!(level.getBlockEntity(at) instanceof VaultCacheBlockEntity cache)) return false;
         cache.setRecoveryGallery(role);
         return true;
@@ -433,18 +507,43 @@ public final class GalleryCommands {
     }
 
     private static boolean isRecoveryMarker(ArmorStand marker) {
+        return hasRecoveryTag(marker, RECOVERY_MARKER);
+    }
+
+    private static boolean hasRecoveryTag(ArmorStand marker, String tag) {
         //? if >=26.3 {
-        return marker.entityTags().contains(RECOVERY_MARKER);
+        return marker.entityTags().contains(tag);
         //?} else {
-        /*return marker.getTags().contains(RECOVERY_MARKER);
+        /*return marker.getTags().contains(tag);
         *///?}
     }
 
     private static int clearRecovery(CommandSourceStack source) {
         ServerPlayer player = creativePlayer(source);
         if (player == null || !(player.level() instanceof ServerLevel level)) return 0;
-        int[] counts = clearBox(level, player.blockPosition(), GalleryLayout.Recovery.BOUNDS);
-        source.sendSuccess(() -> Component.translatable("command.neroruins.gallery.cleared", counts[0], counts[1]), false);
+        BlockPos origin = player.blockPosition();
+        if (!FrontierRecovery.isMars(level)) {
+            source.sendFailure(Component.translatable("command.neroruins.gallery.recovery.no_owned_range"));
+            return 0;
+        }
+        var labels = level.getEntitiesOfClass(ArmorStand.class, recoveryArea(origin),
+                marker -> hasRecoveryTag(marker, RECOVERY_OWNER + origin.asLong()));
+        BlockPos lab = recoveryPanel(origin, GalleryLayout.Recovery.LAB_X);
+        BlockPos rover = recoveryPanel(origin, GalleryLayout.Recovery.ROVER_X);
+        if (labels.stream().noneMatch(marker -> isRecoveryMarker(marker)
+                && marker.blockPosition().equals(rover.above(3)))
+                || !(level.getBlockEntity(lab) instanceof VaultCacheBlockEntity labCache)
+                || labCache.galleryRole() != GalleryRole.LAB
+                || !(level.getBlockEntity(rover) instanceof VaultCacheBlockEntity roverCache)
+                || roverCache.galleryRole() != GalleryRole.ROVER) {
+            source.sendFailure(Component.translatable("command.neroruins.gallery.recovery.no_owned_range"));
+            return 0;
+        }
+        int removed = removeRecoveryBlocks(level, recoveryBlocks(origin,
+                registeredBlock("nerospace", "station_floor"), registeredBlock("nerospace", "oxygen_generator"),
+                registeredBlock("nerolandcore", "creative_battery")));
+        labels.forEach(Entity::discard);
+        source.sendSuccess(() -> Component.translatable("command.neroruins.gallery.cleared", removed, labels.size()), false);
         return Command.SINGLE_SUCCESS;
     }
 
