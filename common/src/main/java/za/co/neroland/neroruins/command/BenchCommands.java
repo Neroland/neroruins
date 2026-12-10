@@ -34,6 +34,7 @@ import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 //?}
 import za.co.neroland.neroruins.NeroRuinsCommon;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * {@code /neroruins bench <structure> [samples]} (operator): measures how long a NeroRuins structure takes to
@@ -65,7 +66,7 @@ public final class BenchCommands {
                         //?}
                                 .executes(context -> safely(context, BenchStats.DEFAULT_SAMPLES))
                                 .then(RequiredArgumentBuilder.<CommandSourceStack, Integer>argument("samples",
-                                                IntegerArgumentType.integer(1, BenchStats.MAX_SAMPLES))
+                                                CommandArguments.integer(1, BenchStats.MAX_SAMPLES))
                                         .executes(context -> safely(context,
                                                 IntegerArgumentType.getInteger(context, "samples")))))));
     }

@@ -53,6 +53,7 @@ import za.co.neroland.neroruins.registry.ModEntities;
 import za.co.neroland.neroruins.registry.ModItems;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
 import za.co.neroland.neroruins.worldgen.palette.HostPaletteProcessor;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * {@code /neroruins gallery [family]} and {@code /neroruins gallery clear [family]} (operator, creative, player
@@ -96,7 +97,7 @@ public final class GalleryCommands {
             //?}
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> family() {
-        return RequiredArgumentBuilder.<CommandSourceStack, String>argument("family", StringArgumentType.word())
+        return RequiredArgumentBuilder.<CommandSourceStack, String>argument("family", CommandArguments.word())
                 .suggests(FAMILY_SUGGESTIONS);
     }
 
