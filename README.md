@@ -28,10 +28,10 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 ## Build targets
 
 - **Minecraft:** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8 (also 1.21.7), 1.21.10 (also 1.21.9), 1.21.11, 26.1, 26.1.1,
-  26.1.2, 26.2 and 26.3
+  26.1.2, 26.2, 26.3 and 26.4
 - **Minecraft 1.20 builds:** 1.20 through 1.20.6 on Fabric,
   1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge
-- **Loaders:** NeoForge, MinecraftForge/Forge, Fabric (54 build targets)
+- **Loaders:** NeoForge, MinecraftForge/Forge, Fabric (57 build targets)
 - **Java:** 17 for 1.20 through 1.20.4, 21 for 1.20.5 through 1.21.x,
   and 25 for 26.x
 - Mod id: `neroruins` · package `za.co.neroland.neroruins`
