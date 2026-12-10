@@ -1,0 +1,13 @@
+{
+  "dimension": "nerospace:glacira",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:packed_cryo_ice",
+    "minecraft:smooth_stone": "nerospace:permafrost",
+    "minecraft:polished_tuff": "nerospace:permafrost",
+    "minecraft:mossy_stone_bricks": "nerospace:packed_cryo_ice",
+    "minecraft:smooth_red_sandstone": "nerospace:packed_cryo_ice",
+    "minecraft:coarse_dirt": "nerospace:permafrost",
+    "minecraft:gravel": "nerospace:permafrost",
+    "minecraft:podzol": "nerospace:permafrost"
+  }
+}

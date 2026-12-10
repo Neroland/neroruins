@@ -48,7 +48,8 @@ public final class CodexCommands {
                     PlayerArchive.get(server).export(player.getUUID()),
                     za.co.neroland.neroruins.data.ClaimLedger.get(server).export(player.getUUID()),
                     za.co.neroland.neroruins.data.ClaimLedger.get(server).exportReservations(player.getUUID()),
-                    za.co.neroland.neroruins.data.ExpeditionRecord.get(server).export(player.getUUID()));
+                    za.co.neroland.neroruins.data.ExpeditionRecord.get(server).export(player.getUUID()),
+                    za.co.neroland.neroruins.data.ExpeditionRecord.get(server).exportCharts(player.getUUID()));
             message(player, Component.translatable("message.neroruins.export.saved", path.toString()));
             return 1;
         } catch (IOException failure) {

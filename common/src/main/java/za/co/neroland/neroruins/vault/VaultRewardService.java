@@ -88,7 +88,7 @@ public final class VaultRewardService {
         ClaimLedger ledger = ClaimLedger.get(level.getServer());
         var location = location(level, cache.getBlockPos());
         long now = System.currentTimeMillis();
-        roll(solver, level, cache.getBlockPos(), cache.lootTable(), ledger, location, now)
+        roll(solver, level, cache.getBlockPos(), cache.lootTable(), cache.structure(), ledger, location, now)
                 .ifPresent(rolled -> ledger.reserve(location, solver.getUUID(), policy.get(), now, rolled));
     }
 
@@ -103,6 +103,7 @@ public final class VaultRewardService {
             RuinMilestones.firstVault(player);
             Identifier structure = Identifier.tryParse(cache.structure());
             if (structure != null && !cache.structure().isEmpty()) RuinMilestones.vaultClaimed(level.getServer(), structure);
+            za.co.neroland.neroruins.trail.TrailLoot.claimed(player, level, cache.structure(), cache.lootTable());
         }
         return result;
     }
@@ -131,7 +132,8 @@ public final class VaultRewardService {
         long now = System.currentTimeMillis();
         Optional<ClaimLedger.Reservation> reservation = ledger.reservation(location, player.getUUID());
         if (reservation.isEmpty()) {
-            Optional<ClaimLedger.Reservation> rolled = roll(player, level, pos, tableId, ledger, location, now);
+            Optional<ClaimLedger.Reservation> rolled = roll(player, level, pos, tableId, cache.structure(), ledger,
+                    location, now);
             if (rolled.isEmpty()) return Result.UNAVAILABLE;
             var policy = VaultClaimPolicy.parse(NeroRuinsConfig.VAULT_MODE.get()).orElseThrow();
             if (!ledger.reserve(location, player.getUUID(), policy, now, rolled.get())) return Result.ALREADY_CLAIMED;
@@ -158,7 +160,7 @@ public final class VaultRewardService {
     }
 
     private static Optional<ClaimLedger.Reservation> roll(ServerPlayer player, ServerLevel level, BlockPos pos,
-            String tableId, ClaimLedger ledger, ClaimLedger.Location location, long now) {
+            String tableId, String structure, ClaimLedger ledger, ClaimLedger.Location location, long now) {
         Identifier table = Identifier.tryParse(tableId);
         var server = level.getServer();
         //? if >=1.20.5 {
@@ -183,6 +185,12 @@ public final class VaultRewardService {
         // is part of the reserved roll, so a retry delivers the same fragment.
         if (!rewards.isEmpty() && rewards.size() < ClaimLedger.MAX_RESERVED_STACKS) {
             ChartFragmentLoot.addTo(rewards, level, pos, seed);
+        }
+        // Precursor Trail: a trail vault adds its world's Starlog and maybe its Precursor relic. Also part of the
+        // reserved roll, seeded the same way, so a retry delivers the same items.
+        if (!rewards.isEmpty()) {
+            za.co.neroland.neroruins.trail.TrailLoot.addTo(rewards, level, structure, table.toString(), seed,
+                    ClaimLedger.MAX_RESERVED_STACKS);
         }
         var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
         List<CompoundTag> encoded = new ArrayList<>();

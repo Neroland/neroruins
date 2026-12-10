@@ -1,0 +1,11 @@
+{
+  "dimension": "nerospace:greenxertz",
+  "blocks": {
+    "minecraft:polished_andesite": "minecraft:mossy_stone_bricks",
+    "minecraft:smooth_stone": "minecraft:mossy_cobblestone",
+    "minecraft:smooth_red_sandstone": "minecraft:mossy_stone_bricks",
+    "minecraft:coarse_dirt": "nerospace:xertz_soil",
+    "minecraft:gravel": "nerospace:xertz_soil",
+    "minecraft:podzol": "nerospace:xertz_soil"
+  }
+}

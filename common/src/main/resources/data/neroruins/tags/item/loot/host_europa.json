@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:europa_ice_bricks",
+      "required": false
+    },
+    {
+      "id": "nerospace:lineae_salt",
+      "required": false
+    },
+    {
+      "id": "nerospace:shell_ice",
+      "required": false
+    }
+  ]
+}

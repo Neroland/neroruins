@@ -19,6 +19,9 @@ public final class NeroRuinsFabric implements ModInitializer {
         NeroRuinsCommon.LOGGER.info("[NeroRuins] Fabric bootstrap");
         NeroRuinsCommon.init();
         FabricRuinsNetwork.registerCommon();
+        // The Atmosphere Core takes power on Neroland Core's shared energy lookup.
+        za.co.neroland.nerolandcore.platform.FabricEnergyLookup.ENERGY.registerForBlockEntity(
+                (core, side) -> core.getEnergy(), za.co.neroland.neroruins.registry.ModBlockEntities.ATMOSPHERE_CORE.get());
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> CodexCommands.register(dispatcher));
 
         // Server lifecycle + player join, forwarded to the loader-agnostic seams in common.

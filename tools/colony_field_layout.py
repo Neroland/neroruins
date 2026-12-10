@@ -577,7 +577,10 @@ SATELLITES = {
 CLASSES = {
     # class: biome tag values, spacing, separation, salt, layouts [(weight, depth)], max distance, ground check
     "citadel": {
-        "biomes": ["nerospace:glacira", "nerospace:glacira_spires", "nerospace:glacira_methane_shore"],
+        # Glacira, and Europa's ice shell (its abyss is open water, so it is left out).
+        "biomes": ["nerospace:glacira", "nerospace:glacira_spires", "nerospace:glacira_methane_shore",
+                   "nerospace:europa_ice_plains", "nerospace:europa_shell", "nerospace:europa_lineae",
+                   "nerospace:europa_chaos", "nerospace:europa_penitentes", "nerospace:europa_vent_fields"],
         "spacing": 48, "separation": 20, "salt": 1593017264, "layouts": [(2, 6), (1, 5)], "distance": 112,
         "ground": {"radius": 32, "max_height_delta": 10, "require_dry": True, "min_depth": 8, "headroom": 12},
         "processor": "colony_field_frost"},
@@ -650,6 +653,7 @@ def data_files():
                                     "probability": chance},
                 "location_predicate": {"predicate_type": "minecraft:always_true"},
                 "output_state": target if overlay else {"Name": target}} for source, target, chance in rules]},
+                {"processor_type": "neroruins:host_palette"},
                 {"processor_type": "neroruins:puzzle_seed"}]
             files[("26.3:" if overlay else "") + "worldgen/processor_list/%s.json" % name] = {"processors": processors}
     for size_class, config in CLASSES.items():

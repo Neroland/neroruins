@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:luna",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:polished_lunar_basalt",
+    "minecraft:smooth_stone": "nerospace:anorthosite",
+    "minecraft:polished_tuff": "nerospace:anorthosite",
+    "minecraft:mossy_stone_bricks": "nerospace:polished_lunar_basalt",
+    "minecraft:polished_deepslate": "nerospace:polished_lunar_basalt",
+    "minecraft:deepslate_tiles": "nerospace:polished_lunar_basalt",
+    "minecraft:smooth_red_sandstone": "nerospace:anorthosite",
+    "minecraft:coarse_dirt": "nerospace:regolith",
+    "minecraft:gravel": "nerospace:regolith",
+    "minecraft:podzol": "nerospace:regolith"
+  }
+}

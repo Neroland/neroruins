@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "neroruins:block/atmosphere_core_side_active",
+    "end": "neroruins:block/atmosphere_core_top_active"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "dimension": "nerospace:station",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:station_floor",
+    "minecraft:smooth_stone": "nerospace:station_floor",
+    "minecraft:polished_tuff": "nerospace:station_floor"
+  }
+}

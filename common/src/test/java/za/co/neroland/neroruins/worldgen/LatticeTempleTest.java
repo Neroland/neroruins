@@ -92,10 +92,11 @@ class LatticeTempleTest {
     }
 
     @Test
-    void processorListOnlySeedsPuzzles() throws Exception {
+    void processorListAppliesTheHostPaletteThenSeedsPuzzles() throws Exception {
         var processors = json("worldgen/processor_list/lattice_temple.json").getAsJsonArray("processors");
-        assertEquals(1, processors.size());
-        assertEquals("neroruins:puzzle_seed", processors.get(0).getAsJsonObject().get("processor_type").getAsString());
+        assertEquals(2, processors.size());
+        assertEquals("neroruins:host_palette", processors.get(0).getAsJsonObject().get("processor_type").getAsString());
+        assertEquals("neroruins:puzzle_seed", processors.get(1).getAsJsonObject().get("processor_type").getAsString());
     }
 
     @Test

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:tholin_bricks",
+      "required": false
+    },
+    {
+      "id": "nerospace:nitrogen_ice",
+      "required": false
+    },
+    {
+      "id": "nerospace:void_shard",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:martian_sandstone",
+      "required": false
+    },
+    {
+      "id": "nerospace:perchlorate_oxidiser",
+      "required": false
+    },
+    {
+      "id": "nerospace:rust_pigment",
+      "required": false
+    },
+    {
+      "id": "nerospace:rover_parts",
+      "required": false
+    }
+  ]
+}

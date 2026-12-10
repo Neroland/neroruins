@@ -11,6 +11,7 @@ import net.minecraft.world.level.Level;
 import za.co.neroland.nerolandcore.map.MapArea;
 import za.co.neroland.nerolandcore.map.MapAreaStyle;
 import za.co.neroland.nerolandcore.map.MapBounds;
+import za.co.neroland.nerolandcore.map.MapDimensionBadge;
 import za.co.neroland.nerolandcore.map.MapLabel;
 import za.co.neroland.nerolandcore.map.MapLayerInfo;
 import za.co.neroland.nerolandcore.map.MapLayerProvider;
@@ -22,6 +23,7 @@ import za.co.neroland.neroruins.NeroRuinsCommon;
 import za.co.neroland.neroruins.data.ClaimLedger;
 import za.co.neroland.neroruins.data.ExpeditionRecord;
 import za.co.neroland.neroruins.expedition.RuinLocator;
+import za.co.neroland.neroruins.trail.TrailWorld;
 
 /**
  * {@code neroruins:expedition_target} ({@link MapScope#OWNER}): see {@link #queryTarget}.
@@ -36,6 +38,10 @@ import za.co.neroland.neroruins.expedition.RuinLocator;
  * ruin as a whole, not room by room, so every room of a ruin the viewer has entered is drawn. Room geometry comes
  * from structure data the server already holds for loaded chunks (see {@link RuinRooms}); nothing is loaded to
  * answer. Rooms are emitted nearest to the viewer first, at most {@link RoomPlans#LAYER_CAP} per query.
+ *
+ * <p>Precursor Trail charts (where a decoded Starlog says the next world's headline ruin lies) are drawn on
+ * {@code neroruins:ruins} too, from the viewer's own record only, labelled as charted rather than visited. Each trail
+ * world whose Starlog the viewer has decoded, or where they hold a chart, gets a positionless dimension badge.
  *
  * <p>Labels are lang keys (ruin family, size class), never a player's name. Markers are emitted nearest to the
  * viewer first, so a capped result is stable between refreshes.
@@ -78,6 +84,7 @@ final class RuinsMapLayerProvider implements MapLayerProvider {
         if (viewer == null || dimension == null || bounds == null) return;
         queryTarget(viewer, dimension, bounds, sink);
         queryRuins(viewer, dimension, bounds, sink);
+        queryCharts(viewer, dimension, bounds, sink);
         queryRooms(viewer, dimension, bounds, sink);
     }
 
@@ -195,6 +202,46 @@ final class RuinsMapLayerProvider implements MapLayerProvider {
             if (dx * dx + dz * dz <= limit) return true;
         }
         return false;
+    }
+
+    /** The viewer's own trail charts in this world, after their visited ruins (the same layer and cap). */
+    private void queryCharts(MapViewer viewer, ResourceKey<Level> dimension, MapBounds bounds, MapLayerSink sink) {
+        if (sink.isFull(RuinsMapLayers.RUINS)) return;
+        String dim = dimension.identifier().toString();
+        for (ExpeditionRecord.Chart chart : source.charts(viewer)) {
+            if (sink.isFull(RuinsMapLayers.RUINS)) return;
+            if (!chart.dimension().equals(dim) || !bounds.contains(chart.hub().x(), chart.hub().z())) continue;
+            ExpeditionRecord.Hub hub = chart.hub();
+            sink.marker(MapMarker.builder("chart/" + hub.x() + "_" + hub.y() + "_" + hub.z(), RuinsMapLayers.RUINS,
+                            dimension, hub.x(), hub.y(), hub.z())
+                    .label(MapLabel.translatable("map.neroruins.trail.chart"))
+                    .detail(MapLabel.translatable("map.neroruins.trail.chart.detail"))
+                    .build());
+        }
+    }
+
+    /**
+     * One badge per trail world the viewer has decoded (or holds a chart for), from their own records only. Badges
+     * carry no position.
+     */
+    @Override
+    public List<MapDimensionBadge> dimensionBadges(MapViewer viewer) {
+        if (viewer == null) return List.of();
+        List<MapDimensionBadge> badges = new ArrayList<>();
+        java.util.Set<String> charted = new java.util.HashSet<>();
+        for (ExpeditionRecord.Chart chart : source.charts(viewer)) charted.add(chart.dimension());
+        for (TrailWorld world : TrailWorld.values()) {
+            if (badges.size() >= MapDimensionBadge.MAX_PER_PROVIDER) break;
+            boolean decoded = source.decoded(viewer, world);
+            if (!decoded && !charted.contains(world.dimension())) continue;
+            net.minecraft.resources.Identifier dimensionId = net.minecraft.resources.Identifier.tryParse(world.dimension());
+            if (dimensionId == null) continue;
+            badges.add(new MapDimensionBadge(RuinsMapLayers.id("trail/" + world.id()),
+                    ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, dimensionId),
+                    RuinsMapLayers.ICON_RUIN, MapLabel.translatable(decoded ? "map.neroruins.trail.decoded"
+                            : "map.neroruins.trail.charted")));
+        }
+        return badges;
     }
 
     private static long distanceSq(ExpeditionRecord.Hub hub, int x, int z) {

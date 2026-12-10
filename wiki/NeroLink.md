@@ -11,7 +11,7 @@ from the game. NeroRuins only offers the data; it adds nothing to the game and c
 | Archive | the data logs you have read, when you first read each one, and how far along each Codex chapter you are |
 | Expeditions | each ruin you have entered: its type, family, size, world and when you first entered it |
 | Vaults | how many vaults you have claimed and how many held rewards wait for you, counted per world |
-| Milestones | which NeroRuins milestones you have reached (first log, first vault, puzzle solver, temple cleared, each family discovered, each chapter completed) |
+| Milestones | which NeroRuins milestones you have reached (first log, first vault, puzzle solver, temple cleared, each family discovered, each chapter completed, each Precursor Trail Starlog decoded and the trail completed) |
 
 The app is read only. It cannot open vaults, collect held rewards, read logs or change anything in the world, and
 NeroRuins sends no notifications to it.

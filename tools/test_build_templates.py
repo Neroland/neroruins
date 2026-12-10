@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from collections import deque
 
-from build_templates import build_template, DESTINATION, SPEC_DIRECTORY, ROOT
+from build_templates import apply_overlays, build_template, load_templates, DESTINATION, SPEC_DIRECTORY, ROOT
 
 
 def reachable_passages(spec):
@@ -93,11 +93,25 @@ class TemplateBuilderTest(unittest.TestCase):
             build_template(invalid)
 
     def test_checked_in_templates_match_descriptions(self):
-        for path in sorted(SPEC_DIRECTORY.glob("*.json")):
-            for spec in json.loads(path.read_text(encoding="utf-8"))["templates"]:
-                with self.subTest(name=spec["name"]):
-                    actual = (DESTINATION / (spec["name"] + ".nbt")).read_bytes()
-                    self.assertEqual(gzip.decompress(build_template(spec)), gzip.decompress(actual))
+        for spec in load_templates():
+            with self.subTest(name=spec["name"]):
+                actual = (DESTINATION / (spec["name"] + ".nbt")).read_bytes()
+                self.assertEqual(gzip.decompress(build_template(spec)), gzip.decompress(actual))
+
+    def test_atmosphere_cores_and_overlays(self):
+        named = dict(copy.deepcopy(self.spec), name="probe")
+        merged = apply_overlays([named], [{"template": "probe", "atmosphere_cores": [[1, 0, 1]]}])
+        result = gzip.decompress(build_template(merged[0]))
+        self.assertIn(b"neroruins:atmosphere_core", result)
+        with self.assertRaises(ValueError):
+            apply_overlays([dict(copy.deepcopy(self.spec), name="probe")],
+                           [{"template": "missing", "atmosphere_cores": [[1, 0, 1]]}])
+        with self.assertRaises(ValueError):
+            apply_overlays([dict(copy.deepcopy(self.spec), name="probe")], [{"template": "probe", "vaults": []}])
+        invalid = copy.deepcopy(self.spec)
+        invalid["atmosphere_cores"] = [[9, 9, 9]]
+        with self.assertRaises(ValueError):
+            build_template(invalid)
 
     def test_terminal_log_is_encoded_and_invalid_or_colliding_entries_fail(self):
         self.spec["terminals"] = [{"pos": [1, 0, 1], "log_id": "neroruins:earth.2"}]

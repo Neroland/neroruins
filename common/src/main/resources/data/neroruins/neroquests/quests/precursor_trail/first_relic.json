@@ -1,0 +1,21 @@
+{
+  "title": "quest.neroruins.precursor_trail.first_relic.title",
+  "description": "quest.neroruins.precursor_trail.first_relic.desc",
+  "icon": "neroruins:precursor_rebreather",
+  "prerequisites": [
+    "neroruins:precursor_trail/luna"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:collect_item",
+      "tag": "neroruins:precursor_relics",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 200
+    }
+  ]
+}

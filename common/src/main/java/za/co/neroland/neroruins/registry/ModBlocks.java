@@ -77,6 +77,12 @@ public final class ModBlocks {
                     //?}
                     .lightLevel(state -> state.getValue(za.co.neroland.neroruins.guardian.ArcGrateBlock.CHARGED) ? 4 : 0)));
 
+    // Precursor Trail: the Atmosphere Core is an unbreakable fixture in a headline ruin's inner room.
+    public static final RegistrationProvider.RegistryEntry<za.co.neroland.neroruins.trail.AtmosphereCoreBlock> ATMOSPHERE_CORE =
+            BLOCKS.register("atmosphere_core", key -> new za.co.neroland.neroruins.trail.AtmosphereCoreBlock(fixture(key)
+                    .noOcclusion()
+                    .lightLevel(state -> state.getValue(za.co.neroland.neroruins.trail.AtmosphereCoreBlock.ACTIVE) ? 12 : 3)));
+
     // Puzzle fixtures (decision 032): unbreakable so a puzzle cannot be skipped by mining.
     public static final RegistrationProvider.RegistryEntry<za.co.neroland.neroruins.puzzle.SealedDoorBlock> SEALED_DOOR =
             BLOCKS.register("sealed_door", key -> new za.co.neroland.neroruins.puzzle.SealedDoorBlock(fixture(key)));

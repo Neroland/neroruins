@@ -20,6 +20,8 @@ public final class ModBlockEntities {
             TYPES.register("ruin_spawner", key -> BlockEntityTypeCompat.create(za.co.neroland.neroruins.guardian.RuinSpawnerBlockEntity::new, ModBlocks.RUIN_SPAWNER.get()));
     public static final RegistrationProvider.RegistryEntry<BlockEntityType<za.co.neroland.neroruins.puzzle.GlyphLockBlockEntity>> GLYPH_LOCK =
             TYPES.register("glyph_lock", key -> BlockEntityTypeCompat.create(za.co.neroland.neroruins.puzzle.GlyphLockBlockEntity::new, ModBlocks.GLYPH_LOCK.get()));
+    public static final RegistrationProvider.RegistryEntry<BlockEntityType<za.co.neroland.neroruins.trail.AtmosphereCoreBlockEntity>> ATMOSPHERE_CORE =
+            TYPES.register("atmosphere_core", key -> BlockEntityTypeCompat.create(za.co.neroland.neroruins.trail.AtmosphereCoreBlockEntity::new, ModBlocks.ATMOSPHERE_CORE.get()));
     private ModBlockEntities() { }
     public static void init() { }
 }

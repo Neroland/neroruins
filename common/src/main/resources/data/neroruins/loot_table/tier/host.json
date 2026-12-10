@@ -1,0 +1,208 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "neroruins:loot/host_luna",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glowstone_dust",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:starlog_shard",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "predicate": {
+            "dimension": "nerospace:luna"
+          },
+          "condition": "minecraft:location_check"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "neroruins:loot/host_mars",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:red_sand",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:starlog_shard",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "predicate": {
+            "dimension": "nerospace:mars"
+          },
+          "condition": "minecraft:location_check"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "neroruins:loot/host_cindara",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:magma_cream",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:starlog_shard",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "predicate": {
+            "dimension": "nerospace:cindara"
+          },
+          "condition": "minecraft:location_check"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "neroruins:loot/host_nyxara",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:amethyst_shard",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:starlog_shard",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "predicate": {
+            "dimension": "nerospace:nyxara"
+          },
+          "condition": "minecraft:location_check"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "neroruins:loot/host_europa",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:packed_ice",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:starlog_shard",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "predicate": {
+            "dimension": "nerospace:europa"
+          },
+          "condition": "minecraft:location_check"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "neroruins:loot/host_titan",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:slime_ball",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:starlog_shard",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "predicate": {
+            "dimension": "nerospace:titan"
+          },
+          "condition": "minecraft:location_check"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:tag",
+          "name": "neroruins:loot/host_pluto",
+          "expand": true,
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:blue_ice",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:starlog_shard",
+          "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "predicate": {
+            "dimension": "nerospace:pluto"
+          },
+          "condition": "minecraft:location_check"
+        }
+      ]
+    }
+  ]
+}

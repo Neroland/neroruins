@@ -1,0 +1,17 @@
+{
+  "title": "quest.neroruins.precursor_trail.luna.title",
+  "description": "quest.neroruins.precursor_trail.luna.desc",
+  "icon": "neroruins:starlog",
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neroruins:trail/luna"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 150
+    }
+  ]
+}

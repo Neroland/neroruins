@@ -620,6 +620,7 @@ def processor_lists():
                                     "probability": probability},
                 "location_predicate": {"predicate_type": "minecraft:always_true"},
                 "output_state": output}]},
+            {"processor_type": "neroruins:host_palette"},
             {"processor_type": "neroruins:puzzle_seed"}]}
     return {False: {"halcyon_ark_station": rule(0.18, False), "halcyon_ark_luna": rule(0.32, False)},
             True: {"halcyon_ark_station": rule(0.18, True), "halcyon_ark_luna": rule(0.32, True)}}

@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:jupiter",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:band_bricks",
+    "minecraft:smooth_stone": "nerospace:metallic_hydrogen",
+    "minecraft:polished_tuff": "nerospace:ammonia_cloudstone",
+    "minecraft:mossy_stone_bricks": "nerospace:band_bricks",
+    "minecraft:polished_deepslate": "nerospace:red_spot_stone",
+    "minecraft:deepslate_tiles": "nerospace:band_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:band_bricks",
+    "minecraft:coarse_dirt": "nerospace:ammonia_cloudstone",
+    "minecraft:gravel": "nerospace:ammonia_cloudstone",
+    "minecraft:podzol": "nerospace:ammonia_cloudstone"
+  }
+}

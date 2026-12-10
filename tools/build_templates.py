@@ -145,6 +145,13 @@ def build_template(spec):
             raise ValueError("Invalid terminal facing")
         blocks[pos] = (state({"id": "neroruins:log_terminal", "properties": {"facing": facing}}), compound(
             tag(8, "id", nbt_string("neroruins:log_terminal")), tag(8, "log_id", nbt_string(log_id))))
+    for core in spec.get("atmosphere_cores", []):
+        pos = point(core, size)
+        if pos in occupied_containers:
+            raise ValueError("Multiple block entities occupy the same position")
+        occupied_containers.add(pos)
+        blocks[pos] = (state({"id": "neroruins:atmosphere_core", "properties": {"active": "false"}}),
+                       compound(tag(8, "id", nbt_string("neroruins:atmosphere_core"))))
     for connector in spec.get("connectors", []):
         pos = point(connector["pos"], size)
         if pos in occupied_connectors or pos in occupied_containers:
@@ -180,11 +187,39 @@ def build_template(spec):
     return gzip.compress(b"\x0a" + nbt_string("") + payload, mtime=0)
 
 
-def main():
+OVERLAY_KEYS = ("fills", "atmosphere_cores")
+
+
+def apply_overlays(templates, overlays):
+    """Merges overlay entries into the templates they name, so a generated family spec need not be hand-edited.
+
+    An overlay names a template and adds fills (laid after the template's own) and Atmosphere Cores."""
+    by_name = {entry["name"]: entry for entry in templates}
+    for overlay in overlays:
+        target = by_name.get(overlay.get("template"))
+        if target is None:
+            raise ValueError("Overlay names an unknown template")
+        unknown = set(overlay) - {"template", *OVERLAY_KEYS}
+        if unknown:
+            raise ValueError("Overlay has unknown keys")
+        for key in OVERLAY_KEYS:
+            if key in overlay:
+                target[key] = list(target.get(key, [])) + list(overlay[key])
+    return templates
+
+
+def load_templates():
     templates = []
+    overlays = []
     for path in sorted(SPEC_DIRECTORY.glob("*.json")):
         document = json.loads(path.read_text(encoding="utf-8"))
-        templates.extend(document["templates"])
+        templates.extend(document.get("templates", []))
+        overlays.extend(document.get("overlays", []))
+    return apply_overlays(templates, overlays)
+
+
+def main():
+    templates = load_templates()
     if not templates:
         raise ValueError("No template descriptions found")
     names = [entry["name"] for entry in templates]

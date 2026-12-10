@@ -77,6 +77,16 @@ square and a ruin position chosen from world generation only: never a player, a 
 expedition record, and nothing new is stored for them. The Surveyor's Compass and Survey Scanner read world generation and the
 holder's own record in memory and store nothing.
 
+With Nerospace installed, decoding a Precursor Trail **Starlog** adds a **trail chart** to the decoding player's own
+Expedition Record: the charted ruin's structure type, world and position and the time it was charted (at most 16
+per player). A chart is written only when `privacy.recordDiscoveryPositions` is on, is shown only to that player
+(their own map), is removed when they enter the charted ruin or when `privacy.expeditionRetentionDays` drops
+positions, and is included in the export and removed by erasure with the rest of the record. It is not sent over
+the NeroLink link module. The Atmosphere Core and the Precursor Rebreather hand Nerospace short-lived oxygen
+sources keyed by a block position or an entity's session number, never a UUID or name; Nerospace keeps them
+only until they expire, within seconds. The Precursor Trail record gates (`neroruins:trail/*`) are Core
+progression milestones like the others.
+
 `/neroruins privacy export` writes the requesting player's log IDs, first-read times, vault claims, held
 rewards and Expedition Record to `neroruins-exports/<player-UUID>.json` inside the world folder. The
 server operator can access that file. A later export replaces it; it remains until it is replaced or the

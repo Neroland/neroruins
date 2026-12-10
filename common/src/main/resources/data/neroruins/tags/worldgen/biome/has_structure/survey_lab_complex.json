@@ -24,6 +24,82 @@
     {
       "id": "nerospace:glacira_spires",
       "required": false
+    },
+    {
+      "id": "nerospace:mercury_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:mercury_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:mercury_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:mercury_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:jupiter_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:jupiter_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:jupiter_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:jupiter_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:uranus_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:uranus_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:uranus_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:uranus_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:titan_cryovolcanic_fields",
+      "required": false
+    },
+    {
+      "id": "nerospace:titan_dunes",
+      "required": false
+    },
+    {
+      "id": "nerospace:titan_ice_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:callisto_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:callisto_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:callisto_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:callisto_rifts",
+      "required": false
     }
   ]
 }

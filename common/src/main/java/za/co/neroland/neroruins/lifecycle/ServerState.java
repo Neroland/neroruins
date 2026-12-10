@@ -40,6 +40,7 @@ public final class ServerState {
 
     /** Forgets the server. Loaders fire it on the server thread after stop. */
     public static void serverStopped() {
+        za.co.neroland.neroruins.trail.PrecursorRelics.serverStopped();
         currentServer = null;
         za.co.neroland.neroruins.map.RuinsMapLayers.serverStopped();
     }

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:nyx_prism",
+      "required": false
+    },
+    {
+      "id": "nerospace:twilight_crystal",
+      "required": false
+    },
+    {
+      "id": "nerospace:night_fibre",
+      "required": false
+    }
+  ]
+}

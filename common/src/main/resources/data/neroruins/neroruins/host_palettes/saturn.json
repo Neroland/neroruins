@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:saturn",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:ring_bricks",
+    "minecraft:smooth_stone": "nerospace:gold_haze_rock",
+    "minecraft:polished_tuff": "nerospace:ring_dust_stone",
+    "minecraft:mossy_stone_bricks": "nerospace:ring_bricks",
+    "minecraft:polished_deepslate": "nerospace:gold_haze_rock",
+    "minecraft:deepslate_tiles": "nerospace:ring_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:ring_bricks",
+    "minecraft:coarse_dirt": "nerospace:ring_dust_stone",
+    "minecraft:gravel": "nerospace:ring_dust_stone",
+    "minecraft:podzol": "nerospace:ring_dust_stone"
+  }
+}

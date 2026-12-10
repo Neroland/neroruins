@@ -33,6 +33,18 @@ public final class ModItems {
                     Codec.STRING.flatXmap(ModItems::validateLogId, ModItems::validateLogId)).build());
     //?}
 
+    //? if >=1.20.5 {
+    // The world a Starlog belongs to: one of the seven Precursor Trail ids.
+    public static final RegistrationProvider.RegistryEntry<DataComponentType<String>> STARLOG_WORLD =
+            COMPONENTS.register("starlog_world", key -> DataComponentType.<String>builder().persistent(
+                    Codec.STRING.flatXmap(ModItems::validateWorld, ModItems::validateWorld)).build());
+    //?}
+
+    private static DataResult<String> validateWorld(String id) {
+        return za.co.neroland.neroruins.trail.TrailWorld.byId(id).isPresent()
+                ? DataResult.success(id) : DataResult.error(() -> "Unknown Precursor Trail world");
+    }
+
     private static DataResult<String> validateLogId(String id) {
         return LogCatalog.translationPrefix(id).isPresent()
                 ? DataResult.success(id) : DataResult.error(() -> "Unknown data-log id");
@@ -108,6 +120,22 @@ public final class ModItems {
             blockItem("reinforced_rusted_survey_hull", ModBlocks.REINFORCED_RUSTED_SURVEY_HULL),
             blockItem("reinforced_latticework", ModBlocks.REINFORCED_LATTICEWORK),
             blockItem("reinforced_lattice_floor", ModBlocks.REINFORCED_LATTICE_FLOOR));
+
+    // Precursor Trail.
+    public static final RegistrationProvider.RegistryEntry<Item> STARLOG =
+            ITEMS.register("starlog", key -> new za.co.neroland.neroruins.item.StarlogItem(
+                    PropertiesCompat.item(key).stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistrationProvider.RegistryEntry<Item> STARLOG_SHARD =
+            ITEMS.register("starlog_shard", key -> new za.co.neroland.neroruins.item.TrailItem(
+                    PropertiesCompat.item(key).stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final RegistrationProvider.RegistryEntry<BlockItem> ATMOSPHERE_CORE =
+            blockItem("atmosphere_core", ModBlocks.ATMOSPHERE_CORE);
+    /** The three Precursor relics: Rebreather, Gravity Anchor and (finale only) the Origin Lodestar. */
+    public static final RegistrationProvider.RegistryEntry<Item> PRECURSOR_REBREATHER = relic("precursor_rebreather");
+    public static final RegistrationProvider.RegistryEntry<Item> GRAVITY_ANCHOR = relic("gravity_anchor");
+    public static final RegistrationProvider.RegistryEntry<Item> ORIGIN_LODESTAR = relic("origin_lodestar");
+    public static final List<RegistrationProvider.RegistryEntry<Item>> PRECURSOR_RELICS =
+            List.of(PRECURSOR_REBREATHER, GRAVITY_ANCHOR, ORIGIN_LODESTAR);
 
     private ModItems() { }
 

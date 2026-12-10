@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:pluto_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:pluto_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:pluto_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:pluto_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:terraformed_pluto_hydrated",
+      "required": false
+    },
+    {
+      "id": "nerospace:terraformed_pluto_living",
+      "required": false
+    },
+    {
+      "id": "nerospace:terraformed_pluto_rooted",
+      "required": false
+    }
+  ]
+}

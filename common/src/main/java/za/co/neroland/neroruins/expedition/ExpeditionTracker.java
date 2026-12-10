@@ -35,6 +35,9 @@ public final class ExpeditionTracker {
         ticks++;
         if (ticks % RETENTION_INTERVAL == 0) applyRetention(server);
         if (ticks % RelicPassives.INTERVAL == 0) RelicPassives.tick(server, ticks);
+        if (ticks % za.co.neroland.neroruins.trail.PrecursorRelics.INTERVAL == 0) {
+            za.co.neroland.neroruins.trail.PrecursorRelics.tick(server);
+        }
         if (ticks % CHECK_INTERVAL != 0) return;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (!player.isSpectator()) check(player);

@@ -31,6 +31,16 @@ public final class NeroRuinsNeoForge {
         }
         Services.REGISTRATION.attach(modEventBus);
         NeoForgeRuinsNetwork.register(modEventBus);
+        // The Atmosphere Core takes power on Neroland Core's shared energy capability.
+        //? if >=1.20.3 {
+        modEventBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) ->
+                event.registerBlockEntity(za.co.neroland.nerolandcore.platform.NeoForgeEnergyLookup.ENERGY,
+                        za.co.neroland.neroruins.registry.ModBlockEntities.ATMOSPHERE_CORE.get(),
+                        (core, side) -> core.getEnergy()));
+        //?} else {
+        /*NeoForge.EVENT_BUS.addGenericListener(net.minecraft.world.level.block.entity.BlockEntity.class,
+                NeroRuinsNeoForge::attachCoreEnergy);
+        *///?}
 
         // Server lifecycle + player join, forwarded to the loader-agnostic seams in common.
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) -> CodexCommands.register(event.getDispatcher()));
@@ -52,4 +62,35 @@ public final class NeroRuinsNeoForge {
             }
         });
     }
+
+    //? if <1.20.3 {
+    /*// NeoForge 20.2 predates RegisterCapabilitiesEvent: attach the core's energy per block entity instead.
+    private static void attachCoreEnergy(
+            net.neoforged.neoforge.event.AttachCapabilitiesEvent<net.minecraft.world.level.block.entity.BlockEntity> event) {
+        if (!(event.getObject() instanceof za.co.neroland.neroruins.trail.AtmosphereCoreBlockEntity core)) return;
+        CoreEnergy provider = new CoreEnergy(core);
+        event.addCapability(new net.minecraft.resources.ResourceLocation(NeroRuinsCommon.MOD_ID, "atmosphere_core_energy"),
+                provider);
+        event.addListener(provider::invalidate);
+    }
+
+    private static final class CoreEnergy implements net.neoforged.neoforge.common.capabilities.ICapabilityProvider {
+        private final net.neoforged.neoforge.common.util.LazyOptional<za.co.neroland.nerolandcore.energy.NeroEnergyStorage> energy;
+
+        CoreEnergy(za.co.neroland.neroruins.trail.AtmosphereCoreBlockEntity core) {
+            this.energy = net.neoforged.neoforge.common.util.LazyOptional.of(core::getEnergy);
+        }
+
+        @Override
+        public <T> net.neoforged.neoforge.common.util.LazyOptional<T> getCapability(
+                net.neoforged.neoforge.common.capabilities.Capability<T> cap, net.minecraft.core.Direction side) {
+            return cap == za.co.neroland.nerolandcore.platform.NeoForgeEnergyLookup.ENERGY ? energy.cast()
+                    : net.neoforged.neoforge.common.util.LazyOptional.empty();
+        }
+
+        void invalidate() {
+            energy.invalidate();
+        }
+    }
+    *///?}
 }
