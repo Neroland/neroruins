@@ -22,6 +22,18 @@ public record RelicChanceCondition(float chance) implements LootItemCondition {
         return context.getRandom().nextFloat() < LootRules.relicChance(chance, NeroRuinsConfig.RELIC_RARITY.get());
     }
 
+    //? if >=26.4 {
+    /*// Never constant: the answer is only known when the loot is rolled.
+    @Override
+    public Boolean constantValue(LootItemCondition.ConstantConditionEvaluationContext context) {
+        return null;
+    }
+
+    @Override
+    public void validate(net.minecraft.world.level.storage.loot.ValidationContext context) {
+    }
+
+    *///?}
     //? if >=26.1 {
     @Override
     public MapCodec<RelicChanceCondition> codec() {
