@@ -31,8 +31,8 @@
   `za.co.neroland.neroruins`. Author: **Neroland**.
 - Version: **0.11.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.30.0.
 - **Development and runtime acceptance target: MC 26.3** on all three loaders.
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5 and
-  26.4, which have no Forge release), and Fabric** → **56 cells**, the same matrix as Neroland Core. **Java 17** for 1.20-1.20.4, **Java 21** for
+- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
+  has no Forge release), and Fabric** → **57 cells**, the same matrix as Neroland Core. **Java 17** for 1.20-1.20.4, **Java 21** for
   1.20.5-1.21.x, **Java 25** for 26.x.
   Mappings = official Mojang names (26.x ships de-obfuscated; 1.21.x Fabric is remapped). Source is written
   for 26.x; older lines use `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`.
