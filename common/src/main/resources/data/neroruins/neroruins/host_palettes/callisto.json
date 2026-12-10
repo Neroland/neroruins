@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:callisto",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:crater_bricks",
+    "minecraft:smooth_stone": "nerospace:callisto_rock",
+    "minecraft:polished_tuff": "nerospace:callisto_ice",
+    "minecraft:mossy_stone_bricks": "nerospace:crater_bricks",
+    "minecraft:polished_deepslate": "nerospace:callisto_rock",
+    "minecraft:deepslate_tiles": "nerospace:crater_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:crater_bricks",
+    "minecraft:coarse_dirt": "nerospace:crater_regolith",
+    "minecraft:gravel": "nerospace:crater_regolith",
+    "minecraft:podzol": "nerospace:crater_regolith"
+  }
+}

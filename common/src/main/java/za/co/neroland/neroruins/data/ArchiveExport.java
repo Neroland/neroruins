@@ -22,11 +22,18 @@ public final class ArchiveExport {
     public static Path write(Path worldRoot, UUID player, Map<String, Long> archive,
             Map<ClaimLedger.Location, Long> claims, Map<ClaimLedger.Location, ClaimLedger.Reservation> reservations,
             java.util.List<ExpeditionRecord.Discovery> expeditions) throws IOException {
+        return write(worldRoot, player, archive, claims, reservations, expeditions, java.util.List.of());
+    }
+
+    public static Path write(Path worldRoot, UUID player, Map<String, Long> archive,
+            Map<ClaimLedger.Location, Long> claims, Map<ClaimLedger.Location, ClaimLedger.Reservation> reservations,
+            java.util.List<ExpeditionRecord.Discovery> expeditions, java.util.List<ExpeditionRecord.Chart> charts)
+            throws IOException {
         Path directory = directory(worldRoot, true);
         Path output = directory.resolve(player + ".json");
         JsonObject root = new JsonObject();
         root.addProperty("player", player.toString());
-        document(archive, claims, reservations, expeditions).entrySet()
+        document(archive, claims, reservations, expeditions, charts).entrySet()
                 .forEach(entry -> root.add(entry.getKey(), entry.getValue()));
         String json = new GsonBuilder().setPrettyPrinting().create().toJson(root) + "\n";
         Files.writeString(output, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE,
@@ -42,6 +49,13 @@ public final class ArchiveExport {
     public static JsonObject document(Map<String, Long> archive,
             Map<ClaimLedger.Location, Long> claims, Map<ClaimLedger.Location, ClaimLedger.Reservation> reservations,
             java.util.List<ExpeditionRecord.Discovery> expeditions) {
+        return document(archive, claims, reservations, expeditions, java.util.List.of());
+    }
+
+    /** As above, plus the trail charts a decoded Starlog wrote into the player's Expedition Record. */
+    public static JsonObject document(Map<String, Long> archive,
+            Map<ClaimLedger.Location, Long> claims, Map<ClaimLedger.Location, ClaimLedger.Reservation> reservations,
+            java.util.List<ExpeditionRecord.Discovery> expeditions, java.util.List<ExpeditionRecord.Chart> charts) {
         JsonObject root = new JsonObject();
         JsonObject entries = new JsonObject();
         new TreeMap<>(archive).forEach(entries::addProperty);
@@ -94,6 +108,20 @@ public final class ArchiveExport {
             discoveries.add(entry);
         });
         root.add("expeditions", discoveries);
+        if (!charts.isEmpty()) {
+            JsonArray charted = new JsonArray();
+            charts.forEach(chart -> {
+                JsonObject entry = new JsonObject();
+                entry.addProperty("structure", chart.structure());
+                entry.addProperty("dimension", chart.dimension());
+                entry.addProperty("x", chart.hub().x());
+                entry.addProperty("y", chart.hub().y());
+                entry.addProperty("z", chart.hub().z());
+                entry.addProperty("charted_at", chart.charted());
+                charted.add(entry);
+            });
+            root.add("trail_charts", charted);
+        }
         return root;
     }
 

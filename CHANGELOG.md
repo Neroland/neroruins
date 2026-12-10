@@ -5,6 +5,33 @@ All notable changes to **NeroRuins** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-10
+
+### Added
+
+- **The Precursor Trail**, a journey across Nerospace's solar system. Each world's headline ruin holds a Starlog;
+  decode it at a log terminal to hear the Halcyon crew's log and chart the next world's headline ruin on your map.
+  The trail runs Luna, Mars, Cindara, Nyxara, Europa, Titan and ends at the Precursor Origin Vault on Pluto. Every
+  step is a record gate (`neroruins:trail/<world>`, `neroruins:trail/complete`) and nothing is locked behind it.
+- **Starlog Shards** in salvage caches (and Nerospace's Ancient Ruins): four assemble into the next Starlog you need.
+- **Rover wreck** on Mars, a distress-signal wreck holding the Mars Starlog, and the **Precursor Origin Vault** on
+  Pluto with its guardian.
+- **Atmosphere Core**: headline ruins on airless worlds carry one. Solve the ruin's puzzle or feed it Neroland energy
+  and it fills the ruin with breathable air through Nerospace's oxygen API.
+- **Precursor relics**: the Precursor Rebreather (a small personal air bubble), the Gravity Anchor and the Origin
+  Lodestar.
+- **Host-world looks**: ruins take on the stone, ice or regolith of the world they stand on (datapack palettes under
+  `data/<ns>/neroruins/host_palettes/`).
+- **Ruins on every Nerospace world**: Mercury, Venus, Jupiter, Saturn, Uranus, Neptune, Pluto, Europa, Titan, Ganymede
+  and Callisto now have a headline ruin; see the new Worlds wiki page.
+- Vault loot on trail worlds includes that world's own materials.
+- A Precursor Trail chapter in the NeroQuests pack, and `/neroruins gallery` shows the new blocks, items and sites.
+
+### Changed
+
+- Nerospace is an optional compile-time integration through its public API (2.13.0 or later); no reflection.
+- Neroland Core 1.30.1; Neroland Gradle settings plugin 0.3.0.
+
 ## [0.10.0] - 2026-12-05
 
 ### Added

@@ -50,14 +50,17 @@ import za.co.neroland.neroruins.registry.ModBlocks;
 import za.co.neroland.neroruins.registry.ModEntities;
 import za.co.neroland.neroruins.registry.ModItems;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
+import za.co.neroland.neroruins.worldgen.palette.HostPaletteProcessor;
 
 /**
  * {@code /neroruins gallery [family]} and {@code /neroruins gallery clear [family]} (operator, creative, player
  * only): builds a labelled showcase next to the player of everything NeroRuins adds — every block floating for
  * inspection, the eight Ballast Plate targets, the Sentinel marks, every item in frames (including the nine relics
- * and a readable data shard), and structure templates placed with the generation processors, so each hub holds a
- * working sealed vault and puzzle. With no family it places the bunker and puzzle-room templates; naming a family
- * ({@link GalleryLayout#FAMILIES}) places that family's templates instead. {@code clear} with the same argument
+ * and a readable data shard, the three Precursor relics and one Starlog per trail world), and structure templates placed with the generation processors, so each hub holds a
+ * working sealed vault and puzzle. Built in a world with a host palette ({@code neroruins:host_palette}), the
+ * templates take that world's stone, ice or regolith, as they do when they generate there. With no family it places the bunker and puzzle-room templates; naming a family
+ * ({@link GalleryLayout#FAMILIES}, or {@code precursor_trail} for the Mars rover wreck and the Pluto Origin Vault)
+ * places that family's templates instead. {@code clear} with the same argument
  * empties the same footprint (blocks and non-player entities) so a rebuild never stacks. Showcase vaults are
  * detached from the world's per-structure counts.
  */
@@ -151,6 +154,13 @@ public final class GalleryCommands {
             ItemStack stack = new ItemStack(item);
             if (item == ModItems.DATA_SHARD.get() && !LogCatalog.ids().isEmpty()) {
                 za.co.neroland.neroruins.item.DataShardItem.setLogId(stack, LogCatalog.ids().get(0));
+            }
+            if (item == ModItems.STARLOG.get()) {
+                // One Starlog per trail world, in trail order, so every recorded world reads in the frames.
+                for (za.co.neroland.neroruins.trail.TrailWorld world : za.co.neroland.neroruins.trail.TrailWorld.values()) {
+                    items.add(za.co.neroland.neroruins.item.StarlogItem.of(world));
+                }
+                continue;
             }
             items.add(stack);
         }
@@ -269,9 +279,11 @@ public final class GalleryCommands {
         label(level, origin.offset(GalleryLayout.START_X, GalleryLayout.FRAME_ROWS + 1, GalleryLayout.ITEM_WALL_Z + 1),
                 Component.translatable("command.neroruins.gallery.label.items"));
 
-        // Every structure piece, processed as generation does: jigsaw blocks resolved, puzzles seeded.
+        // Every structure piece, processed as generation does: jigsaw blocks resolved, the host world's palette
+        // applied (so a gallery built on another world shows that world's look), puzzles seeded.
         StructurePlaceSettings settings = new StructurePlaceSettings()
-                .addProcessor(JigsawReplacementProcessor.INSTANCE).addProcessor(PuzzleSeedProcessor.INSTANCE);
+                .addProcessor(JigsawReplacementProcessor.INSTANCE).addProcessor(HostPaletteProcessor.INSTANCE)
+                .addProcessor(PuzzleSeedProcessor.INSTANCE);
         List<GalleryLayout.Placement> placements = showcase.plan().templates();
         for (int i = 0; i < placements.size(); i++) {
             GalleryLayout.Placement placement = placements.get(i);

@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:venus",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:pyrite_bricks",
+    "minecraft:smooth_stone": "nerospace:venus_basalt",
+    "minecraft:polished_tuff": "nerospace:venus_basalt",
+    "minecraft:mossy_stone_bricks": "nerospace:pyrite_bricks",
+    "minecraft:polished_deepslate": "nerospace:venus_basalt",
+    "minecraft:deepslate_tiles": "nerospace:pyrite_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:pyrite_bricks",
+    "minecraft:coarse_dirt": "nerospace:pyrite_sand",
+    "minecraft:gravel": "nerospace:pyrite_sand",
+    "minecraft:podzol": "nerospace:pyrite_sand"
+  }
+}

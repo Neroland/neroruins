@@ -30,6 +30,12 @@ public final class GalleryLayout {
     public static final List<String> FAMILIES = List.of("bunker", "lattice_temple", "halcyon_ark", "survey_lab",
             "colony_field", "crash_site", "puzzle").stream()
             .sorted(Comparator.comparingInt(String::length).reversed().thenComparing(Comparator.naturalOrder())).toList();
+    /**
+     * Templates shown together under one gallery name although they belong to different ruin families: the
+     * Precursor Trail's own pieces (the Mars rover wreck and the Pluto Origin Vault). Key = template prefix.
+     */
+    public static final java.util.Map<String, String> GROUPS = java.util.Map.of(
+            "rover_wreck", "precursor_trail", "origin_vault", "precursor_trail");
     /** What the gallery shows when no family is named: the small Earth set and the puzzle demonstration rooms. */
     public static final List<String> DEFAULT_FAMILIES = List.of("bunker", "puzzle");
     public static final int GAP = 4;
@@ -58,11 +64,17 @@ public final class GalleryLayout {
 
     private GalleryLayout() { }
 
-    /** The family a template belongs to: the longest family name the path equals or starts with followed by "_". */
+    /**
+     * The family a template belongs to: the longest family name the path equals or starts with followed by "_";
+     * failing that, the {@link #GROUPS} name of a grouped prefix.
+     */
     public static Optional<String> familyOf(String templatePath) {
         if (templatePath == null) return Optional.empty();
         for (String family : FAMILIES) {
             if (templatePath.equals(family) || templatePath.startsWith(family + "_")) return Optional.of(family);
+        }
+        for (var group : new TreeSet<>(GROUPS.keySet())) {
+            if (templatePath.equals(group) || templatePath.startsWith(group + "_")) return Optional.of(GROUPS.get(group));
         }
         return Optional.empty();
     }

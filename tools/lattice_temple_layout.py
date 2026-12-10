@@ -900,8 +900,13 @@ BIOMES = {
                        ("nerospace:nyxara_twilight_band", False)],
     "lattice_temple_complex": [("nerospace:nyxara_dayside", False), ("nerospace:nyxara_nightside", False),
                                ("nerospace:nyxara_twilight_band", False)],
+    # The generic complex (no unique logs): Cindara, and the headline temple of Venus, Saturn, Neptune and Ganymede.
+    # Pluto's headline is the Precursor Origin Vault instead (tools/precursor_trail_layout.py).
     "lattice_temple_cindara": [("nerospace:cindara", False), ("nerospace:cindara_ember_plains", False),
-                               ("nerospace:cindara_sulfur_vents", False)],
+                               ("nerospace:cindara_sulfur_vents", False)]
+                              + [(f"nerospace:{world}_{biome}", False)
+                                 for world in ("venus", "saturn", "neptune", "ganymede")
+                                 for biome in ("highlands", "lowlands", "plains", "rifts")],
     "lattice_temple_outpost": [("#neroland:space/planet_biomes", False), ("#neroland:space/moon_biomes", False)],
 }
 
@@ -932,7 +937,7 @@ def main(root):
         dump(data / "worldgen/template_pool" / f"{name}.json",
              {"fallback": p["fallback"], "elements": [{"weight": 1, "element": element(i)} for i in p["items"]]})
     dump(data / "worldgen/processor_list/lattice_temple.json",
-         {"processors": [{"processor_type": "neroruins:puzzle_seed"}]})
+         {"processors": [{"processor_type": "neroruins:host_palette"}, {"processor_type": "neroruins:puzzle_seed"}]})
     for sid, s in STRUCTURES.items():
         dump(data / "worldgen/structure" / f"{sid}.json", {
             "type": "neroruins:complex_hub", "biomes": "#neroruins:has_structure/" + s["biomes"],

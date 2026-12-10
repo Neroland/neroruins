@@ -24,6 +24,12 @@ import za.co.neroland.neroruins.NeroRuinsCommon;
  * where they have been. Positions are kept only when {@code privacy.recordDiscoveryPositions} is on and are
  * dropped after {@code privacy.expeditionRetentionDays}; the structure type and world are kept until erasure.
  * Nothing here is ever shown to another player.
+ *
+ * <p>It also holds each player's trail <em>charts</em> (Precursor Trail): where a decoded Starlog says the next
+ * world's headline ruin lies. A chart is a position the player was told, not one they visited, so it is kept
+ * apart from the discoveries ({@link #export} does not list it) and goes the moment the player discovers that ruin,
+ * when its position would expire, when position recording is off, and on erasure. At most one per structure type
+ * and world, so a player holds at most one chart per trail stop.
  */
 public final class ExpeditionRecord extends SavedData {
     private static final String RECOVERY_NAME = "neroruins:expedition_record";
@@ -31,7 +37,12 @@ public final class ExpeditionRecord extends SavedData {
     private static final SavedDataType<ExpeditionRecord> TYPE = SavedDataCompat.type(ID, ExpeditionRecord::new, codec());
     public static final int MAX_PER_PLAYER = 4096;
 
+    /** How close (blocks, horizontally) a discovery must be to a chart to count as finding the charted ruin. */
+    public static final int CHART_REACH = 96;
+    public static final int MAX_CHARTS_PER_PLAYER = 16;
+
     private final Map<UUID, List<Discovery>> records = new LinkedHashMap<>();
+    private final Map<UUID, List<Chart>> charts = new LinkedHashMap<>();
 
     public record Hub(int x, int y, int z) { }
 
@@ -53,6 +64,28 @@ public final class ExpeditionRecord extends SavedData {
 
         Discovery withoutPosition() {
             return new Discovery(structure, family, sizeClass, dimension, Optional.empty(), firstSeen);
+        }
+    }
+
+    /** A trail chart: the headline ruin a decoded Starlog pointed to, and when it was charted. */
+    public record Chart(String structure, String dimension, Hub hub, long charted) {
+        public Chart {
+            if (!validId(structure) || !validId(dimension) || hub == null || charted < 0) {
+                throw new IllegalArgumentException("Invalid chart");
+            }
+        }
+
+        boolean sameType(String otherStructure, String otherDimension) {
+            return structure.equals(otherStructure) && dimension.equals(otherDimension);
+        }
+
+        boolean foundBy(Discovery discovery) {
+            if (!sameType(discovery.structure(), discovery.dimension())) return false;
+            if (discovery.hub().isEmpty()) return true;
+            Hub at = discovery.hub().get();
+            long dx = (long) at.x() - hub.x();
+            long dz = (long) at.z() - hub.z();
+            return dx * dx + dz * dz <= (long) CHART_REACH * CHART_REACH;
         }
     }
 
@@ -78,8 +111,35 @@ public final class ExpeditionRecord extends SavedData {
         }
         if (list.size() >= MAX_PER_PLAYER) return false;
         list.add(discovery);
+        List<Chart> held = charts.get(player);
+        if (held != null && held.removeIf(chart -> chart.foundBy(discovery)) && held.isEmpty()) charts.remove(player);
         setDirty();
         return true;
+    }
+
+    /**
+     * Charts a ruin for the player, replacing an earlier chart of the same structure type in the same world. Not
+     * charted if the player has already discovered that type in that world (the ruin is already on their map) or
+     * already holds the limit. Returns whether the chart was written.
+     */
+    public boolean chart(UUID player, Chart chart) {
+        Objects.requireNonNull(player, "player");
+        Objects.requireNonNull(chart, "chart");
+        for (Discovery existing : records.getOrDefault(player, List.of())) {
+            if (chart.sameType(existing.structure(), existing.dimension())) return false;
+        }
+        List<Chart> list = charts.computeIfAbsent(player, ignored -> new ArrayList<>());
+        list.removeIf(existing -> existing.sameType(chart.structure(), chart.dimension()));
+        if (list.size() >= MAX_CHARTS_PER_PLAYER) return false;
+        list.add(chart);
+        setDirty();
+        return true;
+    }
+
+    /** The player's own trail charts (never another player's). */
+    public List<Chart> exportCharts(UUID player) {
+        Objects.requireNonNull(player, "player");
+        return List.copyOf(charts.getOrDefault(player, List.of()));
     }
 
     public List<Discovery> export(UUID player) {
@@ -89,7 +149,9 @@ public final class ExpeditionRecord extends SavedData {
 
     public void erase(UUID player) {
         Objects.requireNonNull(player, "player");
-        if (records.remove(player) != null) setDirty();
+        boolean removed = records.remove(player) != null;
+        removed |= charts.remove(player) != null;
+        if (removed) setDirty();
     }
 
     /** Drops positions older than the retention period; zero keeps them until erasure. Returns how many. */
@@ -118,6 +180,13 @@ public final class ExpeditionRecord extends SavedData {
                     dropped++;
                 }
             }
+        }
+        for (var iterator = charts.values().iterator(); iterator.hasNext(); ) {
+            List<Chart> list = iterator.next();
+            int before = list.size();
+            list.removeIf(chart -> chart.charted() <= cutoff);
+            dropped += before - list.size();
+            if (list.isEmpty()) iterator.remove();
         }
         if (dropped > 0) setDirty();
         return dropped;
@@ -169,8 +238,59 @@ public final class ExpeditionRecord extends SavedData {
         }
     }
 
+    private record ChartEntry(String player, String structure, String dimension, List<Integer> hub, long charted) {
+        private static final Codec<ChartEntry> CODEC = RecordCodecBuilder.<ChartEntry>create(instance -> instance.group(
+                Codec.STRING.fieldOf("player").forGetter(ChartEntry::player),
+                Codec.STRING.fieldOf("structure").forGetter(ChartEntry::structure),
+                Codec.STRING.fieldOf("dimension").forGetter(ChartEntry::dimension),
+                Codec.INT.listOf().fieldOf("hub").forGetter(ChartEntry::hub),
+                Codec.LONG.fieldOf("charted").forGetter(ChartEntry::charted)
+        ).apply(instance, ChartEntry::new)).flatXmap(ChartEntry::validateEntry, ChartEntry::validateEntry);
+
+        private static DataResult<ChartEntry> validateEntry(ChartEntry entry) {
+            try {
+                UUID.fromString(entry.player);
+                entry.chart();
+                return DataResult.success(entry);
+            } catch (IllegalArgumentException failure) {
+                return DataResult.error(() -> "Invalid trail chart");
+            }
+        }
+
+        private Chart chart() {
+            if (hub == null || hub.size() != 3) throw new IllegalArgumentException("Invalid chart position");
+            return new Chart(structure, dimension, new Hub(hub.get(0), hub.get(1), hub.get(2)), charted);
+        }
+    }
+
+    private record Stored(List<Entry> entries, List<ChartEntry> charts) {
+        private static final Codec<Stored> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Entry.CODEC.listOf().fieldOf("entries").forGetter(Stored::entries),
+                ChartEntry.CODEC.listOf().optionalFieldOf("charts", List.of()).forGetter(Stored::charts)
+        ).apply(instance, Stored::new));
+    }
+
     public static Codec<ExpeditionRecord> codec() {
-        return Entry.CODEC.listOf().fieldOf("entries").xmap(ExpeditionRecord::decode, ExpeditionRecord::encode).codec();
+        return Stored.CODEC.xmap(stored -> {
+            ExpeditionRecord record = decode(stored.entries());
+            for (ChartEntry entry : stored.charts()) {
+                List<Chart> list = record.charts.computeIfAbsent(UUID.fromString(entry.player), ignored -> new ArrayList<>());
+                Chart chart = entry.chart();
+                if (list.size() < MAX_CHARTS_PER_PLAYER
+                        && list.stream().noneMatch(existing -> existing.sameType(chart.structure(), chart.dimension()))) {
+                    list.add(chart);
+                }
+            }
+            return record;
+        }, record -> new Stored(record.encode(), record.encodeCharts()));
+    }
+
+    private List<ChartEntry> encodeCharts() {
+        List<ChartEntry> result = new ArrayList<>();
+        charts.forEach((player, list) -> list.forEach(chart -> result.add(new ChartEntry(player.toString(),
+                chart.structure(), chart.dimension(), List.of(chart.hub().x(), chart.hub().y(), chart.hub().z()),
+                chart.charted()))));
+        return result;
     }
 
     private static ExpeditionRecord decode(List<Entry> entries) {

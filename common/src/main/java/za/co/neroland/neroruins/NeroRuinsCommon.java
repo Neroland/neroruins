@@ -55,6 +55,8 @@ public final class NeroRuinsCommon {
         ModLootConditions.init();
         // Whether NeroMaps is present, resolved once here: vault rolls may then add one chart fragment by id.
         za.co.neroland.neroruins.loot.ChartFragmentLoot.init();
+        // Nerospace (optional): resolved once here; the Precursor Trail's oxygen and planet reads go through it.
+        za.co.neroland.neroruins.compat.NerospaceCompat.init();
         ModWorldgen.init();
         RuinsNetwork.init();
         // Entity attributes go through Core's seam after the types exist (Fabric applies them at once).

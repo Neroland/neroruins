@@ -74,6 +74,30 @@ public final class NeroRuinsConfig {
     public static final ConfigValue<Boolean> KEEP_SHARDS = SCHEMA.bool(
             "archive.keepShards", false, true, "Keep data shards after archiving their contents.");
 
+    // --- Precursor Trail (server-authoritative) ----------------------------
+
+    public static final ConfigValue<Boolean> TRAIL_ENABLED = SCHEMA.bool(
+            "trail.enabled", true, true,
+            "Precursor Trail: trail vaults hold Starlogs, and terminals decode them and chart the next world.");
+    public static final ConfigValue<Integer> ATMOSPHERE_CORE_RADIUS = SCHEMA.intRange(
+            "trail.atmosphereCoreRadius", 24, 4, 64, true,
+            "Radius in blocks of the breathable air a working Atmosphere Core keeps (needs Nerospace).");
+    public static final ConfigValue<Integer> ATMOSPHERE_CORE_ENERGY = SCHEMA.intRange(
+            "trail.atmosphereCoreEnergyPerTick", 20, 1, 10000, true,
+            "Energy per tick an unprimed Atmosphere Core spends while it runs on power.");
+    public static final ConfigValue<Double> PRECURSOR_RELIC_CHANCE = SCHEMA.doubleRange(
+            "trail.precursorRelicChance", 0.35, 0.0, 1.0, true,
+            "Chance that a trail vault (Luna to Titan) also holds its Precursor relic; the Origin Vault always does.");
+    public static final ConfigValue<Integer> REBREATHER_RADIUS = SCHEMA.intRange(
+            "relics.rebreatherRadius", 2, 1, 3, true,
+            "Radius in blocks of the air a held Precursor Rebreather keeps around its holder (needs Nerospace).");
+    public static final ConfigValue<Double> ANCHOR_KNOCKBACK = SCHEMA.doubleRange(
+            "relics.gravityAnchorKnockbackResistance", 0.5, 0.0, 1.0, true,
+            "Knockback resistance a held Gravity Anchor adds.");
+    public static final ConfigValue<Double> ANCHOR_GRAVITY = SCHEMA.doubleRange(
+            "relics.gravityAnchorGravityBoost", 0.35, 0.0, 1.0, true,
+            "How much of the missing gravity a held Gravity Anchor restores on a low-gravity world (Minecraft 1.20.5+).");
+
     private NeroRuinsConfig() {
     }
 

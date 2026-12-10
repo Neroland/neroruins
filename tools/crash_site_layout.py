@@ -597,6 +597,7 @@ def data_files():
                  "location_predicate": {"predicate_type": "minecraft:always_true"},
                  "output_state": output if new_format else {"Name": output}}
                 for block, chance, output in rules]},
+            {"processor_type": "neroruins:host_palette"},
             {"processor_type": "neroruins:puzzle_seed"}]}
     files[DATA / "neroruins" / "worldgen" / "processor_list" / "crash_site_weathering.json"] = weathering(False)
     files[DATA_263 / "neroruins" / "worldgen" / "processor_list" / "crash_site_weathering.json"] = weathering(True)
@@ -609,6 +610,10 @@ def data_files():
             {"rolls": rolls, "entries": [{"type": "minecraft:loot_table", "value": NS + "tier/" + str(t)}]}
             for t, rolls in pools_]}
     files[loot / "crash_site_salvage.json"] = tiers((0, 1), (1, {"type": "minecraft:uniform", "min": 0, "max": 1}))
+    # A rare Starlog Shard (Precursor Trail): about one wreck crate in sixteen.
+    files[loot / "crash_site_salvage.json"]["pools"].append({"rolls": 1, "entries": [
+        {"type": "minecraft:item", "name": NS + "starlog_shard", "weight": 1},
+        {"type": "minecraft:empty", "weight": 15}]})
     files[loot / "crash_site_cabin.json"] = tiers((1, {"type": "minecraft:uniform", "min": 1, "max": 2}))
     files[loot / "crash_site_meridian_vault.json"] = tiers((1, 2), (2, 2), (3, 1), (4, 1))
     files[loot / "crash_site_vault.json"] = tiers((1, 2), (2, 1), (3, 1), (4, 1))

@@ -7,8 +7,9 @@ Wrecked Survey ships, half-buried where they came down, with debris scattered ar
 | Size | Where |
 | --- | --- |
 | **The *Meridian* (citadel)** | Cindara. A Survey heavy freighter. Rare. |
-| Complex (a hauler) | every moon and planet |
-| Outpost (a pod) | every moon and planet |
+| The rover wreck (outpost) | Mars: a stop on the [Precursor Trail](Precursor-Trail.md#the-rover-wreck-mars) |
+| Complex (a hauler) | moons and planets (see [Ruins by world](Worlds.md)) |
+| Outpost (a pod) | moons and planets (see [Ruins by world](Worlds.md)) |
 
 ## The *Meridian*
 

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "neroruins:block/atmosphere_core"
+    },
+    "active=true": {
+      "model": "neroruins:block/atmosphere_core_active"
+    }
+  }
+}

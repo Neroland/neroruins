@@ -1,0 +1,19 @@
+{
+  "dimension": "nerospace:titan",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:titan_ice_bricks",
+    "minecraft:smooth_stone": "nerospace:cut_titan_ice",
+    "minecraft:polished_tuff": "nerospace:tholin_sandstone",
+    "minecraft:mossy_stone_bricks": "nerospace:tholin_bricks",
+    "minecraft:polished_deepslate": "nerospace:cryolava_rock",
+    "minecraft:deepslate_tiles": "nerospace:tholin_bricks",
+    "minecraft:deepslate_tile_stairs": "nerospace:tholin_brick_stairs",
+    "minecraft:smooth_stone_slab": "nerospace:tholin_brick_slab",
+    "minecraft:stone_brick_slab": "nerospace:tholin_brick_slab",
+    "minecraft:andesite_wall": "nerospace:tholin_brick_wall",
+    "minecraft:smooth_red_sandstone": "nerospace:titan_ice_bricks",
+    "minecraft:coarse_dirt": "nerospace:tholin_sandstone",
+    "minecraft:gravel": "nerospace:tholin_sandstone",
+    "minecraft:podzol": "nerospace:tholin_sandstone"
+  }
+}

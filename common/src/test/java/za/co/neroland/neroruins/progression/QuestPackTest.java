@@ -28,6 +28,7 @@ import com.google.gson.JsonParser;
 import org.junit.jupiter.api.Test;
 
 import za.co.neroland.neroruins.lore.LogCatalog;
+import za.co.neroland.neroruins.trail.TrailWorld;
 import za.co.neroland.neroruins.TestResources;
 
 /**
@@ -44,6 +45,8 @@ class QuestPackTest {
         Set<String> gates = new HashSet<>(Set.of(RuinMilestones.FIRST_LOG.toString(),
                 RuinMilestones.FIRST_VAULT.toString(), RuinMilestones.PUZZLE_SOLVER.toString()));
         for (String chapter : LogCatalog.chapters()) gates.add(RuinMilestones.codexGate(chapter).toString());
+        for (TrailWorld world : TrailWorld.values()) gates.add(RuinMilestones.trailGate(world).toString());
+        gates.add(RuinMilestones.TRAIL_COMPLETE.toString());
         return gates;
     }
 
@@ -56,15 +59,24 @@ class QuestPackTest {
         }
     }
 
+    /** The chapters NeroRuins ships; each has a folder of the same name under {@code quests/}. */
+    private static final List<String> CHAPTERS = List.of("expedition_notes", "precursor_trail");
+
     private static Map<String, JsonObject> quests() throws IOException, URISyntaxException {
-        Path dir = Path.of(QuestPackTest.class.getResource(ROOT + "neroquests/quests/expedition_notes").toURI());
+        Map<String, JsonObject> quests = new LinkedHashMap<>();
+        for (String chapter : CHAPTERS) quests.putAll(quests(chapter));
+        return quests;
+    }
+
+    private static Map<String, JsonObject> quests(String chapter) throws IOException, URISyntaxException {
+        Path dir = Path.of(QuestPackTest.class.getResource(ROOT + "neroquests/quests/" + chapter).toURI());
         Map<String, JsonObject> quests = new LinkedHashMap<>();
         try (Stream<Path> files = Files.list(dir)) {
             for (Path file : files.sorted().toList()) {
                 String name = file.getFileName().toString();
                 assertTrue(name.endsWith(".json"), name);
-                quests.put("neroruins:expedition_notes/" + name.substring(0, name.length() - 5),
-                        json(ROOT + "neroquests/quests/expedition_notes/" + name));
+                quests.put("neroruins:" + chapter + "/" + name.substring(0, name.length() - 5),
+                        json(ROOT + "neroquests/quests/" + chapter + "/" + name));
             }
         }
         return quests;
@@ -105,15 +117,33 @@ class QuestPackTest {
     }
 
     @Test
-    void theChapterListsEveryQuestExactlyOnce() throws Exception {
-        var quests = quests();
-        var listed = json(ROOT + "neroquests/chapters/expedition_notes.json").getAsJsonArray("quests").asList()
-                .stream().map(entry -> entry.getAsJsonObject().get("quest").getAsString()).toList();
-        assertEquals(listed.size(), Set.copyOf(listed).size(), "a quest is listed twice");
-        assertEquals(quests.keySet(), Set.copyOf(listed));
-        var positions = json(ROOT + "neroquests/chapters/expedition_notes.json").getAsJsonArray("quests").asList()
-                .stream().map(entry -> entry.getAsJsonObject().get("x") + "," + entry.getAsJsonObject().get("y")).toList();
-        assertEquals(positions.size(), Set.copyOf(positions).size(), "two quests share a book position");
+    void eachChapterListsEveryQuestExactlyOnce() throws Exception {
+        for (String chapter : CHAPTERS) {
+            var quests = quests(chapter);
+            var listed = json(ROOT + "neroquests/chapters/" + chapter + ".json").getAsJsonArray("quests").asList()
+                    .stream().map(entry -> entry.getAsJsonObject().get("quest").getAsString()).toList();
+            assertEquals(listed.size(), Set.copyOf(listed).size(), chapter + ": a quest is listed twice");
+            assertEquals(quests.keySet(), Set.copyOf(listed), chapter);
+            var positions = json(ROOT + "neroquests/chapters/" + chapter + ".json").getAsJsonArray("quests").asList()
+                    .stream().map(entry -> entry.getAsJsonObject().get("x") + "," + entry.getAsJsonObject().get("y")).toList();
+            assertEquals(positions.size(), Set.copyOf(positions).size(), chapter + ": two quests share a book position");
+        }
+    }
+
+    @Test
+    void theTrailChapterWaitsOnEveryTrailGateInOrder() throws Exception {
+        var quests = quests("precursor_trail");
+        String previous = null;
+        for (TrailWorld world : TrailWorld.values()) {
+            JsonObject quest = quests.get("neroruins:precursor_trail/" + world.id());
+            assertNotNull(quest, world.id());
+            assertEquals(RuinMilestones.trailGate(world).toString(),
+                    quest.getAsJsonArray("objectives").get(0).getAsJsonObject().get("gate").getAsString());
+            if (previous != null) assertEquals(List.of("neroruins:precursor_trail/" + previous), prerequisites(quest));
+            previous = world.id();
+        }
+        assertEquals(RuinMilestones.TRAIL_COMPLETE.toString(), quests.get("neroruins:precursor_trail/complete")
+                .getAsJsonArray("objectives").get(0).getAsJsonObject().get("gate").getAsString());
     }
 
     @Test

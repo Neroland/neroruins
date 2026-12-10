@@ -10,6 +10,11 @@
     "neroruins:rootglass_vessel",
     "neroruins:twilight_prism",
     "neroruins:resonance_heart",
-    "neroruins:data_shard"
+    "neroruins:data_shard",
+    "neroruins:starlog",
+    "neroruins:starlog_shard",
+    "neroruins:precursor_rebreather",
+    "neroruins:gravity_anchor",
+    "neroruins:origin_lodestar"
   ]
 }

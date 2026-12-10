@@ -1,0 +1,20 @@
+{
+  "title": "quest.neroruins.precursor_trail.cindara.title",
+  "description": "quest.neroruins.precursor_trail.cindara.desc",
+  "icon": "neroruins:starlog",
+  "prerequisites": [
+    "neroruins:precursor_trail/mars"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neroruins:trail/cindara"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    }
+  ]
+}

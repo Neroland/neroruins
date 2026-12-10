@@ -195,6 +195,11 @@ final class RuinsLinkJson {
         for (String chapter : LogCatalog.chapters()) {
             gates.add(RuinMilestones.codexGate(chapter));
         }
+        // Precursor Trail records: rows of the same shape, so the section's schema is unchanged.
+        for (za.co.neroland.neroruins.trail.TrailWorld world : za.co.neroland.neroruins.trail.TrailWorld.values()) {
+            gates.add(RuinMilestones.trailGate(world));
+        }
+        gates.add(RuinMilestones.TRAIL_COMPLETE);
         return List.copyOf(gates);
     }
 

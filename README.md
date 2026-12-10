@@ -21,6 +21,10 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 - Vault caches with per-player rolls and held rewards (`vault/`, `data/ClaimLedger`), tiered loot with
   optional sibling-mod entries (`neroruins:mod_loaded`) and nine relics (`neroruins:relic_chance`).
 - The data-log archive and Codex, the Expedition Record, Expedition Map and Survey Scanner.
+- The Precursor Trail (`trail/`, with Nerospace): seven Starlogs across the Nerospace worlds, decoded at Log
+  Terminals to chart the next stop; Starlog Shards; the Atmosphere Core (Nerospace oxygen through the optional
+  `compat/NerospaceCompat` bridge, Core energy); three Precursor relics; the Mars rover wreck and Pluto Origin
+  Vault (`tools/precursor_trail_layout.py`). See [the wiki page](wiki/Precursor-Trail.md).
 - Operator commands `/neroruins gallery [family]` and `/neroruins bench <structure> [samples]`.
 - A read-only NeroLink link module (`link/`, [USING-NEROLINK.md](USING-NEROLINK.md)): the requester's own
   archive, expeditions, vault counts and milestones, with no coordinates.

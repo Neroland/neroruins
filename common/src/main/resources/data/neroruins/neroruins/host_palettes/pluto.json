@@ -1,0 +1,19 @@
+{
+  "dimension": "nerospace:pluto",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:nitrogen_bricks",
+    "minecraft:smooth_stone": "nerospace:pluto_rock",
+    "minecraft:polished_tuff": "nerospace:tholin_frost",
+    "minecraft:mossy_stone_bricks": "nerospace:nitrogen_bricks",
+    "minecraft:polished_deepslate": "nerospace:pluto_rock",
+    "minecraft:deepslate_tiles": "nerospace:tholin_bricks",
+    "minecraft:deepslate_tile_stairs": "nerospace:tholin_brick_stairs",
+    "minecraft:smooth_stone_slab": "nerospace:tholin_brick_slab",
+    "minecraft:stone_brick_slab": "nerospace:tholin_brick_slab",
+    "minecraft:andesite_wall": "nerospace:tholin_brick_wall",
+    "minecraft:smooth_red_sandstone": "nerospace:nitrogen_bricks",
+    "minecraft:coarse_dirt": "nerospace:tholin_frost",
+    "minecraft:gravel": "nerospace:tholin_frost",
+    "minecraft:podzol": "nerospace:tholin_frost"
+  }
+}

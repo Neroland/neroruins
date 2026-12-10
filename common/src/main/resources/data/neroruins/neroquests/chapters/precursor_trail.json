@@ -1,0 +1,51 @@
+{
+  "title": "chapter.neroruins.precursor_trail.title",
+  "icon": "neroruins:starlog",
+  "quests": [
+    {
+      "quest": "neroruins:precursor_trail/luna",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:precursor_trail/mars",
+      "x": 2,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:precursor_trail/cindara",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:precursor_trail/nyxara",
+      "x": 6,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:precursor_trail/europa",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:precursor_trail/titan",
+      "x": 10,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:precursor_trail/pluto",
+      "x": 12,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:precursor_trail/complete",
+      "x": 12,
+      "y": 2
+    },
+    {
+      "quest": "neroruins:precursor_trail/first_relic",
+      "x": 0,
+      "y": 2
+    }
+  ]
+}

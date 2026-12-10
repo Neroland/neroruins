@@ -45,6 +45,9 @@
       ]
     },
     {
+      "processor_type": "neroruins:host_palette"
+    },
+    {
       "processor_type": "neroruins:puzzle_seed"
     }
   ]

@@ -49,11 +49,13 @@ public final class RuinPlayerData {
         var ledger = ClaimLedger.get(server);
         var claims = ledger.export(player);
         var reservations = ledger.exportReservations(player);
-        var expeditions = ExpeditionRecord.get(server).export(player);
-        if (archive.isEmpty() && claims.isEmpty() && reservations.isEmpty() && expeditions.isEmpty()) {
+        var record = ExpeditionRecord.get(server);
+        var expeditions = record.export(player);
+        var charts = record.exportCharts(player);
+        if (archive.isEmpty() && claims.isEmpty() && reservations.isEmpty() && expeditions.isEmpty() && charts.isEmpty()) {
             return null;
         }
-        return ArchiveExport.document(archive, claims, reservations, expeditions);
+        return ArchiveExport.document(archive, claims, reservations, expeditions, charts);
     }
 
     private static void erase(MinecraftServer server, UUID player) {

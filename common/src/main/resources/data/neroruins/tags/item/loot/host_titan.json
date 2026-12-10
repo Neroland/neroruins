@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:methane_crystal",
+      "required": false
+    },
+    {
+      "id": "nerospace:tholin_resin",
+      "required": false
+    },
+    {
+      "id": "nerospace:titan_ice_bricks",
+      "required": false
+    }
+  ]
+}

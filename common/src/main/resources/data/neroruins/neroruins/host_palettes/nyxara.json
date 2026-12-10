@@ -1,0 +1,9 @@
+{
+  "dimension": "nerospace:nyxara",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:nyx_stone",
+    "minecraft:smooth_stone": "nerospace:nyx_stone",
+    "minecraft:mossy_stone_bricks": "nerospace:nyx_stone",
+    "minecraft:smooth_red_sandstone": "nerospace:nyx_stone"
+  }
+}

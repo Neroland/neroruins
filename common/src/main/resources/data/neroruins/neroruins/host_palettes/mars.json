@@ -1,0 +1,12 @@
+{
+  "dimension": "nerospace:mars",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:martian_sandstone",
+    "minecraft:smooth_stone": "minecraft:smooth_red_sandstone",
+    "minecraft:polished_tuff": "minecraft:cut_red_sandstone",
+    "minecraft:mossy_stone_bricks": "nerospace:martian_sandstone",
+    "minecraft:coarse_dirt": "nerospace:martian_sandstone",
+    "minecraft:gravel": "minecraft:red_sand",
+    "minecraft:podzol": "nerospace:martian_sandstone"
+  }
+}

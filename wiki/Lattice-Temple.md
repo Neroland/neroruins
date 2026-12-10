@@ -8,8 +8,9 @@ Resonance Crystal.
 | Size | Where |
 | --- | --- |
 | **The Lattice Citadel** | Nyxara (dayside, nightside and twilight band). Rare. |
-| Complex | Nyxara, and a separate log-free complex on Cindara |
-| Wayshrine (outpost) | every moon and planet |
+| Complex | Nyxara, and a separate log-free complex on Cindara, Venus, Saturn, Neptune and Ganymede |
+| The Origin Vault (citadel) | Pluto, in place of a complex: the end of the [Precursor Trail](Precursor-Trail.md#the-origin-vault-pluto) |
+| Wayshrine (outpost) | moons and planets (see [Ruins by world](Worlds.md)) |
 
 ## The Lattice Citadel
 

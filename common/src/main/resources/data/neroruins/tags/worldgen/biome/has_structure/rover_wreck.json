@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:mars_canyons",
+      "required": false
+    },
+    {
+      "id": "nerospace:mars_dunes",
+      "required": false
+    },
+    {
+      "id": "nerospace:mars_polar",
+      "required": false
+    },
+    {
+      "id": "nerospace:terraformed_mars_hydrated",
+      "required": false
+    },
+    {
+      "id": "nerospace:terraformed_mars_living",
+      "required": false
+    },
+    {
+      "id": "nerospace:terraformed_mars_rooted",
+      "required": false
+    }
+  ]
+}

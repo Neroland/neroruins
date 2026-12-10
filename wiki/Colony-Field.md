@@ -7,9 +7,9 @@ fields are the least dangerous ruins and the richest in logs.
 
 | Size | Where |
 | --- | --- |
-| **Citadel** | Glacira (and its spires and methane shore). Rare. |
+| **Citadel** | Glacira (and its spires and methane shore) and Europa's ice (not its abyss). Rare. |
 | Complex | Greenxertz (and its spore marsh and fungal depths) |
-| Outpost | Mars, Glacira and Greenxertz |
+| Outpost | moons and planets (see [Ruins by world](Worlds.md)) |
 
 ## The citadel
 

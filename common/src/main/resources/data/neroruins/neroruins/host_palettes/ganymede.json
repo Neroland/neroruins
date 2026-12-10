@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:ganymede",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:groove_bricks",
+    "minecraft:smooth_stone": "nerospace:ganymede_rock",
+    "minecraft:polished_tuff": "nerospace:grooved_terrain",
+    "minecraft:mossy_stone_bricks": "nerospace:groove_bricks",
+    "minecraft:polished_deepslate": "nerospace:ganymede_rock",
+    "minecraft:deepslate_tiles": "nerospace:groove_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:groove_bricks",
+    "minecraft:coarse_dirt": "nerospace:grooved_terrain",
+    "minecraft:gravel": "nerospace:grooved_terrain",
+    "minecraft:podzol": "nerospace:grooved_terrain"
+  }
+}

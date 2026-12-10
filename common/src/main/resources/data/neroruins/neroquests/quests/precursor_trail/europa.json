@@ -1,0 +1,20 @@
+{
+  "title": "quest.neroruins.precursor_trail.europa.title",
+  "description": "quest.neroruins.precursor_trail.europa.desc",
+  "icon": "neroruins:starlog",
+  "prerequisites": [
+    "neroruins:precursor_trail/nyxara"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neroruins:trail/europa"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 350
+    }
+  ]
+}

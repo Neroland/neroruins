@@ -46,6 +46,14 @@ public final class ModCreativeTab {
                         for (var relic : ModItems.RELICS) {
                             output.accept(relic.get());
                         }
+                        output.accept(ModItems.ATMOSPHERE_CORE.get());
+                        output.accept(ModItems.STARLOG_SHARD.get());
+                        for (var world : za.co.neroland.neroruins.trail.TrailWorld.values()) {
+                            output.accept(za.co.neroland.neroruins.item.StarlogItem.of(world));
+                        }
+                        for (var relic : ModItems.PRECURSOR_RELICS) {
+                            output.accept(relic.get());
+                        }
                         for (String id : LogCatalog.ids()) {
                             ItemStack shard = new ItemStack(ModItems.DATA_SHARD.get());
                             za.co.neroland.neroruins.item.DataShardItem.setLogId(shard, id);

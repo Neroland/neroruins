@@ -5,7 +5,7 @@ It draws nothing itself and needs no map mod; without one, these layers simply d
 
 | Layer | What it shows | To whom |
 | --- | --- | --- |
-| Ruins | a marker on the hub of each ruin you have entered, labelled with its family and size; a ruin where you claimed a vault is shown as claimed | you only |
+| Ruins | a marker on the hub of each ruin you have entered, labelled with its family and size; a ruin where you claimed a vault is shown as claimed; each ruin a Starlog charted for you, as **Charted by a Starlog** | you only |
 | Ruin rooms | the rooms of those same ruins, one area per room with its floor height, so the map can show a ruin floor by floor | you only |
 | Expedition bearing | while you hold the Surveyor's Compass, a marker a fixed 96 blocks away in the compass's direction (direction and distance band only) | you only |
 
@@ -20,6 +20,13 @@ It draws nothing itself and needs no map mod; without one, these layers simply d
 - Small filler pieces are left out, a ruin shows at most 128 rooms and the layer at most the 256 nearest.
 - Ruins and rooms need the hub position in your Expedition Record: with `privacy.recordDiscoveryPositions=false`,
   or once `privacy.expeditionRetentionDays` has dropped a position, that ruin is not drawn.
+
+## Precursor Trail
+
+Each ruin a decoded Starlog charted for you is a marker on the Ruins layer until you enter it, and each
+[Precursor Trail](Precursor-Trail.md) world you have charted or decoded gets a badge in the map's world list
+(**Starlog charted** or **Starlog decoded**). Badges name a world, never a position; both come from your own
+record and milestones only.
 
 ## Chart fragments
 

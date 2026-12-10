@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:sulfur",
+      "required": false
+    },
+    {
+      "id": "nerospace:cindrite_block",
+      "required": false
+    },
+    {
+      "id": "nerospace:magma_glass",
+      "required": false
+    },
+    {
+      "id": "nerospace:ash_dust",
+      "required": false
+    }
+  ]
+}

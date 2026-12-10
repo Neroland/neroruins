@@ -42,6 +42,7 @@ public final class NeroRuinsForge {
         /*Services.REGISTRATION.attach(context.getModEventBus());
         *///?}
         ForgeRuinsNetwork.register();
+        ForgeCoreEnergy.register();
 
         // Server lifecycle + player join, forwarded to the loader-agnostic seams in common.
         //? if >=1.21.6 {
