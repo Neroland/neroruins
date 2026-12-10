@@ -95,8 +95,11 @@ public final class TrailTerminal {
         }
         shards.shrink(TrailRules.SHARDS_PER_STARLOG);
         ItemStack starlog = StarlogItem.of(world.get());
-        if (!player.getInventory().add(starlog)) player.drop(starlog, false);
-        player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS,
+        if (!player.getInventory().add(starlog)) {
+            player.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(player.level(),
+                    player.getX(), player.getY(), player.getZ(), starlog));
+        }
+        player.level().playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS,
                 1.0F, 1.0F);
         message(player, Component.translatable("trail.neroruins.assembled",
                 Component.translatable("trail.neroruins.world." + world.get().id())));
