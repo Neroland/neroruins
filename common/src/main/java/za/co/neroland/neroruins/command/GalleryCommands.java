@@ -98,7 +98,7 @@ public final class GalleryCommands {
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> family() {
         return RequiredArgumentBuilder.<CommandSourceStack, String>argument("family", CommandArguments.word())
-                .suggests(FAMILY_SUGGESTIONS);
+                .suggests(CommandArguments.suggest(FAMILY_SUGGESTIONS));
     }
 
     private static Optional<String> family(CommandContext<CommandSourceStack> context) {

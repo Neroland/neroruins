@@ -55,14 +55,14 @@ public final class BenchCommands {
                         /*.then(RequiredArgumentBuilder.<CommandSourceStack, Holder.Reference<?>>argument(
                                         "structure", net.minecraft.commands.arguments.ResourceArgument.resource(
                                                 Registries.STRUCTURE))
-                                .suggests((context, builder) ->
+                                .suggests(CommandArguments.suggest((context, builder) ->
                                         net.minecraft.commands.suggestions.SuggestionContext.suggestResource(
-                                                ruinStructureIds(context.getSource().getLevel()), builder))
+                                                ruinStructureIds(context.getSource().getLevel()), builder)))
                         *///?} else {
                         .then(RequiredArgumentBuilder.<CommandSourceStack, ResourceKey<Structure>>argument(
                                         "structure", ResourceKeyArgument.key(Registries.STRUCTURE))
-                                .suggests((context, builder) -> SharedSuggestionProvider.suggestResource(
-                                        ruinStructureIds(context.getSource().getLevel()), builder))
+                                .suggests(CommandArguments.suggest((context, builder) -> SharedSuggestionProvider.suggestResource(
+                                        ruinStructureIds(context.getSource().getLevel()), builder)))
                         //?}
                                 .executes(context -> safely(context, BenchStats.DEFAULT_SAMPLES))
                                 .then(RequiredArgumentBuilder.<CommandSourceStack, Integer>argument("samples",
