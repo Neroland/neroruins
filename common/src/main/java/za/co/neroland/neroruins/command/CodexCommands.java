@@ -18,6 +18,7 @@ import za.co.neroland.neroruins.data.PlayerArchive;
 import za.co.neroland.neroruins.lore.LogCatalog;
 import za.co.neroland.neroruins.network.CodexSnapshot;
 import za.co.neroland.neroruins.platform.Services;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 public final class CodexCommands {
     private CodexCommands() { }
@@ -29,10 +30,10 @@ public final class CodexCommands {
                 LiteralArgumentBuilder.<CommandSourceStack>literal("codex")
                 .executes(context -> list(context.getSource().getPlayerOrException()))
                 .then(LiteralArgumentBuilder.<CommandSourceStack>literal("chapter").then(
-                        RequiredArgumentBuilder.<CommandSourceStack, String>argument("chapter", StringArgumentType.word())
+                        RequiredArgumentBuilder.<CommandSourceStack, String>argument("chapter", CommandArguments.word())
                         .executes(context -> chapter(context.getSource().getPlayerOrException(),
                                 StringArgumentType.getString(context, "chapter")))))
-                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("log", StringArgumentType.greedyString())
+                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("log", CommandArguments.greedyString())
                         .executes(context -> read(context.getSource().getPlayerOrException(),
                                 StringArgumentType.getString(context, "log"))))));
         dispatcher.register(LiteralArgumentBuilder.<CommandSourceStack>literal("neroruins").then(
