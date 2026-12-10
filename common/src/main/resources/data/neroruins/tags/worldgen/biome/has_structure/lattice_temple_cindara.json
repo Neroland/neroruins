@@ -12,6 +12,70 @@
     {
       "id": "nerospace:cindara_sulfur_vents",
       "required": false
+    },
+    {
+      "id": "nerospace:venus_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:venus_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:venus_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:venus_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:saturn_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:saturn_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:saturn_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:saturn_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:neptune_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:neptune_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:neptune_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:neptune_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:ganymede_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:ganymede_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:ganymede_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:ganymede_rifts",
+      "required": false
     }
   ]
 }

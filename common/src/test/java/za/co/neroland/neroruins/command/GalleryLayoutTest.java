@@ -78,6 +78,23 @@ class GalleryLayoutTest {
     }
 
     @Test
+    void thePrecursorTrailPiecesShowTogetherAndNeverShadowARealFamily() {
+        assertEquals(Optional.of("precursor_trail"), GalleryLayout.familyOf("rover_wreck_a"));
+        assertEquals(Optional.of("precursor_trail"), GalleryLayout.familyOf("origin_vault_hall"));
+        assertEquals(Optional.empty(), GalleryLayout.familyOf("rover_wreckage"), "a group prefix must end at an underscore");
+        assertEquals(Optional.of("lattice_temple"), GalleryLayout.familyOf("lattice_temple_citadel_final_0"));
+        List<String> paths = List.of("rover_wreck_a", "origin_vault_hall", "crash_site_meridian_a", "bunker_hub_a");
+        assertEquals(List.of("rover_wreck_a", "origin_vault_hall"),
+                paths.stream().filter(path -> GalleryLayout.shows(path, Optional.of("precursor_trail"))).toList());
+        assertEquals(List.of("bunker_hub_a"),
+                paths.stream().filter(path -> GalleryLayout.shows(path, Optional.empty())).toList());
+        assertTrue(GalleryLayout.familiesPresent(paths).contains("precursor_trail"));
+        for (String group : GalleryLayout.GROUPS.values()) {
+            assertFalse(GalleryLayout.FAMILIES.contains(group), "a group name must not collide with a family");
+        }
+    }
+
+    @Test
     void theDefaultShowsBunkerAndPuzzlesAndAFamilyShowsOnlyItself() {
         List<String> paths = List.of("bunker_hub_a", "puzzle_glyph", "lattice_temple_hall_a", "halcyon_ark_bridge_a",
                 "probe_hub");

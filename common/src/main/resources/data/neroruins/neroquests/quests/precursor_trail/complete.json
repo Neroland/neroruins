@@ -1,0 +1,20 @@
+{
+  "title": "quest.neroruins.precursor_trail.complete.title",
+  "description": "quest.neroruins.precursor_trail.complete.desc",
+  "icon": "neroruins:origin_lodestar",
+  "prerequisites": [
+    "neroruins:precursor_trail/pluto"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "neroruins:trail/complete"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 1000
+    }
+  ]
+}

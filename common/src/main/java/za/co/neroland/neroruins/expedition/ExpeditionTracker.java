@@ -35,6 +35,9 @@ public final class ExpeditionTracker {
         ticks++;
         if (ticks % RETENTION_INTERVAL == 0) applyRetention(server);
         if (ticks % RelicPassives.INTERVAL == 0) RelicPassives.tick(server, ticks);
+        if (ticks % za.co.neroland.neroruins.trail.PrecursorRelics.INTERVAL == 0) {
+            za.co.neroland.neroruins.trail.PrecursorRelics.tick(server);
+        }
         if (ticks % CHECK_INTERVAL != 0) return;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (!player.isSpectator()) check(player);
@@ -64,7 +67,11 @@ public final class ExpeditionTracker {
         for (Structure structure : manager.getAllStructuresAt(pos).keySet()) {
             if (!(structure instanceof ComplexHub hub)) continue;
             StructureStart start = manager.getStructureAt(pos, hub);
+            //? if >=26.4 {
+            /*if (start == null || start.getPieces().isEmpty()) continue;
+            *///?} else {
             if (!start.isValid()) continue;
+            //?}
             //? if >=1.21.2 {
             Identifier id = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(hub);
             //?} else {

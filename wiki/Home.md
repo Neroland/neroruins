@@ -6,9 +6,9 @@ explore, guardians, a puzzle gate, a vault and data logs that tell one story acr
 
 The Minecraft 1.20 series is supported on Fabric from 1.20 through 1.20.6, Forge from 1.20
 through 1.20.4 and on 1.20.6, and NeoForge on 1.20.2 through 1.20.6. Later builds cover 1.21.1, 1.21.3, 1.21.4,
-1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 and 26.3 on all three loaders.
+1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 and 26.4 on all three loaders.
 
-> **Status: 0.10.1.** Everything on these pages is in the mod and covered by automated tests, but
+> **Status: 0.11.0.** Everything on these pages is in the mod and covered by automated tests, but
 > most structures have not yet been played through end to end in survival. Please report anything that
 > breaks.
 
@@ -16,13 +16,13 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 ## Requirements
 
-- **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2 or
-  26.3 on NeoForge, Forge or Fabric.
-- **Neroland Core 1.30.1 or later** (below 2.0), on the same loader and
+- **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2,
+  26.3 or 26.4 on NeoForge, Forge or Fabric.
+- **Neroland Core 1.30.0 or later** (below 2.0), on the same loader and
   Minecraft release.
-- **Nerospace** (optional, but needed for most ruins): every family except the Earth bunker generates on
-  Nerospace's moons and planets, and the Halcyon Ark generates in its station dimension. Without
-  Nerospace only the Earth bunker generates (and the Ark in vanilla void worlds).
+- **Nerospace** (optional, but needed for most ruins): every Nerospace world has a headline ruin, and the
+  Halcyon Ark generates in its station dimension; see [Ruins by world](Worlds.md). Without Nerospace only
+  the Earth bunker generates (and the Ark in vanilla void worlds).
 - Other Neroland mods are optional. When installed, their items join the loot and NeroCreatures mobs join
   the guardian lists. NeroQuests adds the [Expedition Notes](Expedition-Notes.md) quest chapter.
 
@@ -30,19 +30,23 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 | Family | Where | Page |
 | --- | --- | --- |
-| Survey Bunker | rare on Earth's dry land; every moon and planet | [Survey Bunker](Survey-Bunker.md) |
-| Lattice Temple | citadel on Nyxara; complexes on Nyxara and Cindara; wayshrines everywhere | [Lattice Temple](Lattice-Temple.md) |
+| Survey Bunker | rare on Earth's dry land; moons and planets | [Survey Bunker](Survey-Bunker.md) |
+| Lattice Temple | citadel on Nyxara; the Origin Vault on Pluto; complexes on Nyxara, Cindara, Venus, Saturn, Neptune and Ganymede; wayshrines on moons and planets | [Lattice Temple](Lattice-Temple.md) |
 | Halcyon Ark | the station's void; a severed section on Luna | [Halcyon Ark](Halcyon-Ark.md) |
-| Survey Lab | citadel under Mars; labs on Greenxertz and Glacira; outposts everywhere | [Survey Lab](Survey-Lab.md) |
-| Colony Field | citadel on Glacira; complex on Greenxertz; outposts on Mars, Glacira and Greenxertz | [Colony Field](Colony-Field.md) |
-| Crash Site | the *Meridian* on Cindara; wrecks on every moon and planet | [Crash Site](Crash-Site.md) |
+| Survey Lab | citadel under Mars; labs on Greenxertz, Glacira, Mercury, Jupiter, Uranus, Titan and Callisto; outposts on moons and planets | [Survey Lab](Survey-Lab.md) |
+| Colony Field | citadels on Glacira and Europa; complex on Greenxertz; outposts on moons and planets | [Colony Field](Colony-Field.md) |
+| Crash Site | the *Meridian* on Cindara; the rover wreck on Mars; wrecks on moons and planets | [Crash Site](Crash-Site.md) |
 
 Ruins come in up to three sizes: **outposts** (small, common), **complexes** and **citadels** (the
 headline ruin of a world, deliberately rare). Each ruin is a hub with outlying satellite pieces; the
-layout, room choices and satellites vary between worlds but are fixed for a given seed.
+layout, room choices and satellites vary between worlds but are fixed for a given seed. [Ruins by
+world](Worlds.md) lists what generates on each Nerospace world and how each world changes a ruin's look.
 
 ## Systems
 
+- [Ruins by world](Worlds.md) — each world's ruins, host palettes and the palette file format.
+- [The Precursor Trail](Precursor-Trail.md) — seven Starlogs across the Nerospace worlds, the Atmosphere Core
+  and the Precursor relics (needs Nerospace).
 - [Puzzles](Puzzles.md) — the six puzzle types, Sealed Doors and vault modes.
 - [Guardians](Guardians.md) — Sentinels, Ruin Spawners and Arc Grates.
 - [Vaults and loot](Vaults-and-Loot.md) — per-player vault rolls, loot tiers, the nine relics and chart fragments.

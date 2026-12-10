@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:uranus",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:cyan_bricks",
+    "minecraft:smooth_stone": "nerospace:methane_slate",
+    "minecraft:polished_tuff": "nerospace:cyan_cloudstone",
+    "minecraft:mossy_stone_bricks": "nerospace:cyan_bricks",
+    "minecraft:polished_deepslate": "nerospace:methane_slate",
+    "minecraft:deepslate_tiles": "nerospace:cyan_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:cyan_bricks",
+    "minecraft:coarse_dirt": "nerospace:cyan_cloudstone",
+    "minecraft:gravel": "nerospace:cyan_cloudstone",
+    "minecraft:podzol": "nerospace:cyan_cloudstone"
+  }
+}

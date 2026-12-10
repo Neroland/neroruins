@@ -30,7 +30,7 @@ class ObtainabilityTest {
             "vault_cache", "ballast_plate", "ruin_spawner", "sealed_door", "glyph_clue", "glyph_lock", "conduit",
             "conduit_source", "conduit_lock", "resonance_pylon", "resonance_clue", "card_reader", "relic_socket",
             "reinforced_survey_hull", "reinforced_rusted_survey_hull", "reinforced_latticework",
-            "reinforced_lattice_floor");
+            "reinforced_lattice_floor", "atmosphere_core");
     /** Found in ruins or creative only. A recipe for any of these would bypass a puzzle, a vault or a guardian. */
     private static final Set<String> NEVER_CRAFTED;
     static {
@@ -38,7 +38,8 @@ class ObtainabilityTest {
         ids.addAll(Set.of("data_shard", "survey_keycard", "security_keycard", "command_keycard",
                 "surveyors_compass", "pale_survey_lens", "directors_seal", "field_recorder", "meridian_keystone",
                 "reach_thermal_core", "rootglass_vessel", "twilight_prism", "resonance_heart",
-                "sentinel_mk1_spawn_egg", "sentinel_mk2_spawn_egg", "sentinel_mk3_spawn_egg"));
+                "sentinel_mk1_spawn_egg", "sentinel_mk2_spawn_egg", "sentinel_mk3_spawn_egg",
+                "starlog", "starlog_shard", "precursor_rebreather", "gravity_anchor", "origin_lodestar"));
         NEVER_CRAFTED = Set.copyOf(ids);
     }
 
@@ -96,7 +97,7 @@ class ObtainabilityTest {
         Set<String> never = tagValues("data/neroeconomy/tags/item/never_commodity.json");
         for (String id : List.of("surveyors_compass", "pale_survey_lens", "directors_seal", "field_recorder",
                 "meridian_keystone", "reach_thermal_core", "rootglass_vessel", "twilight_prism", "resonance_heart",
-                "data_shard")) {
+                "data_shard", "starlog", "starlog_shard", "precursor_rebreather", "gravity_anchor", "origin_lodestar")) {
             assertTrue(never.contains("neroruins:" + id), id + " missing from never_commodity");
         }
         assertTrue(tagValues("data/neroeconomy/tags/item/untradeable.json").contains("#neroruins:keycards"));

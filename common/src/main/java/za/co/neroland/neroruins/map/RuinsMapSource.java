@@ -38,7 +38,39 @@ interface RuinsMapSource {
      */
     List<RoomPlans.Room> rooms(MapViewer viewer, ResourceKey<Level> dimension, ExpeditionRecord.Hub hub);
 
+    /**
+     * The viewer's own Precursor Trail charts (where a decoded Starlog says the next world's ruin lies). Empty when
+     * position recording is off. Default: none.
+     */
+    default List<ExpeditionRecord.Chart> charts(MapViewer viewer) {
+        return List.of();
+    }
+
+    /** Whether the viewer has decoded this trail world's Starlog (their own record gate). Default: no. */
+    default boolean decoded(MapViewer viewer, za.co.neroland.neroruins.trail.TrailWorld world) {
+        return false;
+    }
+
     RuinsMapSource SERVER = new RuinsMapSource() {
+        @Override
+        public List<ExpeditionRecord.Chart> charts(MapViewer viewer) {
+            MinecraftServer server = viewer.server();
+            if (server == null || !NeroRuinsConfig.RECORD_POSITIONS.get()) return List.of();
+            return ExpeditionRecord.get(server).exportCharts(viewer.id());
+        }
+
+        @Override
+        public boolean decoded(MapViewer viewer, za.co.neroland.neroruins.trail.TrailWorld world) {
+            MinecraftServer server = viewer.server();
+            if (server == null) return false;
+            try {
+                return za.co.neroland.nerolandcore.progression.ProgressionGates.isOpen(server, viewer.id(),
+                        za.co.neroland.neroruins.progression.RuinMilestones.trailGate(world));
+            } catch (RuntimeException | LinkageError failure) {
+                return false;
+            }
+        }
+
         @Override
         public Optional<RelicPassives.CompassReading> compass(MapViewer viewer) {
             if (!viewer.online() || viewer.position().isEmpty()) return Optional.empty();

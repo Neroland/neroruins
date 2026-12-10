@@ -8,8 +8,8 @@ stacked underground levels, each two floors deep.
 | Size | Where | Depth |
 | --- | --- | --- |
 | **Citadel** | Mars (canyons, dunes, polar). Rare. | 12 floors, about 90 blocks |
-| Complex | Greenxertz and Glacira | 6 floors |
-| Outpost | every moon and planet | 2 floors |
+| Complex | Greenxertz, Glacira, Mercury, Jupiter, Uranus, Titan and Callisto | 6 floors |
+| Outpost | moons and planets (see [Ruins by world](Worlds.md)) | 2 floors |
 
 ## The citadel
 

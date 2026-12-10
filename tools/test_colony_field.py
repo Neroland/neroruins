@@ -4,7 +4,7 @@ import math
 import unittest
 from collections import deque
 
-from build_templates import build_template, DESTINATION, SPEC_DIRECTORY, ROOT
+from build_templates import build_template, load_templates, DESTINATION, SPEC_DIRECTORY, ROOT
 import gated_enclosure
 from test_build_templates import room_blocks, block_id, props, conduit_reaches_lock, HORIZONTAL_REACH, VERTICAL_REACH
 
@@ -23,8 +23,10 @@ PLATE_REACH, PLATE_HEIGHT = 6, 3
 
 
 def specs():
-    return {spec["name"]: spec for spec in json.loads(
+    """The colony field templates as built: their own spec plus any overlay another spec adds (Atmosphere Cores)."""
+    names = {spec["name"] for spec in json.loads(
         (SPEC_DIRECTORY / "colony_field.json").read_text(encoding="utf-8"))["templates"]}
+    return {spec["name"]: spec for spec in load_templates() if spec["name"] in names}
 
 
 def pools():

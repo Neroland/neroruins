@@ -12,6 +12,35 @@ public final class NeroRuinsFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         NeroRuinsCommon.LOGGER.info("[NeroRuins] Fabric client bootstrap");
         CodexClient.init();
+        //? if >=26.4 {
+        /*// 26.4 keeps menu screens, block-entity renderers and entity renderers in client registries.
+        screen(za.co.neroland.neroruins.registry.ModMenuTypes.LOG_TERMINAL.get(),
+                za.co.neroland.neroruins.client.LogTerminalScreen::new);
+        net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<
+                za.co.neroland.neroruins.terminal.LogTerminalBlockEntity,
+                za.co.neroland.neroruins.client.LogTerminalRenderer.State> terminal =
+                context -> new za.co.neroland.neroruins.client.LogTerminalRenderer();
+        net.minecraft.core.Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
+                        za.co.neroland.neroruins.registry.ModBlockEntities.LOG_TERMINAL.get()),
+                terminal);
+        screen(za.co.neroland.neroruins.registry.ModMenuTypes.VAULT_CACHE.get(),
+                za.co.neroland.neroruins.client.VaultCacheScreen::new);
+        screen(za.co.neroland.neroruins.registry.ModMenuTypes.GLYPH_LOCK.get(),
+                za.co.neroland.neroruins.client.GlyphLockScreen::new);
+        za.co.neroland.neroruins.client.GuardianRenderers.registerAll(
+                new za.co.neroland.neroruins.client.GuardianRenderers.Sink() {
+            @Override
+            public <E extends net.minecraft.world.entity.Entity> void register(
+                    net.minecraft.world.entity.EntityType<? extends E> type,
+                    net.minecraft.client.renderer.entity.EntityRendererProvider<E> provider) {
+                net.minecraft.core.Registry.register(
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+            }
+        });
+        *///?} else {
         net.minecraft.client.gui.screens.MenuScreens.register(
                 za.co.neroland.neroruins.registry.ModMenuTypes.LOG_TERMINAL.get(),
                 za.co.neroland.neroruins.client.LogTerminalScreen::new);
@@ -31,6 +60,18 @@ public final class NeroRuinsFabricClient implements ClientModInitializer {
                 net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(type, provider);
             }
         });
+        //?}
         FabricRuinsNetwork.registerClient();
     }
+
+    //? if >=26.4 {
+    /*private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen
+                    & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void screen(
+            net.minecraft.world.inventory.MenuType<? extends M> type,
+            net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
+        net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
+    }
+    *///?}
 }

@@ -11,7 +11,7 @@ including error reporting, is in the repository's `PRIVACY.md`.
 | Archive | your UUID, each log ID you have read, and when you first read it | until erasure, or Neroland Core's inactivity purge |
 | Vault claims | your UUID, the vault's world and position, and when you claimed it | until erasure, or `privacy.claimRetentionDays` if set |
 | Held vault rewards | your UUID, the vault's world and position, its loot table, when the roll was made, and the held items | until delivered, or erased with your claims |
-| Expedition Record | your UUID and, for each ruin you entered, its type, family, size, world, when you first entered, and the hub position | entries until erasure; positions dropped after `privacy.expeditionRetentionDays` (default 365), or never stored if `privacy.recordDiscoveryPositions=false` |
+| Expedition Record | your UUID and, for each ruin you entered, its type, family, size, world, when you first entered, and the hub position; plus up to 16 Precursor Trail charts (ruin type, world, position, when charted) | entries until erasure; positions dropped after `privacy.expeditionRetentionDays` (default 365), or never stored if `privacy.recordDiscoveryPositions=false`; a chart is dropped when you enter its ruin, when its retention runs out, or on erasure |
 
 None of these stores your name. Ruin positions are shown only to you (Expedition Map). The Surveyor's
 Compass works from your own record in memory and stores nothing. Progression milestones live in Neroland

@@ -166,6 +166,15 @@
           "mod": "neroarcade"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "neroruins:tier/host"
+        }
+      ]
     }
   ]
 }

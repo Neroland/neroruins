@@ -73,6 +73,7 @@ public final class LogTerminalBlock extends BaseEntityBlock {
     *///?}
         if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof LogTerminalBlockEntity terminal) {
+            if (za.co.neroland.neroruins.trail.TrailTerminal.use(serverPlayer, pos)) return InteractionResult.SUCCESS;
             return MenuOpener.openOrConsume(serverPlayer, terminal);
         }
         return InteractionResult.SUCCESS;

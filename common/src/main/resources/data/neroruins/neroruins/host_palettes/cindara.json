@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:cindara",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:ashstone",
+    "minecraft:smooth_stone": "nerospace:ashstone",
+    "minecraft:polished_tuff": "nerospace:ashstone",
+    "minecraft:mossy_stone_bricks": "nerospace:ashstone",
+    "minecraft:polished_deepslate": "nerospace:basalt_spire",
+    "minecraft:deepslate_tiles": "minecraft:polished_blackstone_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:ashstone",
+    "minecraft:coarse_dirt": "nerospace:ashstone",
+    "minecraft:gravel": "nerospace:ashstone",
+    "minecraft:podzol": "nerospace:ashstone"
+  }
+}

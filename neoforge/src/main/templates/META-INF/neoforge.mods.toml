@@ -35,3 +35,13 @@ ${required_dependency}
 versionRange = "${nerolandcore_version_range}"
 ordering = "AFTER"
 side = "BOTH"
+
+# Nerospace — optional. When present (2.13.0+, its za.co.neroland.nerospace.api oxygen and planet API) the
+# Precursor Trail's Atmosphere Cores and Rebreather give breathable air; absent, they are decorative. Floored at
+# the version compiled against.
+[[dependencies.${mod_id}]]
+modId = "nerospace"
+${optional_dependency}
+versionRange = "${nerospace_version_range}"
+ordering = "AFTER"
+side = "BOTH"

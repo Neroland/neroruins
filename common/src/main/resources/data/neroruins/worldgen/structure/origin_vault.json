@@ -1,0 +1,35 @@
+{
+  "type": "neroruins:complex_hub",
+  "biomes": "#neroruins:has_structure/origin_vault",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "family": "lattice_temple",
+  "size_class": "citadel",
+  "layouts": [
+    {
+      "weight": 1,
+      "layout": {
+        "biomes": "#neroruins:has_structure/origin_vault",
+        "spawn_overrides": {},
+        "step": "surface_structures",
+        "terrain_adaptation": "none",
+        "max_distance_from_center": 48,
+        "project_start_to_heightmap": "WORLD_SURFACE_WG",
+        "size": 1,
+        "start_height": {
+          "absolute": -1
+        },
+        "start_pool": "neroruins:origin_vault_halls",
+        "use_expansion_hack": false
+      }
+    }
+  ],
+  "ground_check": {
+    "radius": 13,
+    "max_height_delta": 4,
+    "require_dry": true,
+    "min_depth": 8,
+    "headroom": 16
+  }
+}

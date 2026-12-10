@@ -48,6 +48,9 @@ gives the relic back) and give a small effect while held in either hand. Effects
 Some vaults always contain a specific relic — the one a nearby socket needs — so no ruin depends on a rare
 drop. Relics cannot be sold through NeroEconomy.
 
+Three more, the **Precursor relics** (Precursor Rebreather, Gravity Anchor and Origin Lodestar), come only
+from the vaults of the [Precursor Trail](Precursor-Trail.md#precursor-relics) and are not part of the nine.
+
 ### Relic drop rate: the shared balance lever
 
 Tier-4 loot rolls its relic pool with a **base chance of 25%**, set in the loot table so data packs can
@@ -73,6 +76,13 @@ default `0.25`; `0` turns them off). It is part of the claim's roll, so it is he
 - Fragments name no player and are never drawn from anyone's expedition record. Without NeroMaps there are no
   fragments, and NeroRuins does not need NeroMaps.
 
+## The Precursor Trail (with Nerospace)
+
+The vault of each trail world's headline ruin also holds that world's **Starlog**, and may hold a Precursor
+relic; tier 2 and tier 3 loot on those worlds rolls one extra item from the world itself, sometimes a
+**Starlog Shard**. These are part of the claim's roll like everything else. See
+[The Precursor Trail](Precursor-Trail.md).
+
 ## Getting the items
 
 NeroRuins has no crafting recipes yet. Everything it adds is found, not made:
@@ -86,9 +96,12 @@ NeroRuins has no crafting recipes yet. Everything it adds is found, not made:
 | Survey Scanner | Component loot, or a quest reward |
 | Keycards | Keycard rooms and better loot |
 | Relics | Vaults: some always hold a specific relic, and any tier-4 roll may add one |
-| Vault Caches, puzzle blocks, Ruin Spawners, reinforced walls | Part of the ruin. They cannot be broken in survival and never drop |
+| Precursor relics, Starlogs | The vaults of the [Precursor Trail](Precursor-Trail.md) |
+| Starlog Shards | Tier 2 and 3 loot on the trail's worlds; rarely, bunker salvage and crash-site wrecks; four rebuild a Starlog at a Log Terminal |
+| Vault Caches, puzzle blocks, Ruin Spawners, Atmosphere Cores, reinforced walls | Part of the ruin. They cannot be broken in survival and never drop |
 | Sentinel spawn eggs | Creative only |
 
-Relics, data shards and keycards can never be crafted, and NeroEconomy will not trade them.
+Relics, Starlogs, Starlog Shards, data shards and keycards can never be crafted, and NeroEconomy will not trade
+them.
 
 [Home](Home.md)

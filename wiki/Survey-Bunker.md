@@ -8,7 +8,8 @@ corridors and rooms, one sealed vault and the Survey's logs. On Earth it is wher
 - **Earth (overworld):** dry land — plains, meadows, deserts, forests, taigas, savannas, badlands and snowy
   plains. Rare: in testing the nearest bunker was usually 1.1–1.2 km away; over ocean it can be much
   farther.
-- **Every moon and planet** (with Nerospace): more common than on Earth.
+- **Moons and planets** (with Nerospace): more common than on Earth. Not the station, which has no
+  ground. See [Ruins by world](Worlds.md).
 - Sites must be dry and reasonably flat. The hub sits deep enough that rooms stay buried on a slope.
 
 ## What you find

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:helium3_canister",
+      "required": false
+    },
+    {
+      "id": "nerospace:crater_glass",
+      "required": false
+    },
+    {
+      "id": "nerospace:polished_lunar_basalt",
+      "required": false
+    }
+  ]
+}

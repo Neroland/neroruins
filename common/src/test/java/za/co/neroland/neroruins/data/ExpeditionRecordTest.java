@@ -105,4 +105,44 @@ class ExpeditionRecordTest {
         assertFalse(expeditions.get(1).getAsJsonObject().has("x"), "minimised discoveries carry no position");
         assertEquals(List.of(), new ExpeditionRecord().export(player));
     }
+
+    private static ExpeditionRecord.Chart chart(String structure, int x, long time) {
+        return new ExpeditionRecord.Chart(structure, "nerospace:mars", new ExpeditionRecord.Hub(x, 63, 0), time);
+    }
+
+    @Test
+    void trailChartsAreOwnSeparateAndForgottenOnDiscovery() {
+        var player = UUID.randomUUID();
+        var other = UUID.randomUUID();
+        var record = new ExpeditionRecord();
+        assertTrue(record.chart(player, chart("neroruins:rover_wreck", 1000, 1)));
+        assertTrue(record.chart(player, chart("neroruins:rover_wreck", 4000, 2)), "a new chart replaces the old");
+        assertEquals(List.of(chart("neroruins:rover_wreck", 4000, 2)), record.exportCharts(player));
+        assertTrue(record.export(player).isEmpty(), "a chart is not a discovery");
+        assertTrue(record.exportCharts(other).isEmpty());
+
+        var saved = ExpeditionRecord.codec().encodeStart(NbtOps.INSTANCE, record).getOrThrow();
+        var loaded = ExpeditionRecord.codec().parse(NbtOps.INSTANCE, saved).getOrThrow();
+        assertEquals(record.exportCharts(player), loaded.exportCharts(player));
+
+        var found = new ExpeditionRecord.Discovery("neroruins:rover_wreck", "crash_site", "outpost", "nerospace:mars",
+                Optional.of(new ExpeditionRecord.Hub(4040, 64, 10)), 3);
+        assertTrue(loaded.discover(player, found));
+        assertTrue(loaded.exportCharts(player).isEmpty(), "discovering the charted ruin clears the chart");
+        assertFalse(loaded.chart(player, chart("neroruins:rover_wreck", 9000, 4)), "an already found type is not charted");
+
+        assertTrue(record.chart(player, chart("neroruins:origin_vault", 0, 5)));
+        assertEquals(2, record.dropAllPositions(), "charts are positions: they go when positions go");
+        assertTrue(record.exportCharts(player).isEmpty());
+        record.chart(player, chart("neroruins:rover_wreck", 0, 6));
+        record.erase(player);
+        assertTrue(record.exportCharts(player).isEmpty());
+        assertThrows(IllegalArgumentException.class, () -> chart("not an id", 0, 1));
+    }
+
+    @Test
+    void oldSavesWithoutChartsStillLoad() {
+        var old = JsonParser.parseString("{\"entries\": []}");
+        assertTrue(ExpeditionRecord.codec().parse(JsonOps.INSTANCE, old).result().isPresent());
+    }
 }

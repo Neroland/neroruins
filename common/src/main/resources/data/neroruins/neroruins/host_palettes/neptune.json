@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:neptune",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:storm_bricks",
+    "minecraft:smooth_stone": "nerospace:wind_ridge_stone",
+    "minecraft:polished_tuff": "nerospace:dark_storm_basalt",
+    "minecraft:mossy_stone_bricks": "nerospace:storm_bricks",
+    "minecraft:polished_deepslate": "nerospace:dark_storm_basalt",
+    "minecraft:deepslate_tiles": "nerospace:storm_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:storm_bricks",
+    "minecraft:coarse_dirt": "nerospace:wind_ridge_stone",
+    "minecraft:gravel": "nerospace:wind_ridge_stone",
+    "minecraft:podzol": "nerospace:wind_ridge_stone"
+  }
+}

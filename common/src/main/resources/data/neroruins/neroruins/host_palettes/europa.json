@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:europa",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:europa_ice_bricks",
+    "minecraft:smooth_stone": "nerospace:polished_vent_basalt",
+    "minecraft:polished_tuff": "nerospace:vent_basalt_bricks",
+    "minecraft:mossy_stone_bricks": "nerospace:europa_ice_bricks",
+    "minecraft:polished_deepslate": "nerospace:polished_vent_basalt",
+    "minecraft:deepslate_tiles": "nerospace:vent_basalt_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:europa_ice_bricks",
+    "minecraft:coarse_dirt": "minecraft:snow_block",
+    "minecraft:gravel": "minecraft:snow_block",
+    "minecraft:podzol": "minecraft:snow_block"
+  }
+}

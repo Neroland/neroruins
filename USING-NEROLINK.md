@@ -23,7 +23,7 @@ try/catch, so a link problem never stops the mod loading or reaches gameplay.
 | `archive` | `logs` (`id`, `chapter`, `key`, `read_at` in epoch millis), `chapters` (`id`, `read`, `of`, `complete`), `logs_read`, `total_logs`, `chapters_complete`. |
 | `expeditions` | `discoveries` (`structure`, `family`, `size_class`, `dimension`, `first_seen`), oldest first, plus `per_family` counts and `total`. The hub position is never sent. |
 | `vaults` | `claimed`, `claimed_per_dimension`, `last_claimed_at` (only when there is a claim), `held_rewards` and `held_per_dimension`. No position, loot table or item. |
-| `milestones` | `gates` (`gate`, `open`) for `first_log`, `first_vault`, `puzzle_solver`, `temple_cleared`, `discovered/<family>` and `codex/<chapter>`, plus `open` and `total`. The quest `hook/` gates are not listed. |
+| `milestones` | `gates` (`gate`, `open`) for `first_log`, `first_vault`, `puzzle_solver`, `temple_cleared`, `discovered/<family>`, `codex/<chapter>`, `trail/<world>` and `trail/complete`, plus `open` and `total`. The quest `hook/` gates are not listed. |
 
 Unknown sections, and a request with no player, answer `{}`. A section that fails answers `{}` and is logged by
 section name and exception class only.

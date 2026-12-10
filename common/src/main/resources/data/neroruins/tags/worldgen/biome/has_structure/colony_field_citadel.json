@@ -12,6 +12,30 @@
     {
       "id": "nerospace:glacira_methane_shore",
       "required": false
+    },
+    {
+      "id": "nerospace:europa_ice_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_shell",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_lineae",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_chaos",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_penitentes",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_vent_fields",
+      "required": false
     }
   ]
 }

@@ -14,8 +14,15 @@ plugins {
 // `stonecutterSwitchTo<v>` tasks (or the IDE button). A string LITERAL: Stonecutter rewrites it in place on switch.
 stonecutter active "26.3"
 
+val nerospaceVersion = rootProject.property("nerospace_version").toString()
+
 neroland {
     dependsOnCore = true
+    // Nerospace is optional (the Precursor Trail's oxygen sources and planet traits); compile-time only.
+    siblings("nerospace")
+    // Optional Nerospace floor: an older Nerospace without the 2.13.0 oxygen API must not load alongside this build.
+    metadataTokens["nerospace_version"] = nerospaceVersion
+    metadataTokens["nerospace_version_range"] = "[$nerospaceVersion,3.0)"
     // NeoForge mods.toml uses `mandatory` below 1.20.5.
     legacyDependencyBelow = "1.20.5"
     forgeJarJarMetadataSplit = false

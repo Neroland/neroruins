@@ -19,6 +19,10 @@ an expedition from the first bunker to the Lattice's last room:
 
 Rewards are experience and expedition gear. The book shows each quest's objective and reward.
 
+A second chapter, **The Precursor Trail**, follows the seven Starlog decodes in trail order (Luna to Pluto),
+then claiming the Origin Vault, with a side quest for bringing back a Precursor relic. Its rewards are
+experience. See [The Precursor Trail](Precursor-Trail.md).
+
 ## Personal milestones
 
 Player-scope record gates in `data/neroruins/neroland_gates/`. They record that a player did something;
@@ -30,6 +34,8 @@ they never lock anything (vault locks and puzzle doors keep their own logic).
 | `neroruins:first_vault` | you claim a vault that was sealed behind a puzzle |
 | `neroruins:puzzle_solver` | you solve a puzzle |
 | `neroruins:codex/<chapter>` | you have archived all six logs of that chapter |
+| `neroruins:trail/<world>` | you decode that world's Starlog ([Precursor Trail](Precursor-Trail.md); `luna`, `mars`, `cindara`, `nyxara`, `europa`, `titan`, `pluto`) |
+| `neroruins:trail/complete` | you claim the Origin Vault on Pluto |
 
 ## World milestone
 
@@ -41,6 +47,7 @@ it says how much has been plundered, never where or by whom.
 ## Tags for other mods
 
 - `neroruins:relics` — the nine relics.
+- `neroruins:precursor_relics` — the three Precursor relics (Rebreather, Gravity Anchor, Origin Lodestar).
 - `neroruins:keycards` — the three keycards.
 - `neroruins:sentinels` (entity types) — the three Sentinel marks.
 - `neroruins:family/<family>` (structures) — every structure of a ruin family, for example

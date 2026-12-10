@@ -33,6 +33,10 @@ import za.co.neroland.neroruins.lore.LogCatalog;
  *       <td>a player archives the sixth log of a chapter (one gate per chapter)</td></tr>
  *   <tr><td>{@code neroruins:temple_cleared}</td><td>{@link #templeCleared}</td>
  *       <td>the last guardian of a temple dies — call once per player who damaged it</td></tr>
+ *   <tr><td>{@code neroruins:trail/<world>}</td><td>{@link #trail}</td>
+ *       <td>a player decodes that world's Starlog at a Log Terminal (one gate per trail world)</td></tr>
+ *   <tr><td>{@code neroruins:trail/complete}</td><td>{@link #trailComplete}</td>
+ *       <td>a player claims the Precursor Origin Vault on Pluto</td></tr>
  * </table>
  *
  * <p>Opening an already-open gate is a no-op in Core, so callers need not de-duplicate.
@@ -62,6 +66,9 @@ public final class RuinMilestones {
     public static final Identifier PUZZLE_SOLVER = id("puzzle_solver");
     /** Record gate: a player helped clear a temple of its guardians. */
     public static final Identifier TEMPLE_CLEARED = id("temple_cleared");
+
+    /** Record gate: a player claimed the Precursor Origin Vault, the end of the Precursor Trail. */
+    public static final Identifier TRAIL_COMPLETE = id("trail/complete");
 
     /** The ruin families that each have a {@code neroruins:discovered/<family>} record gate. */
     public static final java.util.List<String> FAMILIES = java.util.List.of(
@@ -124,6 +131,36 @@ public final class RuinMilestones {
     /** Records that {@code player} stood inside a ruin hub of {@code family} (opens its {@link #discoveredGate}). */
     public static void discovered(ServerPlayer player, String family) {
         discoveredGate(family).ifPresent(gate -> open(player, gate));
+    }
+
+    /** The record gate for decoding a trail world's Starlog: {@code neroruins:trail/<world>}. */
+    public static Identifier trailGate(za.co.neroland.neroruins.trail.TrailWorld world) {
+        return id(world.gatePath());
+    }
+
+    /** Records that {@code player} decoded {@code world}'s Starlog (opens its {@link #trailGate}). */
+    public static void trail(ServerPlayer player, za.co.neroland.neroruins.trail.TrailWorld world) {
+        open(player, trailGate(world));
+    }
+
+    /** Records that {@code player} claimed the Precursor Origin Vault (opens {@link #TRAIL_COMPLETE}). */
+    public static void trailComplete(ServerPlayer player) {
+        open(player, TRAIL_COMPLETE);
+    }
+
+    /**
+     * Whether {@code player} has decoded {@code world}'s Starlog. A record read, used only to choose which world
+     * four shards assemble into and whether a decode is a first reading; it never decides access. Fails closed
+     * (not decoded) if Core cannot answer.
+     */
+    public static boolean decoded(ServerPlayer player, za.co.neroland.neroruins.trail.TrailWorld world) {
+        if (player == null) return false;
+        try {
+            return ProgressionGates.isOpen(player, trailGate(world));
+        } catch (RuntimeException | LinkageError e) {
+            NeroRuinsCommon.LOGGER.warn("[NeroRuins] Could not read the milestone {}.", trailGate(world), e);
+            return false;
+        }
     }
 
     /**

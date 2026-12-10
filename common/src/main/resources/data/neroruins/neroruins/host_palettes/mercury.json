@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:mercury",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:scorched_bricks",
+    "minecraft:smooth_stone": "nerospace:scorched_basalt",
+    "minecraft:polished_tuff": "nerospace:scorched_basalt",
+    "minecraft:mossy_stone_bricks": "nerospace:scorched_bricks",
+    "minecraft:polished_deepslate": "nerospace:scorched_basalt",
+    "minecraft:deepslate_tiles": "nerospace:scorched_bricks",
+    "minecraft:smooth_red_sandstone": "nerospace:scorched_bricks",
+    "minecraft:coarse_dirt": "nerospace:sunbaked_regolith",
+    "minecraft:gravel": "nerospace:sunbaked_regolith",
+    "minecraft:podzol": "nerospace:sunbaked_regolith"
+  }
+}
