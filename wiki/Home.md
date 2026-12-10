@@ -18,7 +18,7 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 - **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2 or
   26.3 on NeoForge, Forge or Fabric.
-- **Neroland Core 1.29.0 or later** (below 2.0), on the same loader and
+- **Neroland Core 1.30.1 or later** (below 2.0), on the same loader and
   Minecraft release.
 - **Nerospace** (optional, but needed for most ruins): every family except the Earth bunker generates on
   Nerospace's moons and planets, and the Halcyon Ark generates in its station dimension. Without

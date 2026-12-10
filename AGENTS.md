@@ -29,7 +29,7 @@
   reflection, no manifest entry, no player in the data.
 - Mod id: **`neroruins`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.neroruins`. Author: **Neroland**.
-- Version: **0.10.1** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.29.0.
+- Version: **0.10.1** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.30.1.
 - **Development and runtime acceptance target: MC 26.3** on all three loaders.
 - Targets **MC 1.20 through 26.3** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5), and
   Fabric** → **54 cells**, the same matrix as Neroland Core. **Java 17** for 1.20-1.20.4, **Java 21** for
