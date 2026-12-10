@@ -15,7 +15,9 @@ import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+//? if <26.4 {
 import net.minecraft.commands.SharedSuggestionProvider;
+//?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -85,8 +87,13 @@ public final class GalleryCommands {
     }
 
     private static final SuggestionProvider<CommandSourceStack> FAMILY_SUGGESTIONS = (context, builder) ->
+            //? if >=26.4 {
+            /*net.minecraft.commands.suggestions.SuggestionContext.suggest(
+                    GalleryLayout.familiesPresent(templatePaths(context.getSource().getLevel())), builder);
+            *///?} else {
             SharedSuggestionProvider.suggest(GalleryLayout.familiesPresent(templatePaths(context.getSource().getLevel())),
                     builder);
+            //?}
 
     private static RequiredArgumentBuilder<CommandSourceStack, String> family() {
         return RequiredArgumentBuilder.<CommandSourceStack, String>argument("family", StringArgumentType.word())
@@ -120,7 +127,12 @@ public final class GalleryCommands {
 
     private static Predicate<CommandSourceStack> operator() {
         //? if >=1.21.11 {
+        //? if >=26.4 {
+        /*return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
+        *///?} else {
         return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+        //?}
         //?} else {
         /*return source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}

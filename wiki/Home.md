@@ -6,9 +6,9 @@ explore, guardians, a puzzle gate, a vault and data logs that tell one story acr
 
 The Minecraft 1.20 series is supported on Fabric from 1.20 through 1.20.6, Forge from 1.20
 through 1.20.4 and on 1.20.6, and NeoForge on 1.20.2 through 1.20.6. Later builds cover 1.21.1, 1.21.3, 1.21.4,
-1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 and 26.3 on all three loaders.
+1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 and 26.4 on all three loaders.
 
-> **Status: 0.10.0.** Everything on these pages is in the mod and covered by automated tests, but
+> **Status: 0.11.0.** Everything on these pages is in the mod and covered by automated tests, but
 > most structures have not yet been played through end to end in survival. Please report anything that
 > breaks.
 
@@ -16,9 +16,9 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 ## Requirements
 
-- **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2 or
-  26.3 on NeoForge, Forge or Fabric.
-- **Neroland Core 1.27.0 or later** (below 2.0), on the same loader and
+- **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2,
+  26.3 or 26.4 on NeoForge, Forge or Fabric.
+- **Neroland Core 1.30.0 or later** (below 2.0), on the same loader and
   Minecraft release.
 - **Nerospace** (optional, but needed for most ruins): every Nerospace world has a headline ruin, and the
   Halcyon Ark generates in its station dimension; see [Ruins by world](Worlds.md). Without Nerospace only

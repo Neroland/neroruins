@@ -67,7 +67,11 @@ public final class ExpeditionTracker {
         for (Structure structure : manager.getAllStructuresAt(pos).keySet()) {
             if (!(structure instanceof ComplexHub hub)) continue;
             StructureStart start = manager.getStructureAt(pos, hub);
+            //? if >=26.4 {
+            /*if (start == null || start.getPieces().isEmpty()) continue;
+            *///?} else {
             if (!start.isValid()) continue;
+            //?}
             //? if >=1.21.2 {
             Identifier id = level.registryAccess().lookupOrThrow(Registries.STRUCTURE).getKey(hub);
             //?} else {

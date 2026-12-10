@@ -54,7 +54,15 @@ public final class SatelliteStructure extends Structure {
 
     @Override
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+        //? if >=26.4 {
+        /*// 26.4 hands structures a HolderGetter.Provider; world generation passes the level's RegistryAccess.
+        if (!(context.registryAccess() instanceof net.minecraft.core.HolderLookup.Provider lookups)) {
+            return Optional.empty();
+        }
+        var sets = lookups.lookupOrThrow(Registries.STRUCTURE_SET);
+        *///?} else {
         var sets = context.registryAccess().lookupOrThrow(Registries.STRUCTURE_SET);
+        //?}
         ChunkGeneratorStructureState state;
         synchronized (STATES) {
             state = STATES.computeIfAbsent(context.randomState(),
