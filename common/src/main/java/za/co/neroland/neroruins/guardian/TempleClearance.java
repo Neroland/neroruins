@@ -64,10 +64,10 @@ public final class TempleClearance {
             if (!(structure instanceof ComplexHub hub) || !TEMPLE_FAMILY.equals(hub.family())) continue;
             StructureStart start = manager.getStructureAt(pos, hub);
             //? if >=26.4 {
-            /*if (start != null && !start.getPieces().isEmpty()) return start.getBoundingBox();
-            *///?} else {
-            if (start.isValid()) return start.getBoundingBox();
-            //?}
+            if (start != null && !start.getPieces().isEmpty()) return start.getBoundingBox();
+            //?} else {
+            /*if (start.isValid()) return start.getBoundingBox();
+            *///?}
         }
         return null;
     }

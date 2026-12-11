@@ -12,9 +12,9 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 //? if <26.4 {
-import net.minecraft.commands.SharedSuggestionProvider;
+/*import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.ResourceKeyArgument;
-//?}
+*///?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -52,18 +52,18 @@ public final class BenchCommands {
                         // Resolved per check, not at registration: the permission classes need a bootstrapped game.
                         .requires(source -> operator().test(source))
                         //? if >=26.4 {
-                        /*.then(RequiredArgumentBuilder.<CommandSourceStack, Holder.Reference<?>>argument(
+                        .then(RequiredArgumentBuilder.<CommandSourceStack, Holder.Reference<?>>argument(
                                         "structure", net.minecraft.commands.arguments.ResourceArgument.resource(
                                                 Registries.STRUCTURE))
                                 .suggests(CommandArguments.suggest((context, builder) ->
                                         net.minecraft.commands.suggestions.SuggestionContext.suggestResource(
                                                 ruinStructureIds(context.getSource().getLevel()), builder)))
-                        *///?} else {
-                        .then(RequiredArgumentBuilder.<CommandSourceStack, ResourceKey<Structure>>argument(
+                        //?} else {
+                        /*.then(RequiredArgumentBuilder.<CommandSourceStack, ResourceKey<Structure>>argument(
                                         "structure", ResourceKeyArgument.key(Registries.STRUCTURE))
                                 .suggests(CommandArguments.suggest((context, builder) -> SharedSuggestionProvider.suggestResource(
                                         ruinStructureIds(context.getSource().getLevel()), builder)))
-                        //?}
+                        *///?}
                                 .executes(context -> safely(context, BenchStats.DEFAULT_SAMPLES))
                                 .then(RequiredArgumentBuilder.<CommandSourceStack, Integer>argument("samples",
                                                 CommandArguments.integer(1, BenchStats.MAX_SAMPLES))
@@ -74,11 +74,11 @@ public final class BenchCommands {
     private static Predicate<CommandSourceStack> operator() {
         //? if >=1.21.11 {
         //? if >=26.4 {
-        /*return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+        return Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
                 net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER));
-        *///?} else {
-        return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
-        //?}
+        //?} else {
+        /*return Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
+        *///?}
         //?} else {
         /*return source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS);
         *///?}
@@ -95,11 +95,11 @@ public final class BenchCommands {
 
     private static int safely(CommandContext<CommandSourceStack> context, int samples) throws CommandSyntaxException {
         //? if >=26.4 {
-        /*Holder.Reference<Structure> structure =
+        Holder.Reference<Structure> structure =
                 net.minecraft.commands.arguments.ResourceArgument.getStructure(context, "structure");
-        *///?} else {
-        Holder.Reference<Structure> structure = ResourceKeyArgument.getStructure(context, "structure");
-        //?}
+        //?} else {
+        /*Holder.Reference<Structure> structure = ResourceKeyArgument.getStructure(context, "structure");
+        *///?}
         CommandSourceStack source = context.getSource();
         if (!NeroRuinsCommon.MOD_ID.equals(structure.key().identifier().getNamespace())) {
             source.sendFailure(Component.translatable("command.neroruins.bench.not_ruin"));
@@ -137,13 +137,13 @@ public final class BenchCommands {
             ChunkPos chunk = new ChunkPos(originX + offset[0], originZ + offset[1]);
             long began = System.nanoTime();
             //? if >=26.4 {
-            /*// 26.4 dropped the reference count argument; a start that fails to generate is null.
+            // 26.4 dropped the reference count argument; a start that fails to generate is null.
             StructureStart start = structure.value().generate(structure, level.dimension(), level.registryAccess(),
                     generator, generator.getBiomeSource(), sampler, randomState, templates, seed, chunk, level, biomes);
-            *///?} else if >=26.3 {
-            StructureStart start = structure.value().generate(structure, level.dimension(), level.registryAccess(),
+            //?} else if >=26.3 {
+            /*StructureStart start = structure.value().generate(structure, level.dimension(), level.registryAccess(),
                     generator, generator.getBiomeSource(), sampler, randomState, templates, seed, chunk, 0, level, biomes);
-            //?} else if >=1.21.4 {
+            *///?} else if >=1.21.4 {
             /*StructureStart start = structure.value().generate(structure, level.dimension(), level.registryAccess(),
                     generator, generator.getBiomeSource(), randomState, templates, seed, chunk, 0, level, biomes);
             *///?} else {
@@ -152,10 +152,10 @@ public final class BenchCommands {
             *///?}
             stats.attempt(System.nanoTime() - began);
             //? if >=26.4 {
-            /*if (start != null && !start.getPieces().isEmpty()) {
-            *///?} else {
-            if (start.isValid()) {
-            //?}
+            if (start != null && !start.getPieces().isEmpty()) {
+            //?} else {
+            /*if (start.isValid()) {
+            *///?}
                 BoundingBox box = start.getBoundingBox();
                 stats.start(start.getPieces().size(), box.getXSpan(), box.getYSpan(), box.getZSpan());
             }

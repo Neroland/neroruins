@@ -89,20 +89,20 @@ public final class ComplexHub extends Structure {
                 int x = context.chunkPos().getMiddleBlockX() + dx;
                 int z = context.chunkPos().getMiddleBlockZ() + dz;
                 //? if >=26.4 {
-                /*surface[index] = context.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
+                surface[index] = context.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
                         context.heightAccessor(), context.randomState());
                 floor[index] = check.requireDry()
                         ? context.chunkGenerator().getFirstFreeHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG,
                                 context.heightAccessor(), context.randomState())
                         : surface[index];
-                *///?} else {
-                surface[index] = context.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
+                //?} else {
+                /*surface[index] = context.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
                         context.heightAccessor(), context.randomState());
                 floor[index] = check.requireDry()
                         ? context.chunkGenerator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG,
                                 context.heightAccessor(), context.randomState())
                         : surface[index];
-                //?}
+                *///?}
                 index++;
             }
         }

@@ -30,18 +30,18 @@ public final class ModLootConditions {
             //? if >=1.20.5 {
             CONDITIONS.register("mod_loaded", key -> new LootItemConditionType(ModLoadedCondition.CODEC));
             //?} else if >=1.20.2 {
-            CONDITIONS.register("mod_loaded", key -> new LootItemConditionType(ModLoadedCondition.CODEC.codec()));
-            //?} else {
-            CONDITIONS.register("mod_loaded", key -> new LootItemConditionType(new LegacyConditionSerializer<>(ModLoadedCondition.CODEC.codec())));
-            //?}
+            /^CONDITIONS.register("mod_loaded", key -> new LootItemConditionType(ModLoadedCondition.CODEC.codec()));
+            ^///?} else {
+            /^CONDITIONS.register("mod_loaded", key -> new LootItemConditionType(new LegacyConditionSerializer<>(ModLoadedCondition.CODEC.codec())));
+            ^///?}
     public static final RegistrationProvider.RegistryEntry<LootItemConditionType> RELIC_CHANCE =
             //? if >=1.20.5 {
             CONDITIONS.register("relic_chance", key -> new LootItemConditionType(RelicChanceCondition.CODEC));
             //?} else if >=1.20.2 {
-            CONDITIONS.register("relic_chance", key -> new LootItemConditionType(RelicChanceCondition.CODEC.codec()));
-            //?} else {
-            CONDITIONS.register("relic_chance", key -> new LootItemConditionType(new LegacyConditionSerializer<>(RelicChanceCondition.CODEC.codec())));
-            //?}
+            /^CONDITIONS.register("relic_chance", key -> new LootItemConditionType(RelicChanceCondition.CODEC.codec()));
+            ^///?} else {
+            /^CONDITIONS.register("relic_chance", key -> new LootItemConditionType(new LegacyConditionSerializer<>(RelicChanceCondition.CODEC.codec())));
+            ^///?}
     *///?}
 
     //? if <1.20.2 {

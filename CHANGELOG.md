@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   entries are gone.
 - Requires Neroland Core 1.33.0 (was 1.32.0).
 - Dependencies: Neroland Core 1.33.0, Nerospace 2.15.2, NeoForge 26.4.0.16-beta, Forge 26.4-67.0.2.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [0.12.2] - 2026-12-10
 

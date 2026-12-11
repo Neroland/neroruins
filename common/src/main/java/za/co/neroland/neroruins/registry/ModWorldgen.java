@@ -45,8 +45,8 @@ public final class ModWorldgen {
             //? if >=1.20.5 {
             PLACEMENTS.register("satellite", key -> () -> SatellitePlacement.CODEC);
             //?} else {
-            PLACEMENTS.register("satellite", key -> () -> SatellitePlacement.CODEC.codec());
-            //?}
+            /^PLACEMENTS.register("satellite", key -> () -> SatellitePlacement.CODEC.codec());
+            ^///?}
     *///?}
 
     private ModWorldgen() { }

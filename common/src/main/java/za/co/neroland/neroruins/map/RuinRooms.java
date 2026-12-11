@@ -69,10 +69,10 @@ final class RuinRooms {
                 if (origin == null) continue;
                 StructureStart start = origin.getStartForStructure(entry.getKey());
                 //? if >=26.4 {
-                /*if (start == null || start.getPieces().isEmpty()) continue;
-                *///?} else {
-                if (start == null || !start.isValid()) continue;
-                //?}
+                if (start == null || start.getPieces().isEmpty()) continue;
+                //?} else {
+                /*if (start == null || !start.isValid()) continue;
+                *///?}
                 BlockPos centrePos = start.getBoundingBox().getCenter();
                 if (centrePos.getX() != hub.x() || centrePos.getY() != hub.y() || centrePos.getZ() != hub.z()) continue;
                 return rooms(start.getPieces());

@@ -95,10 +95,10 @@ public final class RuinLocator {
                 ChunkStatus.STRUCTURE_STARTS);
         StructureStart start = chunk.getStartForStructure(hub);
         //? if >=26.4 {
-        /*if (start == null || start.getPieces().isEmpty()) return Optional.empty();
-        *///?} else {
-        if (start == null || !start.isValid()) return Optional.empty();
-        //?}
+        if (start == null || start.getPieces().isEmpty()) return Optional.empty();
+        //?} else {
+        /*if (start == null || !start.isValid()) return Optional.empty();
+        *///?}
         Identifier id = structureId(level, hub);
         if (id == null) return Optional.empty();
         BlockPos centre = start.getBoundingBox().getCenter();
