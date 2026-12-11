@@ -71,12 +71,12 @@ public final class NeroRuinsForge {
         game.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent.Post event) ->
                 za.co.neroland.neroruins.expedition.ExpeditionTracker.tick(event.getServer()));
         //?} else {
-        game.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent event) -> {
+        /^game.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent event) -> {
             if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) {
                 za.co.neroland.neroruins.expedition.ExpeditionTracker.tick(event.getServer());
             }
         });
-        //?}
+        ^///?}
         game.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 QuestHooks.onJoin(player);

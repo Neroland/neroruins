@@ -13,7 +13,7 @@ public final class NeroRuinsFabricClient implements ClientModInitializer {
         NeroRuinsCommon.LOGGER.info("[NeroRuins] Fabric client bootstrap");
         CodexClient.init();
         //? if >=26.4 {
-        /*// 26.4 keeps menu screens, block-entity renderers and entity renderers in client registries.
+        // 26.4 keeps menu screens, block-entity renderers and entity renderers in client registries.
         screen(za.co.neroland.neroruins.registry.ModMenuTypes.LOG_TERMINAL.get(),
                 za.co.neroland.neroruins.client.LogTerminalScreen::new);
         net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<
@@ -40,8 +40,8 @@ public final class NeroRuinsFabricClient implements ClientModInitializer {
                         net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
             }
         });
-        *///?} else {
-        net.minecraft.client.gui.screens.MenuScreens.register(
+        //?} else {
+        /*net.minecraft.client.gui.screens.MenuScreens.register(
                 za.co.neroland.neroruins.registry.ModMenuTypes.LOG_TERMINAL.get(),
                 za.co.neroland.neroruins.client.LogTerminalScreen::new);
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
@@ -60,12 +60,12 @@ public final class NeroRuinsFabricClient implements ClientModInitializer {
                 net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(type, provider);
             }
         });
-        //?}
+        *///?}
         FabricRuinsNetwork.registerClient();
     }
 
     //? if >=26.4 {
-    /*private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
             U extends net.minecraft.client.gui.screens.Screen
                     & net.minecraft.client.gui.screens.inventory.MenuAccess<M>> void screen(
             net.minecraft.world.inventory.MenuType<? extends M> type,
@@ -73,5 +73,5 @@ public final class NeroRuinsFabricClient implements ClientModInitializer {
         net.minecraft.core.Registry.register(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
                 net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
     }
-    *///?}
+    //?}
 }

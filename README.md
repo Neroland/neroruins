@@ -3,7 +3,7 @@
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
 **Status:** beta — version `0.8.1`. Six ruin families with puzzles, guardians, per-player vaults,
-relics, data logs and expedition tools. Requires **Neroland Core 1.30.1**; most ruins generate on
+relics, data logs and expedition tools. Requires **Neroland Core 1.33.0**; most ruins generate on
 **Nerospace**'s worlds. Player documentation lives in the [wiki](wiki/Home.md).
 
 The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta, respectively.
@@ -20,7 +20,7 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
   (`guardian/`).
 - Vault caches with per-player rolls and held rewards (`vault/`, `data/ClaimLedger`), tiered loot with
   optional sibling-mod entries (`neroruins:mod_loaded`) and nine relics (`neroruins:relic_chance`).
-- The data-log archive and Codex, the Expedition Record, Expedition Map and Survey Scanner.
+- The data-log archive and Codex, the Expedition Record, Expedition Map and Ruin Scanner.
 - The Precursor Trail (`trail/`, with Nerospace): seven Starlogs across the Nerospace worlds, decoded at Log
   Terminals to chart the next stop; Starlog Shards; the Atmosphere Core (Nerospace oxygen through the optional
   `compat/NerospaceCompat` bridge, Core energy); three Precursor relics; the Mars rover wreck and Pluto Origin

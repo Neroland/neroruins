@@ -33,7 +33,7 @@
   Record; record gates `neroruins:trail/<world>` + `trail/complete`; Atmosphere Core and Precursor relics reach Nerospace
   only through `compat/nerospace/NerospaceBridge` (compileOnly on Nerospace's public `api` package, `isModLoaded` guard,
   never reflection). Host-world palettes: `worldgen/palette/` + `data/<ns>/neroruins/host_palettes/`.
-- Version: **0.12.2** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.31.1.
+- Version: **0.13.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.33.0.
 - **Development and runtime acceptance target: MC 26.3** on all three loaders.
 - Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
   has no Forge release), and Fabric** → **57 cells**, the same matrix as Neroland Core. **Java 17** for 1.20-1.20.4, **Java 21** for
@@ -70,10 +70,10 @@
 
 ## Build & verify
 
-- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.3:build` or all nine:
+- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.4:build` or all nine:
   `:neoforge:26.1.2:build :neoforge:26.2:build :neoforge:26.3:build :forge:26.1.2:build :forge:26.2:build :forge:26.3:build
   :fabric:26.1.2:build :fabric:26.2:build :fabric:26.3:build`.
-- Static analysis: `./gradlew :fabric:26.3:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
+- Static analysis: `./gradlew :fabric:26.4:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
   The task only FAILS on errors.
 - Recipe-book unlocks: after adding or changing a recipe, run `python tools/gen_recipe_unlocks.py`; `--check` fails on a missing, stale or orphaned unlock.
 - A Cowork agent sandbox cannot decompile Minecraft — run builds natively (or via the local gradle MCP)

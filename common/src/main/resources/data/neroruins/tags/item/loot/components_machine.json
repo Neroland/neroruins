@@ -4,6 +4,9 @@
     "minecraft:piston",
     "nerolandcore:nero_alloy_plate",
     "nerolandcore:starsteel_plate",
+    "nerolandcore:speed_module",
+    "nerolandcore:efficiency_module",
+    "nerolandcore:capacity_module",
     {
       "id": "nerotech:nero_coil",
       "required": false
@@ -14,18 +17,6 @@
     },
     {
       "id": "nerotech:machine_frame",
-      "required": false
-    },
-    {
-      "id": "nerotech:speed_module",
-      "required": false
-    },
-    {
-      "id": "nerotech:efficiency_module",
-      "required": false
-    },
-    {
-      "id": "nerotech:capacity_module",
       "required": false
     },
     {
@@ -50,10 +41,6 @@
     },
     {
       "id": "nerospace:nerosteel_ingot",
-      "required": false
-    },
-    {
-      "id": "nerocolonies:speed_module",
       "required": false
     },
     {

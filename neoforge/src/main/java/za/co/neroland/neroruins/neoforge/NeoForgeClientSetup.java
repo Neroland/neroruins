@@ -2,11 +2,11 @@ package za.co.neroland.neroruins.neoforge;
 
 import net.neoforged.bus.api.IEventBus;
 //? if >=1.20.4 <26.4 {
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+*///?}
 //? if <26.4 {
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
 import za.co.neroland.neroruins.client.LogTerminalScreen;
 import za.co.neroland.neroruins.registry.ModMenuTypes;
 
@@ -14,15 +14,15 @@ public final class NeoForgeClientSetup {
     private NeoForgeClientSetup() { }
     public static void init(IEventBus bus) {
         //? if >=26.4 {
-        /*// 26.4 keeps menu screens and renderers in client registries, filled through RegisterEvent.
+        // 26.4 keeps menu screens and renderers in client registries, filled through RegisterEvent.
         bus.addListener(NeoForgeClientSetup::onRegisterClientRegistries);
-        *///?} else if >=1.20.4 {
-        bus.addListener((RegisterMenuScreensEvent event) -> event.register(ModMenuTypes.LOG_TERMINAL.get(), LogTerminalScreen::new));
+        //?} else if >=1.20.4 {
+        /*bus.addListener((RegisterMenuScreensEvent event) -> event.register(ModMenuTypes.LOG_TERMINAL.get(), LogTerminalScreen::new));
         bus.addListener((RegisterMenuScreensEvent event) -> event.register(ModMenuTypes.VAULT_CACHE.get(),
                 za.co.neroland.neroruins.client.VaultCacheScreen::new));
         bus.addListener((RegisterMenuScreensEvent event) -> event.register(ModMenuTypes.GLYPH_LOCK.get(),
                 za.co.neroland.neroruins.client.GlyphLockScreen::new));
-        //?} else {
+        *///?} else {
         /*bus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() -> {
             net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.LOG_TERMINAL.get(), LogTerminalScreen::new);
             net.minecraft.client.gui.screens.MenuScreens.register(ModMenuTypes.VAULT_CACHE.get(),
@@ -32,7 +32,7 @@ public final class NeoForgeClientSetup {
         }));
         *///?}
         //? if <26.4 {
-        bus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
+        /*bus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerBlockEntityRenderer(
                 za.co.neroland.neroruins.registry.ModBlockEntities.LOG_TERMINAL.get(),
                 context -> new za.co.neroland.neroruins.client.LogTerminalRenderer()));
         bus.addListener((EntityRenderersEvent.RegisterRenderers event) -> za.co.neroland.neroruins.client.GuardianRenderers.registerAll(
@@ -43,11 +43,11 @@ public final class NeoForgeClientSetup {
                         event.registerEntityRenderer(type, provider);
                     }
                 }));
-        //?}
+        *///?}
     }
 
     //? if >=26.4 {
-    /*private static void onRegisterClientRegistries(net.neoforged.neoforge.registries.RegisterEvent event) {
+    private static void onRegisterClientRegistries(net.neoforged.neoforge.registries.RegisterEvent event) {
         event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN, helper -> {
             screen(helper, ModMenuTypes.LOG_TERMINAL.get(), LogTerminalScreen::new);
             screen(helper, ModMenuTypes.VAULT_CACHE.get(), za.co.neroland.neroruins.client.VaultCacheScreen::new);
@@ -83,5 +83,5 @@ public final class NeoForgeClientSetup {
             net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> constructor) {
         helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), constructor);
     }
-    *///?}
+    //?}
 }

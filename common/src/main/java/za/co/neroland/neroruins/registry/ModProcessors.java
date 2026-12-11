@@ -29,14 +29,14 @@ public final class ModProcessors {
             //? if >=1.20.5 {
             PROCESSORS.register("puzzle_seed", key -> () -> PuzzleSeedProcessor.CODEC);
             //?} else {
-            PROCESSORS.register("puzzle_seed", key -> () -> PuzzleSeedProcessor.CODEC.codec());
-            //?}
+            /^PROCESSORS.register("puzzle_seed", key -> () -> PuzzleSeedProcessor.CODEC.codec());
+            ^///?}
     public static final RegistrationProvider.RegistryEntry<StructureProcessorType<HostPaletteProcessor>> HOST_PALETTE =
             //? if >=1.20.5 {
             PROCESSORS.register("host_palette", key -> () -> HostPaletteProcessor.CODEC);
             //?} else {
-            PROCESSORS.register("host_palette", key -> () -> HostPaletteProcessor.CODEC.codec());
-            //?}
+            /^PROCESSORS.register("host_palette", key -> () -> HostPaletteProcessor.CODEC.codec());
+            ^///?}
     *///?}
 
     private ModProcessors() { }

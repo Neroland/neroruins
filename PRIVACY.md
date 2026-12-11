@@ -74,7 +74,7 @@ to that player (Expedition Map and, through Neroland Core's map API, that player
 rooms of the ruins they entered). Room shapes are read from world data the server already holds and kept in memory
 until the server stops; they carry no player. Chart fragments (with NeroMaps installed) name a set, a world, a
 square and a ruin position chosen from world generation only: never a player, a UUID or anything from an
-expedition record, and nothing new is stored for them. The Surveyor's Compass and Survey Scanner read world generation and the
+expedition record, and nothing new is stored for them. The Surveyor's Compass and Ruin Scanner read world generation and the
 holder's own record in memory and store nothing.
 
 With Nerospace installed, decoding a Precursor Trail **Starlog** adds a **trail chart** to the decoding player's own

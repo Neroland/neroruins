@@ -87,34 +87,34 @@ public final class GlyphLockScreen extends AbstractContainerScreen<GlyphLockMenu
 
     //? if >=26.1 {
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractContents(GuiGraphicsExtractor g) {
         extractContents(g, g.mouseX(), g.mouseY(), g.partialTicks());
     }
 
-    *///?}
-    //? if <26.4 {
-    @Override
     //?}
+    //? if <26.4 {
+    /*@Override
+    *///?}
     public void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         panel(g);
         //? if >=26.4 {
-        /*super.extractContents(g);
-        *///?} else {
-        super.extractContents(g, mouseX, mouseY, partialTick);
-        //?}
+        super.extractContents(g);
+        //?} else {
+        /*super.extractContents(g, mouseX, mouseY, partialTick);
+        *///?}
         overlay(g);
     }
     //? if >=26.4 {
-    /*@Override
+    @Override
     protected void extractLabels(GuiGraphicsExtractor g) {
         extractLabels(g, g.mouseX(), g.mouseY());
     }
 
-    *///?}
-    //? if <26.4 {
-    @Override
     //?}
+    //? if <26.4 {
+    /*@Override
+    *///?}
     protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) { }
     //?} else {
     /*@Override

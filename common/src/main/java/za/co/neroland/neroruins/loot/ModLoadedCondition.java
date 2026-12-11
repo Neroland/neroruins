@@ -31,7 +31,7 @@ public record ModLoadedCondition(String mod) implements LootItemCondition {
     }
 
     //? if >=26.4 {
-    /*// Never constant: the answer is only known when the loot is rolled.
+    // Never constant: the answer is only known when the loot is rolled.
     @Override
     public Boolean constantValue(LootItemCondition.ConstantConditionEvaluationContext context) {
         return null;
@@ -41,7 +41,7 @@ public record ModLoadedCondition(String mod) implements LootItemCondition {
     public void validate(net.minecraft.world.level.storage.loot.ValidationContext context) {
     }
 
-    *///?}
+    //?}
     //? if >=26.1 {
     @Override
     public MapCodec<ModLoadedCondition> codec() {

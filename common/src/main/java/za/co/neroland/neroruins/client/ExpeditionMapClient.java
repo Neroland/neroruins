@@ -49,9 +49,9 @@ public final class ExpeditionMapClient {
     private static List<String> lines(Component text) {
         return Minecraft.getInstance().font.getSplitter().splitLines(text, 114, Style.EMPTY).stream()
                 //? if >=26.4 {
-                /*.map(line -> line.getString(Component.STRING_SIZE_LIMIT)).toList();
-                *///?} else {
-                .map(line -> line.getString()).toList();
-                //?}
+                .map(line -> line.getString(Component.STRING_SIZE_LIMIT)).toList();
+                //?} else {
+                /*.map(line -> line.getString()).toList();
+                *///?}
     }
 }

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-11
+
+### Changed
+
+- Display names: the Survey Scanner is now the **Ruin Scanner**, and the puzzle pieces Conduit, Conduit Source and
+  Conduit Lock are now the **Precursor Conduit**, **Precursor Conduit Source** and **Precursor Conduit Lock**, so
+  they no longer share a name with vanilla's Conduit or other Neroland items. Only the English names change: the
+  ids `neroruins:survey_scanner`, `neroruins:conduit`, `neroruins:conduit_source` and `neroruins:conduit_lock`, their
+  recipes, loot and tags stay the same, so existing worlds keep their items and puzzles.
+- Loot: the machine-components vault tier (`#neroruins:loot/components_machine`) now rolls Neroland Core's Speed,
+  Efficiency and Capacity Modules, which moved into Core in 1.33.0. The old NeroTech and NeroColonies module
+  entries are gone.
+- Requires Neroland Core 1.33.0 (was 1.32.0).
+- Dependencies: Neroland Core 1.33.0, Nerospace 2.15.2, NeoForge 26.4.0.16-beta, Forge 26.4-67.0.2.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
+
 ## [0.12.2] - 2026-12-10
 
 ### Fixed
