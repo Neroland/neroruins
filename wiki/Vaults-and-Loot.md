@@ -20,7 +20,7 @@ vaults.
 | --- | --- |
 | 0 — Salvage | scrap metal and circuitry, iron, redstone, Survey Hull |
 | 1 — Supplies | food, medical and oxygen supplies, seeds, colony goods; rarely an **Expedition Map** |
-| 2 — Components | machine, storage and power components, Nero alloy plates; rarely a **Survey Scanner** |
+| 2 — Components | machine, storage and power components, Nero alloy plates; rarely a **Ruin Scanner** |
 | 3 — Schematics and keycards | **keycards**, currency, faction and event tokens, rare exotics, void crystal, starsteel, diamonds |
 | 4 — Relics | a chance at one of the nine relics, plus void crystal, diamonds or starsteel |
 
@@ -93,7 +93,7 @@ NeroRuins has no crafting recipes yet. Everything it adds is found, not made:
 | Log Terminal | Found in ruins only. A mined terminal drops Survey Hull, so read it first |
 | Data Shards | Log rooms in bunkers and crash sites |
 | Expedition Map | Supply loot, or a quest reward |
-| Survey Scanner | Component loot, or a quest reward |
+| Ruin Scanner | Component loot, or a quest reward |
 | Keycards | Keycard rooms and better loot |
 | Relics | Vaults: some always hold a specific relic, and any tier-4 roll may add one |
 | Precursor relics, Starlogs | The vaults of the [Precursor Trail](Precursor-Trail.md) |

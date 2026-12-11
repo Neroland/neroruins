@@ -18,7 +18,7 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 - **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2,
   26.3 or 26.4 on NeoForge, Forge or Fabric.
-- **Neroland Core 1.30.0 or later** (below 2.0), on the same loader and
+- **Neroland Core 1.33.0 or later** (below 2.0), on the same loader and
   Minecraft release.
 - **Nerospace** (optional, but needed for most ruins): every Nerospace world has a headline ruin, and the
   Halcyon Ark generates in its station dimension; see [Ruins by world](Worlds.md). Without Nerospace only
@@ -50,7 +50,7 @@ world](Worlds.md) lists what generates on each Nerospace world and how each worl
 - [Puzzles](Puzzles.md) — the six puzzle types, Sealed Doors and vault modes.
 - [Guardians](Guardians.md) — Sentinels, Ruin Spawners and Arc Grates.
 - [Vaults and loot](Vaults-and-Loot.md) — per-player vault rolls, loot tiers, the nine relics and chart fragments.
-- [Expedition tools](Expedition-Tools.md) — the Expedition Map, Survey Scanner and Surveyor's Compass.
+- [Expedition tools](Expedition-Tools.md) — the Expedition Map, Ruin Scanner and Surveyor's Compass.
 - [Map layers](Map-Layers.md) — your ruins, their rooms floor by floor and the compass bearing on a Neroland map.
 - [Data shards and the archive](Data-Shards.md) — logs, terminals and the Codex.
 - [Expedition Notes](Expedition-Notes.md) — progression milestones and the quest chapter.

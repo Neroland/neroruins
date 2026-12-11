@@ -23,7 +23,7 @@ import za.co.neroland.neroruins.data.ExpeditionRecord;
 import za.co.neroland.neroruins.worldgen.structure.ComplexHub;
 
 /**
- * Finds the nearest NeroRuins complex hub for the Survey Scanner and the Surveyor's Compass.
+ * Finds the nearest NeroRuins complex hub for the Ruin Scanner and the Surveyor's Compass.
  *
  * <p>Cost is bounded: candidate cells are walked ring by ring around the player for at most {@link #MAX_RINGS}
  * rings of each hub structure set's spacing grid, the cheap placement check runs first, and at most

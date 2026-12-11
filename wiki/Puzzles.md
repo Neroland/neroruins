@@ -15,7 +15,7 @@ When a lock is solved it opens every **Sealed Door** and unseals every sealed **
 | --- | --- | --- |
 | **Ballast Plates** | Each plate shows 1–8 lights | Put exactly that many items on every plate near the vault, then claim. Too many or too few keeps it sealed. |
 | **Glyph sequence** | Four glyphs carved on the wall | Open the Glyph Lock keypad and enter the four glyphs, read left to right as you face the wall. A wrong entry resets the lock for a few seconds. |
-| **Conduit routing** | Conduit pieces on the floor, a Conduit Source and a Conduit Lock | Use pieces to turn them until power flows from the source to the lock. Pieces light up as power reaches them. |
+| **Conduit routing** | Precursor Conduit pieces on the floor, a Precursor Conduit Source and a Precursor Conduit Lock | Use pieces to turn them until power flows from the source to the lock. Pieces light up as power reaches them. |
 | **Resonance tuning** | A Tuning Crystal shows the target colour | Use each Resonance Pylon to step through its eight pitches until every pylon matches. Each pylon plays its note. |
 | **Keycards** | A Card Reader shows its tier as lit bars | Use the reader holding a Survey (tier 1), Security (tier 2) or Command (tier 3) Keycard. A higher tier opens a lower-tier reader. The card is never taken. |
 | **Relic socket** | The socket names the relic it wants | Use it holding that chapter's relic. The socket reads the relic and gives it back. |

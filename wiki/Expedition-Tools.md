@@ -10,12 +10,12 @@ retention period (or never recorded if the server turns position recording off),
 The map needs NeroRuins on your client; otherwise it points you to `/neroruins privacy export`.
 Expedition Maps turn up in tier-1 loot.
 
-## Survey Scanner
+## Ruin Scanner
 
 Use it to ping for ruins. The action bar shows the **family, compass direction and a distance band** of the
 nearest ruin hub, for example "Survey Bunker, east, close by", or that there is no signal in range. It never
 shows coordinates. It has a ten-second cooldown and searches a bounded area (about 2 km for planet bunkers,
-farther for rarer ruins); satellites do not register, only hubs. Survey Scanners turn up in tier-2 loot.
+farther for rarer ruins); satellites do not register, only hubs. Ruin Scanners turn up in tier-2 loot.
 
 ## Surveyor's Compass
 
