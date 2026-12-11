@@ -49,8 +49,9 @@ public final class BenchCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(LiteralArgumentBuilder.<CommandSourceStack>literal("neroruins").then(
                 LiteralArgumentBuilder.<CommandSourceStack>literal("bench")
-                        // Resolved per check, not at registration: the permission classes need a bootstrapped game.
-                        .requires(source -> operator().test(source))
+                        // The permission check itself, never a wrapper: 26.4 refuses any other requirement.
+                        // Built when the command is registered, by which time the game is bootstrapped.
+                        .requires(operator())
                         //? if >=26.4 {
                         .then(RequiredArgumentBuilder.<CommandSourceStack, Holder.Reference<?>>argument(
                                         "structure", net.minecraft.commands.arguments.ResourceArgument.resource(

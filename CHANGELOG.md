@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-12-11
+
+### Fixed
+
+- Fabric 26.4: the game crashed while creating or loading a world, because the `/neroruins gallery` and
+  `/neroruins bench` commands used a check that Minecraft 26.4 no longer accepts. Both now ask only for the operator
+  permission; the gallery checks that it is run by a player in creative mode when it runs, as before.
+
+### Changed
+
+- Dependencies: Forge 26.4-67.0.4, NeoForge 26.4.0.19-beta and Nerospace 2.16.0 (optional).
+
 ## [0.13.0] - 2026-12-11
 
 ### Changed
