@@ -26,6 +26,14 @@ public final class CodexCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         GalleryCommands.register(dispatcher);
         BenchCommands.register(dispatcher);
+        registerPlayerCommands(dispatcher);
+    }
+
+    /**
+     * The codex and privacy nodes alone. They hold no permission check, so a plain-JVM test can build them without a
+     * bootstrapped game (the gallery and bench operator checks need one on Minecraft 1.21.11 and newer).
+     */
+    static void registerPlayerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(LiteralArgumentBuilder.<CommandSourceStack>literal("neroruins").then(
                 LiteralArgumentBuilder.<CommandSourceStack>literal("codex")
                 .executes(context -> list(context.getSource().getPlayerOrException()))
