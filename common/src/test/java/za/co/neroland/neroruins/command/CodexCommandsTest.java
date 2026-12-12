@@ -14,12 +14,15 @@ import net.minecraft.commands.CommandSourceStack;
 import org.junit.jupiter.api.Test;
 
 class CodexCommandsTest {
-    // Registering the tree builds the gallery and bench permission checks, which need a bootstrapped game.
-    @org.junit.jupiter.api.BeforeAll
+    // Only lines below 1.20.3 need a bootstrapped game to build the tree; on NeoForge 1.20.3 and newer a plain-JVM
+    // Bootstrap.bootStrap() fails, so it must stay inside this block.
+    //? if <1.20.3 {
+    /*@org.junit.jupiter.api.BeforeAll
     static void bootstrapMinecraft() {
         net.minecraft.SharedConstants.tryDetectVersion();
         net.minecraft.server.Bootstrap.bootStrap();
     }
+    *///?}
 
     @Test
     void acceptsNamespacedLogAndChapterArguments() {
