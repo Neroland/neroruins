@@ -18,7 +18,7 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 - **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2,
   26.3 or 26.4 on NeoForge, Forge or Fabric.
-- **Neroland Core 1.33.0 or later** (below 2.0), on the same loader and
+- **Neroland Core 1.34.0 or later** (below 2.0), on the same loader and
   Minecraft release.
 - **Nerospace** (optional, but needed for most ruins): every Nerospace world has a headline ruin, and the
   Halcyon Ark generates in its station dimension; see [Ruins by world](Worlds.md). Without Nerospace only

@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: Forge 26.4-67.0.4, NeoForge 26.4.0.19-beta and Nerospace 2.16.0 (optional).
+- Dependencies: Neroland Core 1.34.0, Forge 26.4-67.0.4, NeoForge 26.4.0.21-beta and Nerospace 2.16.0 (optional).
 
 ## [0.13.0] - 2026-12-11
 
