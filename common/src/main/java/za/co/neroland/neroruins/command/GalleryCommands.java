@@ -75,7 +75,9 @@ public final class GalleryCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(LiteralArgumentBuilder.<CommandSourceStack>literal("neroruins").then(
                 LiteralArgumentBuilder.<CommandSourceStack>literal("gallery")
-                        .requires(source -> source.getPlayer() != null && operator().test(source))
+                        // Only a permission check here (26.4 refuses any other requirement); build and clear refuse a
+                        // caller that is not a creative player themselves.
+                        .requires(operator())
                         .executes(context -> safely(context.getSource(), "gallery",
                                 () -> build(context.getSource(), Optional.empty())))
                         .then(LiteralArgumentBuilder.<CommandSourceStack>literal("clear")

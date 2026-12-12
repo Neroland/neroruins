@@ -33,7 +33,7 @@
   Record; record gates `neroruins:trail/<world>` + `trail/complete`; Atmosphere Core and Precursor relics reach Nerospace
   only through `compat/nerospace/NerospaceBridge` (compileOnly on Nerospace's public `api` package, `isModLoaded` guard,
   never reflection). Host-world palettes: `worldgen/palette/` + `data/<ns>/neroruins/host_palettes/`.
-- Version: **0.13.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.33.0.
+- Version: **0.13.1** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.33.0.
 - **Development and runtime acceptance target: MC 26.3** on all three loaders.
 - Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
   has no Forge release), and Fabric** → **57 cells**, the same matrix as Neroland Core. **Java 17** for 1.20-1.20.4, **Java 21** for
