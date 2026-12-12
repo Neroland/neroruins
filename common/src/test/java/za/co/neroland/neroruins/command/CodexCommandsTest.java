@@ -27,7 +27,7 @@ class CodexCommandsTest {
     @Test
     void acceptsNamespacedLogAndChapterArguments() {
         CommandDispatcher<CommandSourceStack> dispatcher = new CommandDispatcher<>();
-        CodexCommands.register(dispatcher);
+        CodexCommands.registerPlayerCommands(dispatcher);
         assertFalse(dispatcher.parse("neroruins codex neroruins:earth.1", null).getReader().canRead());
         assertFalse(dispatcher.parse("neroruins codex chapter earth", null).getReader().canRead());
         assertFalse(dispatcher.parse("neroruins privacy export", null).getReader().canRead());
