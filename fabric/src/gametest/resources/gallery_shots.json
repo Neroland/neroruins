@@ -1,9 +1,19 @@
 {
   "prefix": "neroruins",
-  "origin": { "pos": [0.5, 200.0, 0.5], "yaw": 0.0, "pitch": 0.0 },
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
   "setup": [
     "forceload add -96 -48 -1 79",
     "forceload add 0 -32 95 79",
+    "time set noon",
+    "effect give @a minecraft:night_vision infinite 0 true",
     "wait 100",
     "fill -96 200 -48 -1 200 79 minecraft:smooth_sandstone",
     "fill 0 200 -20 1 200 -1 minecraft:smooth_sandstone",
@@ -24,16 +34,121 @@
     "wait 20"
   ],
   "shots": [
-    { "slug": "lattice_temple", "camera": [-14.0, 213.0, 44.0], "yaw": 152.0, "pitch": 9.5, "settleTicks": 100 },
-    { "slug": "temple_guardians", "camera": [-26.5, 201.2, 43.5], "yaw": 175.0, "pitch": -12.0, "settleTicks": 80 },
-    { "slug": "origin_vault_hall", "camera": [16.5, 203.5, 23.0], "yaw": 0.0, "pitch": 8.0, "settleTicks": 80 },
-    { "slug": "vault_sanctum", "camera": [16.5, 203.2, 35.3], "yaw": 0.0, "pitch": 24.0 },
-    { "slug": "rover_wreck", "camera": [47.5, 207.0, 38.0], "yaw": 145.7, "pitch": 19.0 },
-    { "slug": "block_catalogue", "camera": [22.5, 202.4, -13.0], "yaw": 0.0, "pitch": 2.0 },
-    { "slug": "ballast_plates_and_glyphs", "camera": [18.5, 210.0, 17.5], "yaw": 180.0, "pitch": 48.0 },
-    { "slug": "log_terminal_screen", "camera": [17.5, 202.0, 38.5], "yaw": -18.4, "pitch": 19.5, "open": [18, 202, 41] },
-    { "slug": "glyph_lock_screen",
-      "commands": [ "setblock -27 201 36 neroruins:glyph_lock[facing=south]{sequence:[3,7,1,12]}" ],
-      "camera": [-26.5, 201.0, 39.5], "yaw": 180.0, "pitch": 10.0, "open": [-27, 201, 36] }
+    {
+      "slug": "lattice_temple",
+      "camera": [
+        -15.0,
+        215.0,
+        45.0
+      ],
+      "yaw": 150.0,
+      "pitch": 10.0,
+      "settleTicks": 100
+    },
+    {
+      "slug": "temple_guardians",
+      "camera": [
+        -26.5,
+        201.2,
+        43.5
+      ],
+      "yaw": 175.0,
+      "pitch": -12.0,
+      "settleTicks": 80
+    },
+    {
+      "slug": "origin_vault_hall",
+      "camera": [
+        16.5,
+        203.5,
+        23.0
+      ],
+      "yaw": 0.0,
+      "pitch": 8.0,
+      "settleTicks": 80
+    },
+    {
+      "slug": "vault_sanctum",
+      "camera": [
+        16.5,
+        203.2,
+        35.3
+      ],
+      "yaw": 0.0,
+      "pitch": 24.0
+    },
+    {
+      "slug": "rover_wreck",
+      "camera": [
+        47.5,
+        207.0,
+        38.0
+      ],
+      "yaw": 145.7,
+      "pitch": 19.0
+    },
+    {
+      "slug": "block_catalogue",
+      "camera": [
+        17.5,
+        202.0,
+        0.5
+      ],
+      "yaw": 0.0,
+      "pitch": 4.0
+    },
+    {
+      "slug": "ballast_plates_and_glyphs",
+      "camera": [
+        20.5,
+        212.0,
+        1.5
+      ],
+      "yaw": 0.0,
+      "pitch": 60.0
+    },
+    {
+      "slug": "relic_frames",
+      "camera": [
+        1.5,
+        202.5,
+        20.5
+      ],
+      "yaw": -122.0,
+      "pitch": 8.0
+    },
+    {
+      "slug": "log_terminal_screen",
+      "camera": [
+        17.5,
+        202.0,
+        38.5
+      ],
+      "yaw": -18.4,
+      "pitch": 19.5,
+      "open": [
+        18,
+        202,
+        41
+      ]
+    },
+    {
+      "slug": "glyph_lock_screen",
+      "commands": [
+        "setblock -27 201 36 neroruins:glyph_lock[facing=south]{sequence:[3,7,1,12]}"
+      ],
+      "camera": [
+        -26.5,
+        201.0,
+        39.5
+      ],
+      "yaw": 180.0,
+      "pitch": 10.0,
+      "open": [
+        -27,
+        201,
+        36
+      ]
+    }
   ]
 }
