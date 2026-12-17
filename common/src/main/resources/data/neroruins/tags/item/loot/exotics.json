@@ -19,10 +19,6 @@
       "required": false
     },
     {
-      "id": "nerospace:void_shard",
-      "required": false
-    },
-    {
       "id": "nerospace:nyx_prism",
       "required": false
     },
