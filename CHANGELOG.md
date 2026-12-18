@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.4] - 2026-12-17
+
+### Changed
+
+- Exotic and Pluto loot tables name Neroland Core's Void Crystal Shard, which replaces Nerospace's Void Shard.
+- Builds against Neroland Core 1.36.0. Neroland Core 1.36.0 or newer is now required.
+
 ## [0.13.3] - 2026-12-17
 
 ### Added
