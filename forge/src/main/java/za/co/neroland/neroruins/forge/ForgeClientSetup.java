@@ -10,8 +10,8 @@ public final class ForgeClientSetup {
     //? if >=1.21.6 {
     public static void init(net.minecraftforge.eventbus.api.bus.BusGroup bus) {
         FMLClientSetupEvent.getBus(bus).addListener(ForgeClientSetup::setup);
-        //? if >=26.4 {
         // 26.4: no RegisterRenderers event; renderers go into the client registries in setup().
+        //? if >=26.4 {
         //?} else if >=1.21.9 {
         /*net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::registerRenderers);
         *///?} else {
