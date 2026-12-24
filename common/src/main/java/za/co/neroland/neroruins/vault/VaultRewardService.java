@@ -50,6 +50,7 @@ public final class VaultRewardService {
         var policy = VaultClaimPolicy.parse(NeroRuinsConfig.VAULT_MODE.get());
         if (!NeroRuinsConfig.VAULTS_ENABLED.get() || policy.isEmpty()) return Result.UNAVAILABLE;
         if (cache.sealed()) return Result.SEALED;
+        if (cache.exhibit()) return Identifier.tryParse(cache.lootTable()) == null ? Result.UNAVAILABLE : Result.AVAILABLE;
         BlockPos pos = cache.getBlockPos();
         String tableId = cache.lootTable();
         var server = level.getServer();
@@ -82,6 +83,7 @@ public final class VaultRewardService {
      * theirs to collect when they reach it. Other policies need nothing: every player gets their own claim.
      */
     public static void holdForSolver(ServerPlayer solver, ServerLevel level, VaultCacheBlockEntity cache) {
+        if (cache.exhibit()) return;
         var policy = VaultClaimPolicy.parse(NeroRuinsConfig.VAULT_MODE.get());
         if (policy.isEmpty() || policy.get().mode() != VaultClaimPolicy.Mode.FIRST_COME) return;
         if (availability(solver, level, cache) != Result.AVAILABLE) return;
@@ -93,6 +95,7 @@ public final class VaultRewardService {
     }
 
     public static Result claim(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache) {
+        if (cache.exhibit()) return claimExhibit(player, level, cache);
         if (cache.sealed() && NeroRuinsConfig.VAULTS_ENABLED.get()) {
             if (!puzzleSolved(level, cache.getBlockPos())) return Result.SEALED;
             cache.unseal();
@@ -106,6 +109,34 @@ public final class VaultRewardService {
             za.co.neroland.neroruins.trail.TrailLoot.claimed(player, level, cache.structure(), cache.lootTable());
         }
         return result;
+    }
+
+    /**
+     * A demo-world cache: a fresh roll straight into the inventory. Nothing is read from or written to the
+     * {@link ClaimLedger}, and no milestone, chart or trail extra follows, so every visitor may claim, repeatedly.
+     */
+    private static Result claimExhibit(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache) {
+        Result available = availability(player, level, cache);
+        if (available != Result.AVAILABLE) return available;
+        List<ItemStack> rewards;
+        try {
+            rewards = drops(player, level, cache.getBlockPos(), Identifier.tryParse(cache.lootTable()),
+                    level.getRandom().nextLong());
+        } catch (RuntimeException failure) {
+            NeroRuinsCommon.LOGGER.warn("[NeroRuins] Could not roll vault loot ({})", failure.getClass().getName());
+            return Result.UNAVAILABLE;
+        }
+        rewards.removeIf(ItemStack::isEmpty);
+        if (rewards.isEmpty()) return Result.UNAVAILABLE;
+        Inventory inventory = player.getInventory();
+        List<ItemStack> slots = new ArrayList<>(36);
+        for (int i = 0; i < 36; i++) slots.add(inventory.getItem(i).copy());
+        var plan = VaultInventoryPlan.create(slots, rewards, inventory.getMaxStackSize());
+        if (plan.isEmpty()) return Result.FULL;
+        for (int i = 0; i < 36; i++) inventory.setItem(i, plan.get().get(i));
+        inventory.setChanged();
+        player.inventoryMenu.broadcastChanges();
+        return Result.CLAIMED;
     }
 
     /** Reads the ballast plates around a cache at the moment of the attempt. */
@@ -162,21 +193,12 @@ public final class VaultRewardService {
     private static Optional<ClaimLedger.Reservation> roll(ServerPlayer player, ServerLevel level, BlockPos pos,
             String tableId, String structure, ClaimLedger ledger, ClaimLedger.Location location, long now) {
         Identifier table = Identifier.tryParse(tableId);
-        var server = level.getServer();
-        //? if >=1.20.5 {
-        LootTable lootTable = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, table));
-        //?} else {
-        /*LootTable lootTable = server.getLootData().getLootTable(table);
-        *///?}
-        LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                .withOptionalParameter(LootContextParams.THIS_ENTITY, player).withLuck(player.getLuck())
-                .create(LootContextParamSets.CHEST);
         Long previous = ledger.lastClaim(location, player.getUUID());
         long seed = VaultLootSeed.forClaim(level.getSeed(), pos.asLong(), location.dimension(), table.toString(),
                 player.getUUID(), previous);
         List<ItemStack> rewards;
         try {
-            rewards = new ArrayList<>(lootTable.getRandomItems(params, seed));
+            rewards = drops(player, level, pos, table, seed);
         } catch (RuntimeException failure) {
             NeroRuinsCommon.LOGGER.warn("[NeroRuins] Could not roll vault loot ({})", failure.getClass().getName());
             return Optional.empty();
@@ -205,6 +227,20 @@ public final class VaultRewardService {
         }
         if (encoded.isEmpty() || encoded.size() > ClaimLedger.MAX_RESERVED_STACKS) return Optional.empty();
         return Optional.of(new ClaimLedger.Reservation(table.toString(), now, previous, encoded));
+    }
+
+    /** One roll of a loot table for a player opening a cache at {@code pos}. */
+    private static List<ItemStack> drops(ServerPlayer player, ServerLevel level, BlockPos pos, Identifier table, long seed) {
+        var server = level.getServer();
+        //? if >=1.20.5 {
+        LootTable lootTable = server.reloadableRegistries().getLootTable(ResourceKey.create(Registries.LOOT_TABLE, table));
+        //?} else {
+        /*LootTable lootTable = server.getLootData().getLootTable(table);
+        *///?}
+        LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                .withOptionalParameter(LootContextParams.THIS_ENTITY, player).withLuck(player.getLuck())
+                .create(LootContextParamSets.CHEST);
+        return new ArrayList<>(lootTable.getRandomItems(params, seed));
     }
 
     private static List<ItemStack> decode(ServerLevel level, List<CompoundTag> items) {

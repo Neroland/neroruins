@@ -47,6 +47,8 @@ public final class PuzzleUnlock {
         if (!changed) return false;
         level.playSound(null, lock, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1.0F, 0.6F);
         solver.sendSystemMessage(Component.translatable("gui.neroruins.puzzle.opened"));
+        // A demo-world exhibit records nothing about the visitor who solved it.
+        if (unsealed.stream().anyMatch(VaultCacheBlockEntity::exhibit)) return true;
         RuinMilestones.puzzleSolver(solver);
         for (VaultCacheBlockEntity cache : unsealed) VaultRewardService.holdForSolver(solver, level, cache);
         return true;

@@ -7,9 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-24
+
+### Added
+
+- A NeroRuins exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer: a
+  Lattice Temple spire with a running Atmosphere Core, the three Sentinels behind glass, Log Terminals under the nine
+  relics, and two puzzle rooms with vaults you can solve on the spot, each with a short sign. The vaults in it pay out
+  to every visitor and keep no record of who opened them.
+
 ### Changed
 
+- Requires Neroland Core 1.37.3.
+- Updated the Neroland build plugins to 0.6.1.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Crash reports name two tags differently (mc_side and build), because Sentry reserves the old names.
 - Rewritten store page description: shorter, current, with a first-hour guide.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroRuins.
 
 ## [0.14.1] - 2026-12-20
 

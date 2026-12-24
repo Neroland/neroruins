@@ -1,10 +1,16 @@
 package za.co.neroland.neroruins.registry;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Supplier;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.ItemLike;
+
+import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.neroruins.NeroRuinsCommon;
@@ -20,49 +26,80 @@ public final class ModCreativeTab {
                     .title(Component.translatable("itemGroup.neroruins"))
                     .icon(() -> new ItemStack(Items.CHISELED_STONE_BRICKS))
                     .displayItems((parameters, output) -> {
-                        output.accept(ModItems.SURVEY_HULL.get());
-                        output.accept(ModItems.RUSTED_SURVEY_HULL.get());
-                        output.accept(ModItems.LOG_TERMINAL.get());
-                        output.accept(ModItems.VAULT_CACHE.get());
-                        output.accept(ModItems.BALLAST_PLATE.get());
-                        output.accept(ModItems.LATTICEWORK.get());
-                        output.accept(ModItems.LATTICE_FLOOR.get());
-                        output.accept(ModItems.RESONANCE_CRYSTAL_BLOCK.get());
-                        output.accept(ModItems.GLYPH_STONE.get());
+                        accept(output, ModItems.SURVEY_HULL);
+                        accept(output, ModItems.RUSTED_SURVEY_HULL);
+                        accept(output, ModItems.LOG_TERMINAL);
+                        accept(output, ModItems.VAULT_CACHE);
+                        accept(output, ModItems.BALLAST_PLATE);
+                        accept(output, ModItems.LATTICEWORK);
+                        accept(output, ModItems.LATTICE_FLOOR);
+                        accept(output, ModItems.RESONANCE_CRYSTAL_BLOCK);
+                        accept(output, ModItems.GLYPH_STONE);
                         for (var fixture : java.util.List.of(ModItems.SEALED_DOOR, ModItems.GLYPH_CLUE, ModItems.GLYPH_LOCK,
                                 ModItems.CONDUIT, ModItems.CONDUIT_SOURCE, ModItems.CONDUIT_LOCK, ModItems.RESONANCE_PYLON,
                                 ModItems.RESONANCE_CLUE, ModItems.CARD_READER, ModItems.RELIC_SOCKET)) {
-                            output.accept(fixture.get());
+                            accept(output, fixture);
                         }
-                        for (var shell : ModItems.REINFORCED) output.accept(shell.get());
-                        for (var card : ModItems.KEYCARDS) output.accept(card.get());
-                        output.accept(ModItems.RUIN_SPAWNER.get());
-                        output.accept(ModItems.ARC_GRATE.get());
+                        for (var shell : ModItems.REINFORCED) accept(output, shell);
+                        for (var card : ModItems.KEYCARDS) accept(output, card);
+                        accept(output, ModItems.RUIN_SPAWNER);
+                        accept(output, ModItems.ARC_GRATE);
                         for (var egg : ModItems.SENTINEL_EGGS) {
-                            output.accept(egg.get());
+                            accept(output, egg);
                         }
-                        output.accept(ModItems.EXPEDITION_MAP.get());
-                        output.accept(ModItems.SURVEY_SCANNER.get());
+                        accept(output, ModItems.EXPEDITION_MAP);
+                        accept(output, ModItems.SURVEY_SCANNER);
                         for (var relic : ModItems.RELICS) {
-                            output.accept(relic.get());
+                            accept(output, relic);
                         }
-                        output.accept(ModItems.ATMOSPHERE_CORE.get());
-                        output.accept(ModItems.STARLOG_SHARD.get());
+                        accept(output, ModItems.ATMOSPHERE_CORE);
+                        accept(output, ModItems.STARLOG_SHARD);
                         for (var world : za.co.neroland.neroruins.trail.TrailWorld.values()) {
-                            output.accept(za.co.neroland.neroruins.item.StarlogItem.of(world));
+                            acceptStack(output, () -> za.co.neroland.neroruins.item.StarlogItem.of(world));
                         }
                         for (var relic : ModItems.PRECURSOR_RELICS) {
-                            output.accept(relic.get());
+                            accept(output, relic);
                         }
                         for (String id : LogCatalog.ids()) {
-                            ItemStack shard = new ItemStack(ModItems.DATA_SHARD.get());
-                            za.co.neroland.neroruins.item.DataShardItem.setLogId(shard, id);
-                            output.accept(shard);
+                            acceptStack(output, () -> {
+                                ItemStack shard = new ItemStack(ModItems.DATA_SHARD.get());
+                                za.co.neroland.neroruins.item.DataShardItem.setLogId(shard, id);
+                                return shard;
+                            });
                         }
                     })
                     .build());
 
     private ModCreativeTab() { }
+
+    /** Logs the "unbound entry skipped" warning once per session, not once per item. */
+    private static final AtomicBoolean UNBOUND_LOGGED = new AtomicBoolean();
+
+    private static void accept(CreativeModeTab.Output output, Supplier<? extends ItemLike> entry) {
+        acceptStack(output, () -> new ItemStack(entry.get()));
+    }
+
+    private static void acceptStack(CreativeModeTab.Output output, Supplier<ItemStack> stack) {
+        ItemStack resolved = resolve(stack);
+        if (resolved != null) output.accept(resolved);
+    }
+
+    /**
+     * Builds a tab entry, or returns {@code null} when its registry object is not bound. On Forge a client that joins
+     * a server without NeroRuins has every NeroRuins id removed by registry sync, so {@code RegistryObject.get()}
+     * throws when the tab is built. Skip the entry instead of crashing the creative inventory.
+     */
+    private static @Nullable ItemStack resolve(Supplier<ItemStack> stack) {
+        try {
+            return stack.get();
+        } catch (RuntimeException e) {
+            if (UNBOUND_LOGGED.compareAndSet(false, true)) {
+                NeroRuinsCommon.LOGGER.warn("[NeroRuins] Skipping creative-tab entries that are not registered in this"
+                        + " session (is the server running without NeroRuins?)");
+            }
+            return null;
+        }
+    }
 
     public static void init() { }
 }

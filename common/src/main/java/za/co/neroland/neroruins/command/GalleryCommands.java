@@ -296,9 +296,7 @@ public final class GalleryCommands {
 
         // Every structure piece, processed as generation does: jigsaw blocks resolved, the host world's palette
         // applied (so a gallery built on another world shows that world's look), puzzles seeded.
-        StructurePlaceSettings settings = new StructurePlaceSettings()
-                .addProcessor(JigsawReplacementProcessor.INSTANCE).addProcessor(HostPaletteProcessor.INSTANCE)
-                .addProcessor(PuzzleSeedProcessor.INSTANCE);
+        StructurePlaceSettings settings = pieceSettings();
         List<GalleryLayout.Placement> placements = showcase.plan().templates();
         for (int i = 0; i < placements.size(); i++) {
             GalleryLayout.Placement placement = placements.get(i);
@@ -318,6 +316,13 @@ public final class GalleryCommands {
                 : Component.translatable("command.neroruins.gallery.built_family", showcase.blocks().size(),
                         showcase.items().size(), placements.size(), family.get()), false);
         return Command.SINGLE_SUCCESS;
+    }
+
+    /** The processors generation runs over a template, in the same order. */
+    public static StructurePlaceSettings pieceSettings() {
+        return new StructurePlaceSettings()
+                .addProcessor(JigsawReplacementProcessor.INSTANCE).addProcessor(HostPaletteProcessor.INSTANCE)
+                .addProcessor(PuzzleSeedProcessor.INSTANCE);
     }
 
     private static int clear(CommandSourceStack source, Optional<String> family) {

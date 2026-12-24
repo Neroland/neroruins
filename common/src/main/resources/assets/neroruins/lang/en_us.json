@@ -535,5 +535,20 @@
   "quest.neroruins.precursor_trail.complete.title": "Origin",
   "quest.neroruins.precursor_trail.complete.desc": "Claim the Origin Vault on Pluto and finish the Precursor Trail.",
   "quest.neroruins.precursor_trail.first_relic.title": "Precursor Make",
-  "quest.neroruins.precursor_trail.first_relic.desc": "Bring back a Precursor relic: a Rebreather, a Gravity Anchor or the Origin Lodestar."
+  "quest.neroruins.precursor_trail.first_relic.desc": "Bring back a Precursor relic: a Rebreather, a Gravity Anchor or the Origin Lodestar.",
+  "demo.neroruins.name": "NeroRuins",
+  "demo.neroruins.guide.1": "Ruins to explore, puzzles to solve,",
+  "demo.neroruins.guide.2": "vaults to open and logs to read.",
+  "demo.neroruins.guide.3": "North: a temple spire, guardians, field logs.",
+  "demo.neroruins.guide.4": "South: two puzzle rooms you can solve now.",
+  "demo.neroruins.spire.title": "Lattice Temple spire",
+  "demo.neroruins.spire.try": "Look inside: a running Atmosphere Core",
+  "demo.neroruins.guardians.title": "Sentinels, Mk I to Mk III",
+  "demo.neroruins.guardians.try": "Walk around the glass, they cannot get out",
+  "demo.neroruins.logs.title": "Field logs and relics",
+  "demo.neroruins.logs.try": "Right-click a Log Terminal to read it",
+  "demo.neroruins.glyphs.title": "Glyph Lock and vault",
+  "demo.neroruins.glyphs.try": "Enter the four glyphs above the door",
+  "demo.neroruins.conduits.title": "Conduits and vault",
+  "demo.neroruins.conduits.try": "Turn the conduits to join source and lock"
 }

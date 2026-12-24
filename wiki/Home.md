@@ -8,7 +8,7 @@ The Minecraft 1.20 series is supported on Fabric from 1.20 through 1.20.6, Forge
 through 1.20.4 and on 1.20.6, and NeoForge on 1.20.2 through 1.20.6. Later builds cover 1.21.1, 1.21.3, 1.21.4,
 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3 and 26.4 on all three loaders.
 
-> **Status: 0.11.0.** Everything on these pages is in the mod and covered by automated tests, but
+> **Status: 0.15.0.** Everything on these pages is in the mod and covered by automated tests, but
 > most structures have not yet been played through end to end in survival. Please report anything that
 > breaks.
 
@@ -18,7 +18,7 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 - **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2,
   26.3 or 26.4 on NeoForge, Forge or Fabric.
-- **Neroland Core 1.34.0 or later** (below 2.0), on the same loader and
+- **Neroland Core 1.37.3 or later** (below 2.0), on the same loader and
   Minecraft release.
 - **Nerospace** (optional, but needed for most ruins): every Nerospace world has a headline ruin, and the
   Halcyon Ark generates in its station dimension; see [Ruins by world](Worlds.md). Without Nerospace only
@@ -47,6 +47,7 @@ world](Worlds.md) lists what generates on each Nerospace world and how each worl
 - [Ruins by world](Worlds.md) — each world's ruins, host palettes and the palette file format.
 - [The Precursor Trail](Precursor-Trail.md) — seven Starlogs across the Nerospace worlds, the Atmosphere Core
   and the Precursor relics (needs Nerospace).
+- [Demo World](Demo-World.md) — walk through a ready-built spire, two puzzle rooms with vaults and the Sentinels.
 - [Puzzles](Puzzles.md) — the six puzzle types, Sealed Doors and vault modes.
 - [Guardians](Guardians.md) — Sentinels, Ruin Spawners and Arc Grates.
 - [Vaults and loot](Vaults-and-Loot.md) — per-player vault rolls, loot tiers, the nine relics and chart fragments.

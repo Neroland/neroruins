@@ -22,6 +22,12 @@ public final class LogTerminalBlockEntity extends BlockEntity implements MenuPro
 
     public String logId() { return logId; }
 
+    /** Gives a placed terminal its log (demo exhibit; generated terminals get theirs from the template). */
+    public void showLog(String id) {
+        logId = LogCatalog.translationPrefix(id).isPresent() ? id : "";
+        setChanged();
+    }
+
     public boolean stillValid(Player player) {
         return level != null && player.level() == level && level.getBlockEntity(worldPosition) == this
                 && player.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
