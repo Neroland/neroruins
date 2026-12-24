@@ -74,6 +74,10 @@ public final class NeroRuinsCommon {
         //    rooms (with height bands) only.
         za.co.neroland.neroruins.map.RuinsMapLayers.register();
 
+        // The mod's exhibit in Neroland Core's demo world.
+        //? if >=26.3
+        za.co.neroland.neroruins.demo.NeroRuinsDemoModule.register();
+
         // 9. NeroLink module (Core link API), LAST: the requester's own archive, expeditions, vault counts and
         //    milestones plus a static catalogue. Snapshot only, no coordinates; registration swallows its own
         //    failures so a link problem never reaches gameplay.

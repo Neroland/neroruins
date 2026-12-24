@@ -33,7 +33,11 @@
   Record; record gates `neroruins:trail/<world>` + `trail/complete`; Atmosphere Core and Precursor relics reach Nerospace
   only through `compat/nerospace/NerospaceBridge` (compileOnly on Nerospace's public `api` package, `isModLoaded` guard,
   never reflection). Host-world palettes: `worldgen/palette/` + `data/<ns>/neroruins/host_palettes/`.
-- Version: **0.13.4** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.36.0.
+- Version: **0.15.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.37.2. 0.15.0 adds
+  `demo/NeroRuinsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; it places ruin templates
+  through `GalleryCommands.pieceSettings`, so a changed `puzzle_glyph`, `puzzle_conduit`, `lattice_temple_spire_0` or
+  `bunker_antenna_dish` changes the exhibit; check it with `:fabric:26.4.1:captureDemo`). Its vaults are exhibit copies
+  (`VaultCacheBlockEntity.exhibitOnly`): never a claim row, reservation or milestone for a visitor.
 - **Development and runtime acceptance target: MC 26.3** on all three loaders.
 - Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
   has no Forge release), and Fabric** → **60 cells**, the same matrix as Neroland Core. **Java 17** for 1.20-1.20.4, **Java 21** for

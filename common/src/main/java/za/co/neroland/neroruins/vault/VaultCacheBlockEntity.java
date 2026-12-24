@@ -21,16 +21,28 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
     private boolean solved;
     /** The structure this cache belongs to, for the scoped {@code vault_claimed} milestone channel. */
     private String structure = "";
+    /** A demo-world copy: it pays out to every visitor again and again and records no claim. */
+    private boolean exhibit;
     public VaultCacheBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.VAULT_CACHE.get(), pos, state); }
     public String lootTable() { return lootTable; }
     public boolean puzzle() { return puzzle; }
     public boolean sealed() { return puzzle && !solved; }
     public String structure() { return structure; }
+    public boolean exhibit() { return exhibit; }
 
     /** Detaches a showcase copy from the world's per-structure vault counts (gallery use only). */
     public void demonstrationOnly() {
         structure = "";
         setChanged();
+    }
+
+    /**
+     * Turns this cache into a demo-world exhibit: {@link VaultRewardService} rolls its table on every use, keeps no
+     * claim or reservation and reports no milestone, so it never runs empty and stores nothing about a visitor.
+     */
+    public void exhibitOnly() {
+        exhibit = true;
+        demonstrationOnly();
     }
 
     /** Marks the room puzzle solved. World state, not personal data: it stays solved for everyone. */
@@ -67,6 +79,7 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         output.putBoolean("puzzle", puzzle);
         output.putBoolean("solved", solved);
         output.putString("structure", structure);
+        if (exhibit) output.putBoolean("exhibit", true);
     }
 
     //? if >=1.21.6 {
@@ -88,6 +101,7 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         lootTable = value.length() <= 128 && Identifier.tryParse(value) != null ? value : "";
         puzzle = input.getBooleanOr("puzzle", false);
         solved = input.getBooleanOr("solved", false);
+        exhibit = input.getBooleanOr("exhibit", false);
         String owner = input.getStringOr("structure", "");
         structure = owner.length() <= 128 && Identifier.tryParse(owner) != null ? owner : "";
     }
