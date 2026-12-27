@@ -68,7 +68,7 @@
 - **Link.** The `runs` section carries no place, seed, run id or other player.
 - **Rooms are generated.** Edit `tools/sealed_site_layout.py` (`--check`), then run `tools/build_templates.py`; art comes
   from `tools/gen_sealed_site_art.py`. `:fabric:26.4.1:playSites` plays whole sites in a real client
-  (`-Psites=1,4,5,death,restart` picks parts).
+  (`-Psites=1,4,5,death,left,restart` picks parts).
 
 ## Working rules
 

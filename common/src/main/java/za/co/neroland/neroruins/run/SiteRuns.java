@@ -25,16 +25,27 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Container;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.decoration.ItemFrame;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+//? if >=1.21.11 {
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+//?} else {
+/*import net.minecraft.world.entity.projectile.AbstractArrow;
+*///?}
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -343,13 +354,37 @@ public final class SiteRuns {
         tell(player, Component.translatable("message.neroruins.site.returned"));
     }
 
-    private static void give(ServerPlayer player, ItemStack stack) {
-        if (player.getInventory().add(stack) && stack.isEmpty()) return;
+    /** Hands a stack over. Returns what did not fit and was dropped at the player's feet, or null. */
+    @Nullable
+    private static ItemEntity give(ServerPlayer player, ItemStack stack) {
+        if (player.getInventory().add(stack) && stack.isEmpty()) return null;
         //? if >=26.3 {
-        player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
+        return player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
         //?} else {
-        /*player.drop(stack, false);
+        /*return player.drop(stack, false);
         *///?}
+    }
+
+    /** A reward for the Warden. Whoever lies dead gets it once they are back at the gate. */
+    private static void award(RunLedger ledger, SiteRun run, ServerPlayer player, ItemStack stack) {
+        if (player.isAlive()) {
+            ItemEntity dropped = give(player, stack);
+            if (dropped != null) keepFor(run, player.getUUID(), dropped);
+            return;
+        }
+        var level = player.level();
+        var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+        ItemStack.CODEC.encodeStart(ops, stack).result().ifPresent(tag -> {
+            if (tag instanceof CompoundTag compound) ledger.hold(player.getUUID(), List.of(compound));
+        });
+    }
+
+    /** Marks an item in a site as this member's: it does not vanish and is kept for them when the site closes. */
+    private static void keepFor(SiteRun run, UUID member, ItemEntity item) {
+        int place = run.members.indexOf(member);
+        if (place < 0) return;
+        item.setUnlimitedLifetime();
+        item.addTag(OWNER_TAG + place);
     }
 
     /** Everyone in the sealed-site world: marks deaths, catches falls and sends home whoever has no open site. */
@@ -365,6 +400,11 @@ public final class SiteRuns {
                 }
                 continue;
             }
+            if (row != null && row.died) {
+                // Came back to life inside, so the next death counts again.
+                row.died = false;
+                ledger.setDirty();
+            }
             boolean belongs = run != null && run.phase == SiteRun.Phase.ACTIVE
                     && SitePlacer.plotAt(player.getBlockX() + 16) == run.plot;
             if (!belongs) {
@@ -378,12 +418,9 @@ public final class SiteRuns {
 
     /** What a player just dropped by dying stays theirs: it does not vanish and is kept for them when the site closes. */
     private static void markDrops(ServerLevel site, ServerPlayer player, SiteRun run) {
-        int place = run.members.indexOf(player.getUUID());
-        if (place < 0) return;
         AABB near = player.getBoundingBox().inflate(DROP_REACH);
         for (ItemEntity item : site.getEntitiesOfClass(ItemEntity.class, near, item -> item.tickCount <= 1)) {
-            item.setUnlimitedLifetime();
-            item.addTag(OWNER_TAG + place);
+            keepFor(run, player.getUUID(), item);
         }
     }
 
@@ -590,7 +627,7 @@ public final class SiteRuns {
         for (ServerPlayer player : winners) reward(ledger, run, player, level.getRandom().nextLong());
         if (!winners.isEmpty() && level.getRandom().nextDouble() < RunRules.KEY_CHANCE) {
             ServerPlayer lucky = winners.get(level.getRandom().nextInt(winners.size()));
-            give(lucky, ExpeditionKeyItem.create(RunRules.nextTier(run.tier), level.getRandom().nextLong()));
+            award(ledger, run, lucky, ExpeditionKeyItem.create(RunRules.nextTier(run.tier), level.getRandom().nextLong()));
             winners.forEach(player -> tell(player, Component.translatable("message.neroruins.site.key",
                     RunRules.nextTier(run.tier))));
         }
@@ -601,7 +638,9 @@ public final class SiteRuns {
         Traveller row = ledger.travellerOrNew(player.getUUID());
         row.clears++;
         row.bestTier = Math.max(row.bestTier, run.tier);
-        if (NeroRuinsConfig.ROLLED_RELICS_ENABLED.get()) give(player, RolledRelicItem.create(seed, run.tier));
+        if (NeroRuinsConfig.ROLLED_RELICS_ENABLED.get()) {
+            award(ledger, run, player, RolledRelicItem.create(seed, run.tier));
+        }
         RuinMilestones.siteCleared(player, run.tier);
         player.sendSystemMessage(Component.translatable("message.neroruins.site.won").withStyle(ChatFormatting.AQUA));
     }
@@ -622,6 +661,9 @@ public final class SiteRuns {
             // Whatever players set down in rooms they were in breaks into items, which the next step stores.
             for (int i = 0; i < rooms.size(); i++) {
                 if (SiteRun.has(run.awake, i)) breakForeign(site, run, rooms.get(i));
+            }
+            for (Entity entity : site.getEntitiesOfClass(Entity.class, SitePlacer.plotBox(run), Entity::isAlive)) {
+                empty(site, run, entity);
             }
         } else if (run.step == 1) {
             storeItems(site, ledger, run);
@@ -649,6 +691,36 @@ public final class SiteRuns {
                     && !unopened(site, found)) {
                 site.destroyBlock(found.getBlockPos(), true);
             }
+        }
+    }
+
+    /** Pets and other tame company go out to the gate; whatever holds items lets go of them. */
+    private static void empty(ServerLevel site, SiteRun run, Entity entity) {
+        if (entity instanceof Mob && (!(entity instanceof Enemy) || entity instanceof OwnableEntity)) {
+            ServerLevel outside = level(site.getServer(), run.gate.dimension());
+            if (outside == null) return;
+            double x = run.gate.x() + 0.5;
+            double y = run.gate.y() + 1.0;
+            double z = run.gate.z() + 0.5;
+            //? if >=1.21.2 {
+            entity.teleportTo(outside, x, y, z, java.util.Set.of(), entity.getYRot(), entity.getXRot(), true);
+            //?} else {
+            /*entity.teleportTo(outside, x, y, z, java.util.Set.of(), entity.getYRot(), entity.getXRot());
+            *///?}
+        } else if (entity instanceof Container || entity instanceof ItemFrame || entity instanceof ArmorStand) {
+            entity.hurtServer(site, site.damageSources().explosion(null, null), 100.0F);
+        } else if (entity instanceof AbstractArrow thrown && thrown.pickup == AbstractArrow.Pickup.ALLOWED) {
+            //? if >=1.20.5 {
+            ItemStack stack = thrown.getPickupItemStackOrigin().copy();
+            //?} else {
+            /*CompoundTag saved = thrown.saveWithoutId(new CompoundTag());
+            ItemStack stack = ItemStack.of(saved.getCompound(saved.contains("item") ? "item" : "Trident"));
+            *///?}
+            // Tridents, not every arrow that missed.
+            if (!stack.isDamageableItem()) return;
+            ItemEntity item = new ItemEntity(site, thrown.getX(), thrown.getY(), thrown.getZ(), stack);
+            if (thrown.getOwner() instanceof Player thrower) keepFor(run, thrower.getUUID(), item);
+            site.addFreshEntity(item);
         }
     }
 

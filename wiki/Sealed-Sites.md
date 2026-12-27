@@ -153,8 +153,10 @@ The normal Minecraft rules apply, and after you respawn you are brought back to 
 site and do not disappear while it is open, so you can go back in for them. When the site closes, whatever is left is
 kept for you and handed over once you are outside.
 
-Other items left lying in the site go to the player who opened the gate, and so do the contents of chests somebody
-placed there. Plain blocks you place are lost. Rewards you left in a vault cache because your inventory was full are
+Other items left lying in the site go to the player who opened the gate, and so do the contents of chests, chest
+minecarts, item frames and armour stands somebody placed there. A thrown trident goes back to its thrower. Pets left inside
+come out at the gate. Plain blocks you place are lost. If you are dead when the Warden falls, your relic is handed over at
+the gate. Rewards you left in a vault cache because your inventory was full are
 kept for you too. Kept items wait for as long as your sealed site record lasts (a year after your last visit by default).
 
 ## For servers

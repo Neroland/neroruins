@@ -105,7 +105,7 @@ if (nerolandNode.mc == "26.4.1") {
 
     // Whole sealed sites played in a real game (run/SealedSiteClientGameTest); same rules as captureGallery.
     //   ./gradlew :fabric:26.4.1:playSites          (pictures go to build/site-capture/)
-    //   -Psites=1,4,5,death,restart plays only those parts
+    //   -Psites=1,4,5,death,left,restart plays only those parts
     val siteOutDir = layout.buildDirectory.dir("site-capture")
     tasks.register("playSites") {
         group = "gallery"

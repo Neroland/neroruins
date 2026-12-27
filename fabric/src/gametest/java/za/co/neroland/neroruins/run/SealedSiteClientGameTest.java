@@ -24,6 +24,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -42,6 +44,7 @@ import za.co.neroland.neroruins.guardian.RuinSpawnerBlockEntity;
 import za.co.neroland.neroruins.guardian.WardenSentinel;
 import za.co.neroland.neroruins.puzzle.PuzzleUnlock;
 import za.co.neroland.neroruins.registry.ModBlocks;
+import za.co.neroland.neroruins.registry.ModEntities;
 import za.co.neroland.neroruins.relic.RolledRelicItem;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
 
@@ -78,6 +81,7 @@ public final class SealedSiteClientGameTest implements FabricClientGameTest {
         if (part("4")) clear(4, SEEDS[1], true);
         if (part("5")) clear(5, SEEDS[2], true);
         if (part("death")) dieAndComeBack();
+        if (part("left")) leaveThingsBehind();
         if (part("restart")) leaveTheGameInside();
 
         world.close();
@@ -369,6 +373,59 @@ public final class SealedSiteClientGameTest implements FabricClientGameTest {
                 && count(player(server), Items.IRON_SWORD) == 1);
         act(server -> check(row(server).heldStacks() == 0, "nothing is kept twice"));
         wait("the site is taken down", 3_000, server -> RunLedger.get(server).runs().isEmpty());
+    }
+
+    /** The Warden falls while the player lies dead, and the site closes on things that hold items and on a pet. */
+    private void leaveThingsBehind() {
+        open(2, 78L);
+        walkIn();
+        act(server -> {
+            ServerPlayer player = player(server);
+            player.getInventory().clearContent();
+            BlockPos at = SitePlacer.arrival(run(server));
+            summon(server, "chest_minecart", at, "{Items:[{Slot:0b,id:\"minecraft:emerald\",count:5}]}");
+            summon(server, "item_frame", at.east(), "{Facing:1b,Item:{id:\"minecraft:clock\",count:1}}");
+            summon(server, "armor_stand", at.west(), "{equipment:{head:{id:\"minecraft:golden_helmet\",count:1}}}");
+            summon(server, "trident", at, "{pickup:1b,item:{id:\"minecraft:trident\",count:1}}");
+            summon(server, "wolf", at, "{Owner:\"" + player.getUUID() + "\",Sitting:1b}");
+        });
+        game().waitTicks(20);
+        act(server -> {
+            ServerPlayer player = player(server);
+            player.setHealth(1.0F);
+            player.hurtServer((ServerLevel) player.level(), player.level().damageSources().generic(), 1_000.0F);
+            WardenSentinel warden = ModEntities.WARDEN_SENTINEL.get().create(player.level(), EntitySpawnReason.COMMAND);
+            warden.snapTo(player.position());
+            WardenSentinel.defeatListener.accept((ServerLevel) player.level(), warden);
+            check(run(server).won, "the site is won");
+            check(row(server).heldStacks() >= 1, "the reward waits for the dead player");
+        });
+        game().waitTicks(20);
+        game().runOnClient(mc -> {
+            mc.player.respawn();
+            mc.setScreenAndShow(null);
+        });
+        wait("the reward is handed over at the gate", 400, server -> player(server).isAlive() && relics(player(server)) == 1);
+        act(server -> run(server).emptyTicks = 1_000_000);
+        wait("what was left behind comes back", 3_000, server -> count(player(server), Items.EMERALD) == 5
+                && count(player(server), Items.CLOCK) == 1 && count(player(server), Items.GOLDEN_HELMET) == 1
+                && count(player(server), Items.TRIDENT) == 1);
+        act(server -> check(server.overworld().getEntitiesOfClass(Wolf.class, new AABB(CORE).inflate(8.0)).size() == 1,
+                "the pet is at the gate"));
+        wait("the site is taken down", 3_000, server -> RunLedger.get(server).runs().isEmpty());
+    }
+
+    private static void summon(MinecraftServer server, String entity, BlockPos at, String data) {
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "execute in neroruins:sealed_site run"
+                + " summon " + entity + " " + at.getX() + " " + at.getY() + " " + at.getZ() + " " + data);
+    }
+
+    private static int relics(ServerPlayer player) {
+        int relics = 0;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+            if (player.getInventory().getItem(i).getItem() instanceof RolledRelicItem) relics++;
+        }
+        return relics;
     }
 
     private void leaveTheGameInside() {
