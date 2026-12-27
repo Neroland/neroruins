@@ -7,8 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-27
+
+### Fixed
+
+- On Forge for Minecraft 1.21.8 and 1.21.10, a newly generated chunk with a vault or a ruin spawner could fail to save when
+  another mod adds data to blocks. The fix is in Neroland Core 1.39.1, which this version requires.
+
 ### Changed
 
+- Requires Neroland Core 1.39.1.
+- Updated Nerospace (optional) to 2.24.0.
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.
