@@ -206,6 +206,26 @@ class LatticeTempleTest(unittest.TestCase):
 
     # -- encoding and connectors
 
+    def test_every_citadel_plaza_has_a_gate_a_few_frames_short(self):
+        ring = [(dx, y) for dx in range(-2, 3) for y in range(5) if (abs(dx) == 2 or y in (0, 4)) and (dx, y) != (0, 0)]
+        for variant in range(3):
+            spec = load_specs()[f"lattice_temple_citadel_hub_{variant}"]
+            grid = cells(spec)
+            cores = [pos for pos, block in grid.items() if block_id(block) == "neroruins:precursor_gate_core"]
+            self.assertEqual(1, len(cores))
+            x, y, z = cores[0]
+            core = next(fill["block"] for fill in spec["fills"]
+                        if block_id(fill["block"]) == "neroruins:precursor_gate_core")
+            self.assertEqual("false", core["properties"]["open"], "a world gate leads nowhere yet")
+            standing = [at for at in ring
+                        if block_id(grid[(x + at[0], y + at[1], z)]) == "neroruins:precursor_gate_frame"]
+            self.assertIn(len(ring) - len(standing), (2, 3))
+            for dx in range(-1, 2):
+                for up in range(1, 4):
+                    self.assertEqual("minecraft:air", block_id(grid[(x + dx, y + up, z)]), "the opening is clear")
+            frames = [pos for pos, block in grid.items() if block_id(block) == "neroruins:precursor_gate_frame"]
+            self.assertEqual(len(standing) + 1, len(frames), "one fallen frame lies on the plaza")
+
     def test_every_template_builds_and_connectors_sit_on_their_faces(self):
         def misplaced(spec):
             sx, sy, sz = spec["size"]

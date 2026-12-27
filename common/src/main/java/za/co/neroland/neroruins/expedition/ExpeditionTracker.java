@@ -17,6 +17,8 @@ import za.co.neroland.neroruins.config.NeroRuinsConfig;
 import za.co.neroland.neroruins.data.ClaimLedger;
 import za.co.neroland.neroruins.data.ExpeditionRecord;
 import za.co.neroland.neroruins.progression.RuinMilestones;
+import za.co.neroland.neroruins.run.RunLedger;
+import za.co.neroland.neroruins.run.SiteRuns;
 import za.co.neroland.neroruins.worldgen.structure.ComplexHub;
 
 /**
@@ -38,6 +40,8 @@ public final class ExpeditionTracker {
         if (ticks % za.co.neroland.neroruins.trail.PrecursorRelics.INTERVAL == 0) {
             za.co.neroland.neroruins.trail.PrecursorRelics.tick(server);
         }
+        za.co.neroland.neroruins.relic.RolledRelics.tick(server);
+        SiteRuns.tick(server);
         if (ticks % CHECK_INTERVAL != 0) return;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (!player.isSpectator()) check(player);
@@ -57,6 +61,11 @@ public final class ExpeditionTracker {
             ClaimLedger.applyRetention(server, now, NeroRuinsConfig.CLAIM_RETENTION_DAYS.get());
         } catch (RuntimeException failure) {
             NeroRuinsCommon.LOGGER.warn("[NeroRuins] Claim retention failed ({})", failure.getClass().getName());
+        }
+        try {
+            RunLedger.applyRetention(server, now, NeroRuinsConfig.EXPEDITION_RETENTION_DAYS.get());
+        } catch (RuntimeException failure) {
+            NeroRuinsCommon.LOGGER.warn("[NeroRuins] Sealed-site retention failed ({})", failure.getClass().getName());
         }
     }
 

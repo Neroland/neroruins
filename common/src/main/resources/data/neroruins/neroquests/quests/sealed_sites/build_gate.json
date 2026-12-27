@@ -1,0 +1,23 @@
+{
+  "title": "quest.neroruins.sealed_sites.build_gate.title",
+  "description": "quest.neroruins.sealed_sites.build_gate.desc",
+  "icon": "neroruins:precursor_gate_core",
+  "objectives": [
+    {
+      "type": "neroquests:craft_item",
+      "item": "neroruins:precursor_gate_core",
+      "count": 1
+    },
+    {
+      "type": "neroquests:craft_item",
+      "item": "neroruins:precursor_gate_frame",
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 100
+    }
+  ]
+}

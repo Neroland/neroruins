@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "icon": "neroruins:expedition_key_1",
+  "tier": "silver",
+  "trigger": {
+    "type": "nero_event",
+    "event": "gate",
+    "gate": "neroruins:first_site_cleared"
+  },
+  "hidden": false,
+  "title": "trophy.neroruins.first_site_cleared.title",
+  "description": "trophy.neroruins.first_site_cleared.description",
+  "requires_mod": "neroruins",
+  "category": "neroruins",
+  "order": 300
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "neroruins:expedition_key_1",
+    "neroruins:data_shard",
+    "#c:plates/nero_alloy",
+    "#c:plates/nero_alloy",
+    "minecraft:amethyst_block"
+  ],
+  "result": {
+    "id": "neroruins:expedition_key_2",
+    "count": 1
+  }
+}

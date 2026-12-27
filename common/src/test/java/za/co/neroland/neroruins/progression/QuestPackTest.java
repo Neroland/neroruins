@@ -47,6 +47,8 @@ class QuestPackTest {
         for (String chapter : LogCatalog.chapters()) gates.add(RuinMilestones.codexGate(chapter).toString());
         for (TrailWorld world : TrailWorld.values()) gates.add(RuinMilestones.trailGate(world).toString());
         gates.add(RuinMilestones.TRAIL_COMPLETE.toString());
+        gates.addAll(Set.of(RuinMilestones.FIRST_SITE.toString(), RuinMilestones.SITE_TIER_3.toString(),
+                RuinMilestones.SITE_TIER_5.toString()));
         return gates;
     }
 
@@ -60,7 +62,7 @@ class QuestPackTest {
     }
 
     /** The chapters NeroRuins ships; each has a folder of the same name under {@code quests/}. */
-    private static final List<String> CHAPTERS = List.of("expedition_notes", "precursor_trail");
+    private static final List<String> CHAPTERS = List.of("expedition_notes", "precursor_trail", "sealed_sites");
 
     private static Map<String, JsonObject> quests() throws IOException, URISyntaxException {
         Map<String, JsonObject> quests = new LinkedHashMap<>();
@@ -187,6 +189,8 @@ class QuestPackTest {
                             + objective.get("tag").getAsString().substring("neroruins:".length()) + ".json");
                     case "neroquests:collect_item" -> json(ROOT + "tags/item/"
                             + objective.get("tag").getAsString().substring("neroruins:".length()) + ".json");
+                    case "neroquests:craft_item" -> json(ROOT + "recipe/"
+                            + objective.get("item").getAsString().substring("neroruins:".length()) + ".json");
                     default -> throw new AssertionError(entry.getKey() + ": unchecked objective type " + objective.get("type"));
                 }
             }
@@ -204,6 +208,29 @@ class QuestPackTest {
             assertTrue(lang.has(quest.get("title").getAsString()), quest.get("title").getAsString());
             assertTrue(lang.has(quest.get("description").getAsString()), quest.get("description").getAsString());
         }
+    }
+
+    @Test
+    void everyTrophyWaitsOnAShippedGateAndHasItsStrings() throws Exception {
+        JsonObject lang = json("/assets/neroruins/lang/en_us.json");
+        Set<String> gates = new HashSet<>();
+        Path dir = Path.of(QuestPackTest.class.getResource(ROOT + "neroland_trophies").toURI());
+        try (Stream<Path> files = Files.list(dir)) {
+            for (Path file : files.sorted().toList()) {
+                JsonObject trophy = json(ROOT + "neroland_trophies/" + file.getFileName());
+                assertTrue(lang.has(trophy.get("title").getAsString()), trophy.toString());
+                assertTrue(lang.has(trophy.get("description").getAsString()), trophy.toString());
+                assertTrue(lang.has("nerotrophies.category." + trophy.get("category").getAsString()));
+                assertTrue(Set.of("bronze", "silver", "gold", "nero").contains(trophy.get("tier").getAsString()));
+                String icon = trophy.get("icon").getAsString().substring("neroruins:".length());
+                json("/assets/neroruins/items/" + icon + ".json");
+                String gate = trophy.getAsJsonObject("trigger").get("gate").getAsString();
+                json(ROOT + "neroland_gates/" + gate.substring("neroruins:".length()) + ".json");
+                gates.add(gate);
+            }
+        }
+        assertEquals(Set.of(RuinMilestones.FIRST_SITE.toString(), RuinMilestones.SITE_TIER_3.toString(),
+                RuinMilestones.SITE_TIER_5.toString()), gates);
     }
 
     @Test

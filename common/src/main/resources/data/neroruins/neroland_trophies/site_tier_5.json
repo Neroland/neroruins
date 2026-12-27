@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "icon": "neroruins:expedition_key_5",
+  "tier": "nero",
+  "trigger": {
+    "type": "nero_event",
+    "event": "gate",
+    "gate": "neroruins:site_tier_5"
+  },
+  "hidden": false,
+  "title": "trophy.neroruins.site_tier_5.title",
+  "description": "trophy.neroruins.site_tier_5.description",
+  "requires_mod": "neroruins",
+  "category": "neroruins",
+  "order": 320
+}

@@ -29,19 +29,28 @@ public final class PuzzleSeedProcessor implements StructureProcessor {
 //?} else {
 /*public final class PuzzleSeedProcessor extends StructureProcessor {
 *///?}
-    public static final PuzzleSeedProcessor INSTANCE = new PuzzleSeedProcessor();
+    public static final PuzzleSeedProcessor INSTANCE = new PuzzleSeedProcessor(0L);
     public static final MapCodec<PuzzleSeedProcessor> CODEC = MapCodec.unit(INSTANCE);
 
-    private PuzzleSeedProcessor() { }
+    private final long salt;
+
+    private PuzzleSeedProcessor(long salt) {
+        this.salt = salt;
+    }
+
+    /** For rooms on ground that is used again: another salt gives the same place another answer. Never saved. */
+    public static PuzzleSeedProcessor salted(long salt) {
+        return new PuzzleSeedProcessor(salt);
+    }
 
     /**
      * {@code anchor} is the placed piece's origin: the same for every block of one room, so a clue and its lock
      * agree on the answer. Per-block scrambles use the block's own final position instead.
      */
-    static StructureTemplate.StructureBlockInfo seed(LevelReader level, BlockPos anchor,
+    static StructureTemplate.StructureBlockInfo seed(LevelReader level, long salt, BlockPos anchor,
             StructureTemplate.StructureBlockInfo current) {
         if (current == null) return null;
-        long seed = level instanceof WorldGenLevel generating ? generating.getSeed() : 0L;
+        long seed = salt ^ (level instanceof WorldGenLevel generating ? generating.getSeed() : 0L);
         BlockState state = current.state();
         BlockState result = state;
         CompoundTag nbt = current.nbt();
@@ -78,7 +87,7 @@ public final class PuzzleSeedProcessor implements StructureProcessor {
     @Override
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos target, BlockPos reference,
             BlockPos templateRelative, StructureTemplate.StructureBlockInfo current, StructurePlaceSettings settings) {
-        return seed(level, target, current);
+        return seed(level, salt, target, current);
     }
 
     @Override
@@ -88,7 +97,7 @@ public final class PuzzleSeedProcessor implements StructureProcessor {
     public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos target, BlockPos reference,
             StructureTemplate.StructureBlockInfo original, StructureTemplate.StructureBlockInfo current,
             StructurePlaceSettings settings) {
-        return seed(level, target, current);
+        return seed(level, salt, target, current);
     }
 
     @Override

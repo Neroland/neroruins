@@ -120,6 +120,19 @@ public class Sentinel extends Monster {
         this.playSound(SoundEvents.IRON_GOLEM_STEP, 0.6F, 1.4F);
     }
 
+    /** A Sentinel the Warden called is part of its fight: it leaves nothing, or a long fight would pay for itself. */
+    @Override
+    //? if >=1.21 {
+    protected void dropAllDeathLoot(net.minecraft.server.level.ServerLevel level,
+            net.minecraft.world.damagesource.DamageSource source) {
+        if (!this.entityTags().contains(WardenSentinel.SUMMONED_TAG)) super.dropAllDeathLoot(level, source);
+    }
+    //?} else {
+    /*protected void dropAllDeathLoot(net.minecraft.world.damagesource.DamageSource source) {
+        if (!this.entityTags().contains(WardenSentinel.SUMMONED_TAG)) super.dropAllDeathLoot(source);
+    }
+    *///?}
+
     /** Wind-up, then a hitscan arc at the target. Rooted while charging so the tell is readable. */
     static final class ChargedShotGoal extends Goal {
         private final Sentinel sentinel;

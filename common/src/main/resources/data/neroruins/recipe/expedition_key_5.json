@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "neroruins:expedition_key_4",
+    "neroruins:data_shard",
+    "neroruins:data_shard",
+    "neroruins:data_shard",
+    "#c:ingots/starsteel",
+    "#c:ingots/starsteel",
+    "#c:gems/void_crystal",
+    "#c:gems/void_crystal"
+  ],
+  "result": {
+    "id": "neroruins:expedition_key_5",
+    "count": 1
+  }
+}

@@ -29,12 +29,16 @@ public final class ArchiveExport {
             Map<ClaimLedger.Location, Long> claims, Map<ClaimLedger.Location, ClaimLedger.Reservation> reservations,
             java.util.List<ExpeditionRecord.Discovery> expeditions, java.util.List<ExpeditionRecord.Chart> charts)
             throws IOException {
+        return write(worldRoot, player, document(archive, claims, reservations, expeditions, charts));
+    }
+
+    /** Writes a finished {@link #document} to the player's export file. */
+    public static Path write(Path worldRoot, UUID player, JsonObject document) throws IOException {
         Path directory = directory(worldRoot, true);
         Path output = directory.resolve(player + ".json");
         JsonObject root = new JsonObject();
         root.addProperty("player", player.toString());
-        document(archive, claims, reservations, expeditions, charts).entrySet()
-                .forEach(entry -> root.add(entry.getKey(), entry.getValue()));
+        document.entrySet().forEach(entry -> root.add(entry.getKey(), entry.getValue()));
         String json = new GsonBuilder().setPrettyPrinting().create().toJson(root) + "\n";
         Files.writeString(output, json, StandardCharsets.UTF_8, StandardOpenOption.CREATE,
                 StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE, LinkOption.NOFOLLOW_LINKS);
@@ -50,6 +54,16 @@ public final class ArchiveExport {
             Map<ClaimLedger.Location, Long> claims, Map<ClaimLedger.Location, ClaimLedger.Reservation> reservations,
             java.util.List<ExpeditionRecord.Discovery> expeditions) {
         return document(archive, claims, reservations, expeditions, java.util.List.of());
+    }
+
+    /** As above, plus the player's sealed-site row, or null when they have none. */
+    public static JsonObject document(Map<String, Long> archive,
+            Map<ClaimLedger.Location, Long> claims, Map<ClaimLedger.Location, ClaimLedger.Reservation> reservations,
+            java.util.List<ExpeditionRecord.Discovery> expeditions, java.util.List<ExpeditionRecord.Chart> charts,
+            @org.jetbrains.annotations.Nullable JsonObject runs) {
+        JsonObject root = document(archive, claims, reservations, expeditions, charts);
+        if (runs != null) root.add("sealed_sites", runs);
+        return root;
     }
 
     /** As above, plus the trail charts a decoded Starlog wrote into the player's Expedition Record. */

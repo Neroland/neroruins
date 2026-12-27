@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -22,6 +23,8 @@ import za.co.neroland.neroruins.data.ClaimLedger;
 import za.co.neroland.neroruins.data.ExpeditionRecord;
 import za.co.neroland.neroruins.lore.LogCatalog;
 import za.co.neroland.neroruins.progression.RuinMilestones;
+import za.co.neroland.neroruins.run.RunRules;
+import za.co.neroland.neroruins.run.Twist;
 
 /**
  * The link module answers for the requesting player only, never writes a coordinate, a UUID or a held reward's
@@ -38,6 +41,7 @@ class RuinsLinkTest {
         final Map<UUID, Map<ClaimLedger.Location, Long>> claims = new HashMap<>();
         final Map<UUID, Map<ClaimLedger.Location, ClaimLedger.Reservation>> held = new HashMap<>();
         final Map<UUID, Set<Identifier>> gates = new HashMap<>();
+        final Map<UUID, Runs> runs = new HashMap<>();
         final Set<UUID> asked = new HashSet<>();
 
         @Override
@@ -69,6 +73,12 @@ class RuinsLinkTest {
             asked.add(player);
             return gates.getOrDefault(player, Set.of()).contains(gate);
         }
+
+        @Override
+        public Runs runs(UUID player) {
+            asked.add(player);
+            return runs.getOrDefault(player, Runs.NONE);
+        }
     }
 
     private static Store populated() {
@@ -87,6 +97,9 @@ class RuinsLinkTest {
                 new ClaimLedger.Reservation("neroruins:chests/bunker_vault", 150L, null, List.of(item))));
         store.gates.put(ASKER, Set.of(RuinMilestones.FIRST_LOG));
         store.gates.put(OTHER, Set.of(RuinMilestones.FIRST_VAULT, RuinMilestones.TEMPLE_CLEARED));
+        store.runs.put(ASKER, new RuinsLinkSource.Runs(2, 4, 3, Optional.of(new RuinsLinkSource.Inside(3,
+                EnumSet.of(Twist.values()[1], Twist.values()[0]), 21 * RunRules.TICKS_PER_MINUTE + 5, true, 2))));
+        store.runs.put(OTHER, new RuinsLinkSource.Runs(5, 987654, 0, Optional.empty()));
         return store;
     }
 
@@ -106,6 +119,7 @@ class RuinsLinkTest {
         assertFalse(json.contains("mars.1"));
         assertFalse(json.contains("nerospace:mars"));
         assertFalse(json.contains("survey_lab\",\"size_class\""));
+        assertFalse(json.contains("987654"));
         assertFalse(json.contains(OTHER.toString()));
         assertFalse(json.contains(ASKER.toString()));
     }
@@ -144,6 +158,37 @@ class RuinsLinkTest {
         JsonObject milestones = provider.snapshot(ASKER, RuinsLinkModule.SECTION_MILESTONES, Map.of());
         assertEquals(1, milestones.get("open").getAsInt());
         assertEquals(RuinsLinkJson.milestoneGates().size(), milestones.get("total").getAsInt());
+    }
+
+    @Test
+    void runsHoldOnlyCountsAndTheOpenSite() {
+        RuinsLinkSnapshots provider = new RuinsLinkSnapshots(populated());
+        JsonObject runs = provider.snapshot(ASKER, RuinsLinkModule.SECTION_RUNS, Map.of());
+        assertEquals(Set.of("best_tier", "clears", "waiting_stacks", "in_site", "site"), runs.keySet());
+        assertEquals(2, runs.get("best_tier").getAsInt());
+        assertEquals(4, runs.get("clears").getAsInt());
+        assertEquals(3, runs.get("waiting_stacks").getAsInt());
+        assertTrue(runs.get("in_site").getAsBoolean());
+
+        JsonObject site = runs.getAsJsonObject("site");
+        assertEquals(Set.of("tier", "twists", "minutes_left", "warden_beaten", "party_size"), site.keySet());
+        assertEquals(3, site.get("tier").getAsInt());
+        assertEquals(2, site.getAsJsonArray("twists").size());
+        assertEquals(RuinsLinkJson.twistId(Twist.values()[0]), site.getAsJsonArray("twists").get(0).getAsString());
+        assertEquals(21, site.get("minutes_left").getAsInt());
+        assertTrue(site.get("warden_beaten").getAsBoolean());
+        assertEquals(2, site.get("party_size").getAsInt());
+
+        JsonObject outside = provider.snapshot(UUID.randomUUID(), RuinsLinkModule.SECTION_RUNS, Map.of());
+        assertFalse(outside.get("in_site").getAsBoolean());
+        assertFalse(outside.has("site"));
+        assertEquals(0, outside.get("best_tier").getAsInt());
+    }
+
+    @Test
+    void theSchemaMovedWithTheRunsSection() {
+        assertEquals(2, RuinsLinkModule.SCHEMA_VERSION);
+        assertTrue(RuinsLinkModule.SECTIONS.contains("runs"));
     }
 
     @Test

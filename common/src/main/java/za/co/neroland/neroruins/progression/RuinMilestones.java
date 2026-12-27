@@ -37,6 +37,8 @@ import za.co.neroland.neroruins.lore.LogCatalog;
  *       <td>a player decodes that world's Starlog at a Log Terminal (one gate per trail world)</td></tr>
  *   <tr><td>{@code neroruins:trail/complete}</td><td>{@link #trailComplete}</td>
  *       <td>a player claims the Precursor Origin Vault on Pluto</td></tr>
+ *   <tr><td>{@code neroruins:first_site_cleared}, {@code site_tier_3}, {@code site_tier_5}</td>
+ *       <td>{@link #siteCleared}</td><td>a player is inside when a sealed site's Warden falls</td></tr>
  * </table>
  *
  * <p>Opening an already-open gate is a no-op in Core, so callers need not de-duplicate.
@@ -69,6 +71,13 @@ public final class RuinMilestones {
 
     /** Record gate: a player claimed the Precursor Origin Vault, the end of the Precursor Trail. */
     public static final Identifier TRAIL_COMPLETE = id("trail/complete");
+
+    /** Record gate: a player cleared their first sealed site. */
+    public static final Identifier FIRST_SITE = id("first_site_cleared");
+    /** Record gate: a player cleared a sealed site of tier 3 or higher. */
+    public static final Identifier SITE_TIER_3 = id("site_tier_3");
+    /** Record gate: a player cleared a sealed site of tier 5. */
+    public static final Identifier SITE_TIER_5 = id("site_tier_5");
 
     /** The ruin families that each have a {@code neroruins:discovered/<family>} record gate. */
     public static final java.util.List<String> FAMILIES = java.util.List.of(
@@ -146,6 +155,13 @@ public final class RuinMilestones {
     /** Records that {@code player} claimed the Precursor Origin Vault (opens {@link #TRAIL_COMPLETE}). */
     public static void trailComplete(ServerPlayer player) {
         open(player, TRAIL_COMPLETE);
+    }
+
+    /** Records that {@code player} was inside when the Warden of a sealed site of this tier fell. */
+    public static void siteCleared(ServerPlayer player, int tier) {
+        open(player, FIRST_SITE);
+        if (tier >= 3) open(player, SITE_TIER_3);
+        if (tier >= 5) open(player, SITE_TIER_5);
     }
 
     /**

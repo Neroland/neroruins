@@ -47,6 +47,7 @@ public final class ModCreativeTab {
                         for (var egg : ModItems.SENTINEL_EGGS) {
                             accept(output, egg);
                         }
+                        accept(output, ModItems.WARDEN_SENTINEL_EGG);
                         accept(output, ModItems.EXPEDITION_MAP);
                         accept(output, ModItems.SURVEY_SCANNER);
                         for (var relic : ModItems.RELICS) {
@@ -58,6 +59,15 @@ public final class ModCreativeTab {
                             acceptStack(output, () -> za.co.neroland.neroruins.item.StarlogItem.of(world));
                         }
                         for (var relic : ModItems.PRECURSOR_RELICS) {
+                            accept(output, relic);
+                        }
+                        accept(output, ModItems.RELIC_BENCH);
+                        accept(output, ModItems.PRECURSOR_GATE_CORE);
+                        accept(output, ModItems.PRECURSOR_GATE_FRAME);
+                        for (var expeditionKey : ModItems.EXPEDITION_KEYS) {
+                            accept(output, expeditionKey);
+                        }
+                        for (var relic : ModItems.ROLLED_RELICS) {
                             accept(output, relic);
                         }
                         for (String id : LogCatalog.ids()) {

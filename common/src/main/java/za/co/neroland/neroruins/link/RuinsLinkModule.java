@@ -23,9 +23,9 @@ import za.co.neroland.neroruins.telemetry.NeroRuinsTelemetry;
  * <h2>Privacy (POPIA/GDPR)</h2>
  *
  * <p><b>Own data only.</b> Every player section is read from the requesting player's own rows in the stores the
- * mod already keeps ({@code PlayerArchive}, {@code ExpeditionRecord}, {@code ClaimLedger}) and their own
- * Neroland Core record gates. No coordinates are sent, not even the requester's own: a ruin is named by its
- * structure type, family, size class and world. Nothing carries another player's UUID, name or records, and no
+ * mod already keeps ({@code PlayerArchive}, {@code ExpeditionRecord}, {@code ClaimLedger}, {@code RunLedger})
+ * and their own Neroland Core record gates. No coordinates are sent, not even the requester's own: a ruin is named by its
+ * structure type, family, size class and world, and a sealed site by its tier only. Nothing carries another player's UUID, name or records, and no
  * section lists ruins, vaults or bases across players. The {@code catalogue} section is static mod data.
  *
  * <p><b>No new store.</b> The module reads the live stores and keeps nothing itself, so Core's
@@ -40,7 +40,7 @@ public final class RuinsLinkModule {
     public static final String MODULE_ID = NeroRuinsCommon.MOD_ID;
 
     /** The snapshot schema revision. Bump on any change to a section's shape. */
-    public static final int SCHEMA_VERSION = 1;
+    public static final int SCHEMA_VERSION = 2;
 
     /** Section: ruin families, size classes, loot tiers and Codex chapters. Static, no player data. */
     public static final String SECTION_CATALOGUE = "catalogue";
@@ -57,9 +57,13 @@ public final class RuinsLinkModule {
     /** Section: which of NeroRuins' record gates the requester has opened. */
     public static final String SECTION_MILESTONES = "milestones";
 
+    /** Section: the requester's own sealed site record, and the site they are in now, without any place. */
+    public static final String SECTION_RUNS = "runs";
+
     /** Every section, in discovery order. */
     public static final List<String> SECTIONS = List.of(
-            SECTION_CATALOGUE, SECTION_ARCHIVE, SECTION_EXPEDITIONS, SECTION_VAULTS, SECTION_MILESTONES);
+            SECTION_CATALOGUE, SECTION_ARCHIVE, SECTION_EXPEDITIONS, SECTION_VAULTS, SECTION_MILESTONES,
+            SECTION_RUNS);
 
     private RuinsLinkModule() {
     }

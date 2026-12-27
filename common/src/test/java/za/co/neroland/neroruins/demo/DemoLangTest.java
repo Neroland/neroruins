@@ -21,7 +21,7 @@ class DemoLangTest {
             var lang = JsonParser.parseReader(new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
             for (String key : List.of("name", "guide.1", "guide.2", "guide.3", "guide.4", "spire.title", "spire.try",
                     "guardians.title", "guardians.try", "logs.title", "logs.try", "glyphs.title", "glyphs.try",
-                    "conduits.title", "conduits.try")) {
+                    "conduits.title", "conduits.try", "gate.title", "gate.try")) {
                 String full = "demo.neroruins." + key;
                 assertTrue(lang.has(full), full);
                 assertTrue(lang.get(full).getAsString().length() <= MAX_LINE, full);

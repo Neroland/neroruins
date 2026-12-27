@@ -23,6 +23,8 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
     private String structure = "";
     /** A demo-world copy: it pays out to every visitor again and again and records no claim. */
     private boolean exhibit;
+    /** Mixed into the reward roll of a cache on ground that is used again; 0 for every other cache. */
+    private long salt;
     public VaultCacheBlockEntity(BlockPos pos, BlockState state) { super(ModBlockEntities.VAULT_CACHE.get(), pos, state); }
     public String lootTable() { return lootTable; }
     public boolean puzzle() { return puzzle; }
@@ -43,6 +45,15 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
     public void exhibitOnly() {
         exhibit = true;
         demonstrationOnly();
+    }
+
+    public long salt() { return salt; }
+
+    /** A sealed site's cache: the table for its tier, and a salt so the next site on this ground rolls anew. */
+    public void prepare(String table, long rollSalt) {
+        lootTable = table;
+        salt = rollSalt;
+        setChanged();
     }
 
     /** Marks the room puzzle solved. World state, not personal data: it stays solved for everyone. */
@@ -80,6 +91,7 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         output.putBoolean("solved", solved);
         output.putString("structure", structure);
         if (exhibit) output.putBoolean("exhibit", true);
+        if (salt != 0L) output.putLong("salt", salt);
     }
 
     //? if >=1.21.6 {
@@ -102,6 +114,7 @@ public final class VaultCacheBlockEntity extends BlockEntity implements MenuProv
         puzzle = input.getBooleanOr("puzzle", false);
         solved = input.getBooleanOr("solved", false);
         exhibit = input.getBooleanOr("exhibit", false);
+        salt = input.getLongOr("salt", 0L);
         String owner = input.getStringOr("structure", "");
         structure = owner.length() <= 128 && Identifier.tryParse(owner) != null ? owner : "";
     }

@@ -42,6 +42,9 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlac
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.AABB;
 import za.co.neroland.neroruins.NeroRuinsCommon;
+import za.co.neroland.neroruins.gate.PrecursorGateBlockEntity;
+import za.co.neroland.neroruins.gate.PrecursorGates;
+import za.co.neroland.neroruins.guardian.WardenSentinel;
 import za.co.neroland.neroruins.lattice.GlyphStoneBlock;
 import za.co.neroland.neroruins.lore.LogCatalog;
 import za.co.neroland.neroruins.puzzle.BallastPlateBlock;
@@ -51,6 +54,8 @@ import za.co.neroland.neroruins.puzzle.SealedDoorBlock;
 import za.co.neroland.neroruins.registry.ModBlocks;
 import za.co.neroland.neroruins.registry.ModEntities;
 import za.co.neroland.neroruins.registry.ModItems;
+import za.co.neroland.neroruins.relic.RelicFamily;
+import za.co.neroland.neroruins.relic.RolledRelicItem;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
 import za.co.neroland.neroruins.worldgen.palette.HostPaletteProcessor;
 import za.co.neroland.nerolandcore.command.CommandArguments;
@@ -58,7 +63,8 @@ import za.co.neroland.nerolandcore.command.CommandArguments;
 /**
  * {@code /neroruins gallery [family]} and {@code /neroruins gallery clear [family]} (operator, creative, player
  * only): builds a labelled showcase next to the player of everything NeroRuins adds — every block floating for
- * inspection, the eight Ballast Plate targets, the Sentinel marks, every item in frames (including the nine relics
+ * inspection, the eight Ballast Plate targets, the Sentinel marks, a Precursor Gate that leads
+ * nowhere with a Warden Sentinel beside it, every item in frames (including the nine relics
  * and a readable data shard, the three Precursor relics and one Starlog per trail world), and structure templates placed with the generation processors, so each hub holds a
  * working sealed vault and puzzle. Built in a world with a host palette ({@code neroruins:host_palette}), the
  * templates take that world's stone, ice or regolith, as they do when they generate there. With no family it places the bunker and puzzle-room templates; naming a family
@@ -177,6 +183,10 @@ public final class GalleryCommands {
                 }
                 continue;
             }
+            if (item instanceof RolledRelicItem) {
+                items.add(rolledRelic(item));
+                continue;
+            }
             items.add(stack);
         }
         items.sort(Comparator.comparing(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()));
@@ -202,6 +212,16 @@ public final class GalleryCommands {
         int plates = BallastPuzzle.MAX - BallastPuzzle.MIN + 1;
         return new Showcase(blocks, items, placed, templates,
                 GalleryLayout.plan(blocks.size(), plates, GlyphStoneBlock.GLYPHS, items.size(), pieces));
+    }
+
+    /** A rolled relic with bonuses to read, the same one every time. */
+    private static ItemStack rolledRelic(Item item) {
+        for (RelicFamily family : RelicFamily.values()) {
+            if (ModItems.rolledRelic(family).get() == item) {
+                return RolledRelicItem.create(family, family.ordinal() + 1L, 3 + family.ordinal() % 3);
+            }
+        }
+        return new ItemStack(item);
     }
 
     private static ServerPlayer creativePlayer(CommandSourceStack source) {
@@ -235,6 +255,7 @@ public final class GalleryCommands {
                     GalleryLayout.BLOCK_ROW_Z);
             BlockState state = showcase.blocks().get(i).defaultBlockState();
             level.setBlock(at, state, Block.UPDATE_CLIENTS);
+            showOnly(level, at);
             if (state.getBlock() instanceof SealedDoorBlock) {
                 level.setBlock(at.above(), state.setValue(SealedDoorBlock.HALF, DoubleBlockHalf.UPPER), Block.UPDATE_CLIENTS);
             }
@@ -266,6 +287,8 @@ public final class GalleryCommands {
         }
         label(level, origin.offset(GalleryLayout.SENTINEL_START_X, 4, GalleryLayout.PLATE_ROW_Z),
                 Component.translatable("command.neroruins.gallery.label.sentinels"));
+
+        sealedSite(level, origin);
 
         // All sixteen Architect glyphs, the alphabet later puzzles draw their wall clues from.
         for (int glyph = 0; glyph < GlyphStoneBlock.GLYPHS; glyph++) {
@@ -305,6 +328,7 @@ public final class GalleryCommands {
             GalleryLayout.Piece piece = placement.piece();
             for (BlockPos pos : BlockPos.betweenClosed(at, at.offset(piece.sizeX() - 1, piece.sizeY() - 1, piece.sizeZ() - 1))) {
                 if (level.getBlockEntity(pos) instanceof VaultCacheBlockEntity cache) cache.demonstrationOnly();
+                showOnly(level, pos);
             }
             label(level, at.offset(piece.sizeX() / 2, piece.sizeY() + 1, -1),
                     Component.literal(showcase.templateIds().get(i).getPath()));
@@ -316,6 +340,62 @@ public final class GalleryCommands {
                 : Component.translatable("command.neroruins.gallery.built_family", showcase.blocks().size(),
                         showcase.items().size(), placements.size(), family.get()), false);
         return Command.SINGLE_SUCCESS;
+    }
+
+    /** A gate in the gallery is for show: it never opens a site. */
+    private static void showOnly(ServerLevel level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof PrecursorGateBlockEntity gate) gate.exhibitOnly();
+    }
+
+    /** The open gate, the Warden, the five keys, the rolled relics and the bench. Nothing here starts a run or a fight. */
+    private static void sealedSite(ServerLevel level, BlockPos origin) {
+        int z = GalleryLayout.SITE_ROW_Z;
+        PrecursorGates.buildExhibit(level, origin.offset(GalleryLayout.GATE_X, 0, z), Direction.NORTH,
+                (pos, state) -> level.setBlock(pos, state, Block.UPDATE_CLIENTS));
+        label(level, origin.offset(GalleryLayout.GATE_X, 5, z), Component.translatable("command.neroruins.gallery.label.gate"));
+
+        poseWarden(level, origin.offset(GalleryLayout.WARDEN_X, 1, z), 180.0F);
+        label(level, origin.offset(GalleryLayout.WARDEN_X, 5, z), Component.translatable("command.neroruins.gallery.label.warden"));
+
+        List<ItemStack> shown = new ArrayList<>();
+        ModItems.EXPEDITION_KEYS.forEach(key -> shown.add(new ItemStack(key.get())));
+        ModItems.ROLLED_RELICS.forEach(relic -> shown.add(rolledRelic(relic.get())));
+        for (int i = 0; i < GalleryLayout.SITE_WALL_FRAMES; i++) {
+            for (int y = 1; y <= 3; y++) {
+                level.setBlock(origin.offset(GalleryLayout.SITE_WALL_X + i, y, z),
+                        ModBlocks.LATTICEWORK.get().defaultBlockState(), Block.UPDATE_CLIENTS);
+            }
+            ItemFrame frame = new ItemFrame(level, origin.offset(GalleryLayout.SITE_WALL_X + i, 2, z - 1), Direction.NORTH);
+            frame.setItem(shown.get(i));
+            level.addFreshEntity(frame);
+        }
+        label(level, origin.offset(GalleryLayout.SITE_WALL_X + 2, 4, z - 1),
+                Component.translatable("command.neroruins.gallery.label.keys"));
+        label(level, origin.offset(GalleryLayout.SITE_WALL_X + 6, 4, z - 1),
+                Component.translatable("command.neroruins.gallery.label.rolled_relics"));
+        level.setBlock(origin.offset(GalleryLayout.BENCH_X, 1, z), ModBlocks.RELIC_BENCH.get().defaultBlockState(),
+                Block.UPDATE_CLIENTS);
+    }
+
+    /**
+     * A Warden Sentinel standing still. Without AI it never looks for a target, shows no boss bar and takes no arena,
+     * and it cannot be hurt, so nothing about a visitor is ever noted.
+     */
+    public static void poseWarden(ServerLevel level, BlockPos at, float yaw) {
+        WardenSentinel warden = ModEntities.WARDEN_SENTINEL.get().create(level, EntitySpawnReason.COMMAND);
+        if (warden == null) return;
+        warden.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, yaw, 0.0F);
+        warden.setYHeadRot(yaw);
+        warden.setYBodyRot(yaw);
+        warden.setNoAi(true);
+        warden.setSilent(true);
+        warden.setPersistenceRequired();
+        //? if >=26.3 {
+        warden.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*warden.setInvulnerable(true);
+        *///?}
+        level.addFreshEntity(warden);
     }
 
     /** The processors generation runs over a template, in the same order. */

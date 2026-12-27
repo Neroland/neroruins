@@ -490,6 +490,21 @@ class TemplateBuilderTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_template(colliding)
 
+    def test_open_vault_is_encoded_unsealed(self):
+        def built(**extra):
+            self.spec["vaults"] = [dict({"pos": [1, 0, 1], "loot_table": "neroruins:chests/bunker_vault",
+                                         "structure": "neroruins:bunker"}, **extra)]
+            return gzip.decompress(build_template(self.spec))
+
+        sealed, puzzle = b"\x08\x00\x06sealed\x00", b"\x01\x00\x06puzzle"
+        for data, state, flag in ((built(), b"\x04true", b"\x01"), (built(puzzle=True), b"\x04true", b"\x01"),
+                                  (built(puzzle=False), b"\x05false", b"\x00")):
+            self.assertIn(sealed + state, data)
+            self.assertIn(puzzle + flag, data)
+        for bad in (0, "false", None):
+            with self.assertRaises(ValueError):
+                built(puzzle=bad)
+
     def test_ruin_spawner_is_encoded_and_rejects_bad_input(self):
         self.spec["spawners"] = [{"pos": [1, 0, 1], "table": "neroruins:bunker", "tier": 2}]
         data = gzip.decompress(build_template(self.spec))
@@ -645,7 +660,7 @@ class TemplateBuilderTest(unittest.TestCase):
         def problems(tag_directory, source):
             found = []
             helper = source[source.index("reinforced(String name"):]
-            helper = helper[:helper.index("}")]
+            helper = helper[:helper.index("\n    }")]
             for needle in ("strength(-1.0F, 3600000.0F)", "noLootTable()"):
                 if needle not in helper:
                     found.append("helper lacks " + needle)

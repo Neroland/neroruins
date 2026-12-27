@@ -40,6 +40,21 @@ public final class ModItems {
                     Codec.STRING.flatXmap(ModItems::validateWorld, ModItems::validateWorld)).build());
     //?}
 
+    //? if >=1.20.5 {
+    // A rolled relic's tier and bonuses, in RelicRolls' text form.
+    public static final RegistrationProvider.RegistryEntry<DataComponentType<String>> RELIC_ROLLS =
+            COMPONENTS.register("relic_rolls", key -> DataComponentType.<String>builder().persistent(
+                    Codec.STRING.flatXmap(ModItems::validateRolls, ModItems::validateRolls)).build());
+    // The site an Expedition Key won in a sealed site leads to; a crafted key has none.
+    public static final RegistrationProvider.RegistryEntry<DataComponentType<Long>> RUN_SEED =
+            COMPONENTS.register("run_seed", key -> DataComponentType.<Long>builder().persistent(Codec.LONG).build());
+    //?}
+
+    private static DataResult<String> validateRolls(String rolls) {
+        return za.co.neroland.neroruins.relic.RelicRolls.parse(rolls).isPresent()
+                ? DataResult.success(rolls) : DataResult.error(() -> "Unreadable relic rolls");
+    }
+
     private static DataResult<String> validateWorld(String id) {
         return za.co.neroland.neroruins.trail.TrailWorld.byId(id).isPresent()
                 ? DataResult.success(id) : DataResult.error(() -> "Unknown Precursor Trail world");
@@ -87,6 +102,9 @@ public final class ModItems {
                     PropertiesCompat.item(key), ModEntities.SENTINEL_MK2)),
             ITEMS.register("sentinel_mk3_spawn_egg", key -> new za.co.neroland.neroruins.guardian.SentinelSpawnEggItem(
                     PropertiesCompat.item(key), ModEntities.SENTINEL_MK3)));
+    public static final RegistrationProvider.RegistryEntry<Item> WARDEN_SENTINEL_EGG =
+            ITEMS.register("warden_sentinel_spawn_egg", key -> new za.co.neroland.neroruins.guardian.SentinelSpawnEggItem(
+                    PropertiesCompat.item(key), ModEntities.WARDEN_SENTINEL));
 
     /** The nine chapter relics, in chapter order (Earth to the Lattice's last room). */
     public static final List<RegistrationProvider.RegistryEntry<Item>> RELICS = List.of(
@@ -137,7 +155,40 @@ public final class ModItems {
     public static final List<RegistrationProvider.RegistryEntry<Item>> PRECURSOR_RELICS =
             List.of(PRECURSOR_REBREATHER, GRAVITY_ANCHOR, ORIGIN_LODESTAR);
 
+    // Rolled relics (relic/): the Relic Bench and the three relics, in family order.
+    public static final RegistrationProvider.RegistryEntry<BlockItem> RELIC_BENCH = blockItem("relic_bench", ModBlocks.RELIC_BENCH);
+    public static final RegistrationProvider.RegistryEntry<Item> LATTICE_SIGIL =
+            rolledRelicItem(za.co.neroland.neroruins.relic.RelicFamily.LATTICE_SIGIL);
+    public static final RegistrationProvider.RegistryEntry<Item> RESONANT_IDOL =
+            rolledRelicItem(za.co.neroland.neroruins.relic.RelicFamily.RESONANT_IDOL);
+    public static final RegistrationProvider.RegistryEntry<Item> WARDENS_SPLINTER =
+            rolledRelicItem(za.co.neroland.neroruins.relic.RelicFamily.WARDENS_SPLINTER);
+    public static final List<RegistrationProvider.RegistryEntry<Item>> ROLLED_RELICS =
+            List.of(LATTICE_SIGIL, RESONANT_IDOL, WARDENS_SPLINTER);
+
+    // Sealed sites (gate/, run/): the Precursor Gate and the five Expedition Keys, by tier.
+    public static final RegistrationProvider.RegistryEntry<BlockItem> PRECURSOR_GATE_FRAME =
+            blockItem("precursor_gate_frame", ModBlocks.PRECURSOR_GATE_FRAME);
+    public static final RegistrationProvider.RegistryEntry<BlockItem> PRECURSOR_GATE_CORE =
+            blockItem("precursor_gate_core", ModBlocks.PRECURSOR_GATE_CORE);
+    public static final List<RegistrationProvider.RegistryEntry<Item>> EXPEDITION_KEYS =
+            List.of(expeditionKey(1), expeditionKey(2), expeditionKey(3), expeditionKey(4), expeditionKey(5));
+
     private ModItems() { }
+
+    private static RegistrationProvider.RegistryEntry<Item> expeditionKey(int tier) {
+        return ITEMS.register("expedition_key_" + tier, key -> new za.co.neroland.neroruins.gate.ExpeditionKeyItem(tier,
+                PropertiesCompat.item(key).stacksTo(1).rarity(tier < 3 ? Rarity.UNCOMMON : tier < 5 ? Rarity.RARE : Rarity.EPIC)));
+    }
+
+    public static RegistrationProvider.RegistryEntry<Item> rolledRelic(za.co.neroland.neroruins.relic.RelicFamily family) {
+        return ROLLED_RELICS.get(family.ordinal());
+    }
+
+    private static RegistrationProvider.RegistryEntry<Item> rolledRelicItem(za.co.neroland.neroruins.relic.RelicFamily family) {
+        return ITEMS.register(family.id(), key -> new za.co.neroland.neroruins.relic.RolledRelicItem(family,
+                PropertiesCompat.item(key).stacksTo(1).rarity(Rarity.RARE)));
+    }
 
     private static RegistrationProvider.RegistryEntry<BlockItem> blockItem(String name,
             RegistrationProvider.RegistryEntry<? extends net.minecraft.world.level.block.Block> block) {

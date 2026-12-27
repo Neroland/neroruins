@@ -8,7 +8,12 @@ story order, with each chapter's final entries in its deepest rooms.
 A data shard holds one log. Use it to read the title, speaker and text and add the log to your personal
 archive. In survival a newly read shard is consumed unless the server sets `archive.keepShards=true`;
 creative players keep it. A shard you have already read is kept, and a shard without a valid log reports
-that it is unreadable. Shards turn up in ruin chests.
+that it is unreadable. Shards turn up in ruin chests and in the caches of
+[sealed sites](Sealed-Sites.md), which hold logs of the Lattice chapter.
+
+Shards are also an ingredient: [Expedition Keys](Sealed-Sites.md#expedition-keys) are made with them, and the
+[Relic Bench](Relic-Bench.md) uses one for each reroll. Both use up the shard whether you have read it or not, so read
+it first.
 
 ## Log terminals
 

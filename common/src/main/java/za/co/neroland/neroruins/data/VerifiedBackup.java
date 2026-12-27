@@ -18,10 +18,10 @@ import net.minecraft.world.level.storage.LevelResource;
 import za.co.neroland.nerolandcore.data.SavedDataCompat;
 import za.co.neroland.nerolandcore.data.SavedDataRecovery;
 
-final class VerifiedBackup {
+public final class VerifiedBackup {
     private VerifiedBackup() { }
 
-    static <T extends SavedData> void refresh(ServerLevel level, SavedDataType<T> type, T data, String name) {
+    public static <T extends SavedData> void refresh(ServerLevel level, SavedDataType<T> type, T data, String name) {
         SavedDataRecovery.backupNow(level, type, data, name);
         Tag expected = SavedDataCompat.codec(type, level)
                 .encodeStart(level.registryAccess().createSerializationContext(NbtOps.INSTANCE), data).getOrThrow();

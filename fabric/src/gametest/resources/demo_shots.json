@@ -112,6 +112,19 @@
       ]
     },
     {
+      "slug": "precursor_gate",
+      "camera": [
+        17.2,
+        1.9,
+        15.5
+      ],
+      "target": [
+        16.3,
+        2.3,
+        25
+      ]
+    },
+    {
       "slug": "conduits",
       "camera": [
         24.5,

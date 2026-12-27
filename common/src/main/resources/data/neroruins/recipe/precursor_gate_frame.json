@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "minecraft:polished_deepslate",
+    "P": "#c:plates/nero_alloy"
+  },
+  "pattern": [
+    "LPL",
+    "P P",
+    "LPL"
+  ],
+  "result": {
+    "id": "neroruins:precursor_gate_frame",
+    "count": 4
+  }
+}

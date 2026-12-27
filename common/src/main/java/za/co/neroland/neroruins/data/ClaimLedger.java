@@ -156,6 +156,26 @@ public final class ClaimLedger extends SavedData {
         setDirty();
     }
 
+    /**
+     * Forgets every claim and reservation inside a box of one dimension whose caches are gone, and returns the rewards
+     * that were rolled there but never delivered, by player.
+     */
+    public Map<UUID, List<CompoundTag>> forgetWithin(String dimension, int minX, int minZ, int maxX, int maxZ) {
+        java.util.function.Predicate<Location> inside = at -> at.dimension().equals(dimension)
+                && at.x() >= minX && at.x() <= maxX && at.z() >= minZ && at.z() <= maxZ;
+        Map<UUID, List<CompoundTag>> undelivered = new LinkedHashMap<>();
+        reservations.forEach((at, rows) -> {
+            if (inside.test(at)) {
+                rows.forEach((player, held) -> undelivered.computeIfAbsent(player, id -> new ArrayList<>())
+                        .addAll(held.items()));
+            }
+        });
+        boolean changed = reservations.keySet().removeIf(inside);
+        changed |= claims.keySet().removeIf(inside);
+        if (changed) setDirty();
+        return undelivered;
+    }
+
     public Map<Location, Long> export(UUID player) {
         Objects.requireNonNull(player, "player");
         Map<Location, Long> result = new LinkedHashMap<>();

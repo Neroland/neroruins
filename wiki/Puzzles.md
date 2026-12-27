@@ -23,6 +23,9 @@ When a lock is solved it opens every **Sealed Door** and unseals every sealed **
 Keycards come from the ruins themselves — usually a chest found before the reader — and from tier-3 loot.
 They cannot be sold through NeroEconomy.
 
+These puzzles also turn up in a [sealed site](Sealed-Sites.md), where solving
+one opens the door to the next room.
+
 ## Vault modes
 
 Server operators choose how vaults are shared with `vaults.mode` ([Configuration](Configuration.md)):
