@@ -48,17 +48,23 @@ public final class CodexCommands {
                 LiteralArgumentBuilder.<CommandSourceStack>literal("privacy").then(
                         LiteralArgumentBuilder.<CommandSourceStack>literal("export")
                         .executes(context -> export(context.getSource().getPlayerOrException())))));
+        dispatcher.register(LiteralArgumentBuilder.<CommandSourceStack>literal("neroruins").then(
+                LiteralArgumentBuilder.<CommandSourceStack>literal("return")
+                .executes(context -> leaveSite(context.getSource().getPlayerOrException()))));
+    }
+
+    /** The way out of a sealed site for a player who cannot reach a gate. */
+    private static int leaveSite(ServerPlayer player) {
+        if (za.co.neroland.neroruins.run.SiteRuns.leave(player)) return 1;
+        message(player, Component.translatable("message.neroruins.site.not_inside"));
+        return 0;
     }
 
     private static int export(ServerPlayer player) {
         var server = player.level().getServer();
         try {
             var path = ArchiveExport.write(server.getWorldPath(LevelResource.ROOT), player.getUUID(),
-                    PlayerArchive.get(server).export(player.getUUID()),
-                    za.co.neroland.neroruins.data.ClaimLedger.get(server).export(player.getUUID()),
-                    za.co.neroland.neroruins.data.ClaimLedger.get(server).exportReservations(player.getUUID()),
-                    za.co.neroland.neroruins.data.ExpeditionRecord.get(server).export(player.getUUID()),
-                    za.co.neroland.neroruins.data.ExpeditionRecord.get(server).exportCharts(player.getUUID()));
+                    za.co.neroland.neroruins.data.RuinPlayerData.document(server, player.getUUID()));
             message(player, Component.translatable("message.neroruins.export.saved", path.toString()));
             return 1;
         } catch (IOException failure) {

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "neroruins:block/relic_bench"
+    },
+    "facing=east": {
+      "model": "neroruins:block/relic_bench",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "neroruins:block/relic_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "neroruins:block/relic_bench",
+      "y": 270
+    }
+  }
+}

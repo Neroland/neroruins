@@ -1020,6 +1020,207 @@
         },
         {
           "from": [
+            20,
+            3,
+            40
+          ],
+          "to": [
+            20,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            4,
+            40
+          ],
+          "to": [
+            20,
+            4,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            5,
+            40
+          ],
+          "to": [
+            20,
+            5,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            6,
+            40
+          ],
+          "to": [
+            20,
+            6,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            7,
+            40
+          ],
+          "to": [
+            20,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            21,
+            3,
+            40
+          ],
+          "to": [
+            21,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            22,
+            7,
+            40
+          ],
+          "to": [
+            22,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            23,
+            3,
+            40
+          ],
+          "to": [
+            23,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            23,
+            7,
+            40
+          ],
+          "to": [
+            23,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            3,
+            40
+          ],
+          "to": [
+            24,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            4,
+            40
+          ],
+          "to": [
+            24,
+            4,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            5,
+            40
+          ],
+          "to": [
+            24,
+            5,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            7,
+            40
+          ],
+          "to": [
+            24,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            22,
+            3,
+            40
+          ],
+          "to": [
+            22,
+            3,
+            40
+          ],
+          "block": {
+            "id": "neroruins:precursor_gate_core",
+            "properties": {
+              "facing": "south",
+              "open": "false"
+            }
+          }
+        },
+        {
+          "from": [
+            26,
+            4,
+            42
+          ],
+          "to": [
+            26,
+            4,
+            42
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
             21,
             4,
             0
@@ -2307,6 +2508,194 @@
             40
           ],
           "block": "neroruins:resonance_crystal_block"
+        },
+        {
+          "from": [
+            20,
+            3,
+            40
+          ],
+          "to": [
+            20,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            4,
+            40
+          ],
+          "to": [
+            20,
+            4,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            6,
+            40
+          ],
+          "to": [
+            20,
+            6,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            7,
+            40
+          ],
+          "to": [
+            20,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            21,
+            3,
+            40
+          ],
+          "to": [
+            21,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            21,
+            7,
+            40
+          ],
+          "to": [
+            21,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            22,
+            7,
+            40
+          ],
+          "to": [
+            22,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            23,
+            3,
+            40
+          ],
+          "to": [
+            23,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            3,
+            40
+          ],
+          "to": [
+            24,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            4,
+            40
+          ],
+          "to": [
+            24,
+            4,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            5,
+            40
+          ],
+          "to": [
+            24,
+            5,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            6,
+            40
+          ],
+          "to": [
+            24,
+            6,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            22,
+            3,
+            40
+          ],
+          "to": [
+            22,
+            3,
+            40
+          ],
+          "block": {
+            "id": "neroruins:precursor_gate_core",
+            "properties": {
+              "facing": "south",
+              "open": "false"
+            }
+          }
+        },
+        {
+          "from": [
+            18,
+            4,
+            42
+          ],
+          "to": [
+            18,
+            4,
+            42
+          ],
+          "block": "neroruins:precursor_gate_frame"
         },
         {
           "from": [
@@ -3713,6 +4102,194 @@
             40
           ],
           "block": "neroruins:resonance_crystal_block"
+        },
+        {
+          "from": [
+            20,
+            3,
+            40
+          ],
+          "to": [
+            20,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            4,
+            40
+          ],
+          "to": [
+            20,
+            4,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            5,
+            40
+          ],
+          "to": [
+            20,
+            5,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            20,
+            7,
+            40
+          ],
+          "to": [
+            20,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            21,
+            3,
+            40
+          ],
+          "to": [
+            21,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            21,
+            7,
+            40
+          ],
+          "to": [
+            21,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            23,
+            3,
+            40
+          ],
+          "to": [
+            23,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            23,
+            7,
+            40
+          ],
+          "to": [
+            23,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            3,
+            40
+          ],
+          "to": [
+            24,
+            3,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            5,
+            40
+          ],
+          "to": [
+            24,
+            5,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            6,
+            40
+          ],
+          "to": [
+            24,
+            6,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            24,
+            7,
+            40
+          ],
+          "to": [
+            24,
+            7,
+            40
+          ],
+          "block": "neroruins:precursor_gate_frame"
+        },
+        {
+          "from": [
+            22,
+            3,
+            40
+          ],
+          "to": [
+            22,
+            3,
+            40
+          ],
+          "block": {
+            "id": "neroruins:precursor_gate_core",
+            "properties": {
+              "facing": "south",
+              "open": "false"
+            }
+          }
+        },
+        {
+          "from": [
+            19,
+            4,
+            38
+          ],
+          "to": [
+            19,
+            4,
+            38
+          ],
+          "block": "neroruins:precursor_gate_frame"
         },
         {
           "from": [

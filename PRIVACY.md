@@ -87,18 +87,29 @@ sources keyed by a block position or an entity's session number, never a UUID or
 only until they expire, within seconds. The Precursor Trail record gates (`neroruins:trail/*`) are Core
 progression milestones like the others.
 
+**Sealed sites** (store `neroruins:runs`). When a player walks through a Precursor Gate, the world save records their UUID
+and the way back to where they stood (world, position and view direction). The way back is removed once they are home, or with the rest of the record. The
+record also keeps their best tier, how many sites they cleared, when they last went in, whether they died in the site
+they are in, and the items that were left behind and wait to be handed over. For each open site the store
+holds the gate's world and position, the tier, the site's seed and progress, and the UUIDs of the party; that part is
+deleted when the site closes. A player's record is removed `privacy.expeditionRetentionDays` (default 365, `0` keeps it)
+after their last site, together with any items still waiting, or on erasure. Erasing first brings a player home who is
+inside a site, then deletes their record and waiting items and blanks their place in the party, and refreshes the
+recovery backup. It holds no player name, and nothing about who was in a site is written to the log.
+
 `/neroruins privacy export` writes the requesting player's log IDs, first-read times, vault claims, held
-rewards and Expedition Record to `neroruins-exports/<player-UUID>.json` inside the world folder. The
+rewards, Expedition Record and sealed site record to `neroruins-exports/<player-UUID>.json` inside the world folder. The
 server operator can access that file. A later export replaces it; it remains until it is replaced or the
 player is erased through Core. `/neroland data eraseme` removes the archive, claims, held rewards,
-Expedition Record, their recovery backups and the export file, together with the player's data in other
+Expedition Record, sealed site record, their recovery backups and the export file, together with the player's data in other
 participating Neroland mods; if any part cannot be erased, Core reports the erasure as incomplete so it
 can be retried.
 
 **NeroLink link module.** When the NeroLink bridge mod is installed, NeroRuins' `neroruins` link module lets the
 companion app read the requesting player's own archive (log IDs, first-read times, chapter progress), Expedition
 Record (structure type, family, size class, world, first-entry time), vault claim and held-reward **counts** per
-world, and which NeroRuins record gates they have opened, plus static catalogue data. It sends **no coordinates**
+world, sealed site progress (best tier, sites cleared, number of waiting stacks and, while inside a site, its tier, twists,
+party size, minutes left and whether its boss is beaten), and which NeroRuins record gates they have opened, plus static catalogue data. It sends **no coordinates**
 (not even the player's own), no UUID or name, no held items, and nothing about any other player. It is read-only,
 publishes no events or notifications and stores nothing of its own, so erasure and export of the stores above
 cover it.
@@ -108,7 +119,7 @@ Neroland Core's `/neroland data exportme` (Core 1.20.1 or later) includes the sa
 who is offline, and is handed to the requester only: it is never logged and never written to disk.
 
 The progression milestones
-(`neroruins:first_log`, `first_vault`, `puzzle_solver`, `temple_cleared` and the two `hook/` gates) are
+(`neroruins:first_log`, `first_vault`, `puzzle_solver`, `temple_cleared`, `first_site_cleared`, `site_tier_3`, `site_tier_5` and the two `hook/` gates) are
 player-scope gates kept in Neroland Core's progression store, which Core's PRIVACY.md covers
 (including erasure). A separate aggregate vault ledger (`neroruins:vault_ledger`) holds structure
 type ids and counts only. Neroland Core (a required

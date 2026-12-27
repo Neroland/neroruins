@@ -6,12 +6,14 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 
 import net.minecraft.server.MinecraftServer;
 import org.jetbrains.annotations.Nullable;
 import za.co.neroland.nerolandcore.data.PlayerDataErasure;
 import za.co.neroland.nerolandcore.data.PlayerDataExport;
 import za.co.neroland.neroruins.NeroRuinsCommon;
+import za.co.neroland.neroruins.run.RunLedger;
 
 public final class RuinPlayerData {
     public interface Store {
@@ -29,6 +31,7 @@ public final class RuinPlayerData {
             register(PlayerArchive.erasureStore());
             register(ClaimLedger.erasureStore());
             register(ExpeditionRecord.erasureStore());
+            register(RunLedger.erasureStore());
             PlayerDataErasure.register(RuinPlayerData::erase);
             PlayerDataExport.register(NeroRuinsCommon.MOD_ID, RuinPlayerData::coreExport);
         }
@@ -52,10 +55,18 @@ public final class RuinPlayerData {
         var record = ExpeditionRecord.get(server);
         var expeditions = record.export(player);
         var charts = record.exportCharts(player);
-        if (archive.isEmpty() && claims.isEmpty() && reservations.isEmpty() && expeditions.isEmpty() && charts.isEmpty()) {
+        var runs = RunLedger.get(server).export(player);
+        if (archive.isEmpty() && claims.isEmpty() && reservations.isEmpty() && expeditions.isEmpty() && charts.isEmpty()
+                && runs == null) {
             return null;
         }
-        return ArchiveExport.document(archive, claims, reservations, expeditions, charts);
+        return ArchiveExport.document(archive, claims, reservations, expeditions, charts, runs);
+    }
+
+    /** Like {@link #coreExport}, but an empty document when there is nothing. */
+    public static JsonObject document(MinecraftServer server, UUID player) {
+        return coreExport(server, player) instanceof JsonObject found ? found
+                : ArchiveExport.document(java.util.Map.of(), java.util.Map.of(), java.util.Map.of(), List.of(), List.of());
     }
 
     private static void erase(MinecraftServer server, UUID player) {

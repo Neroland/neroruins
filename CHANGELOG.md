@@ -7,6 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-27
+
+### Added
+
+- Sealed sites: expeditions you can run again and again. Build a Precursor Gate (a ring of 15 frames and a core), use an
+  Expedition Key on it and walk in with up to four players. Every site is a new set of guard rooms, puzzle rooms and
+  optional side rooms in its own world, with a boss, a way home and 60 minutes on the clock.
+- Five Expedition Keys, one for each tier, crafted from data shards and Neroland Core materials. A win may give a key one
+  tier higher.
+- Four twists: Low gravity, Darkness, More Sentinels and Timed vault. One at tiers 1 and 2, two from tier 3.
+- The Warden Sentinel, a boss with three phases that scales with the tier and the size of the party.
+- Three rolled relics (Lattice Sigil, Resonant Idol and Warden's Splinter) with random bonuses, and the Relic Bench, which
+  rerolls one bonus for a data shard.
+- A ruined gate on the plaza of every new Lattice Citadel, short of two or three frames.
+- `/neroruins return` brings you out of a sealed site.
+- Items you drop when you die in a site stay there while it is open, and come back to you when it closes.
+- Server settings `runs.*` for sealed sites, and `relics.rolledEnabled`.
+- A Sealed Sites quest chapter for NeroQuests, three trophies for NeroTrophies and three progression milestones.
+- The NeroLink app data shows your sealed site progress (schema 2), without any coordinates.
+- `/neroruins privacy export` and Neroland Core's export and erasure cover the new sealed site record.
+- A Precursor Gate and a Warden Sentinel in the demo world exhibit and the gallery, which also shows the keys, the rolled
+  relics and the Relic Bench.
+
+### Changed
+
+- Requires Neroland Core 1.38.1.
+- `privacy.expeditionRetentionDays` also covers the sealed site record.
+- Updated Nerospace (optional) to 2.23.1, NeoForge for 26.4.1 to 26.4.1.7-beta and NeoForm for 26.1.2 to 26.1.2-2.
+- Updated the Neroland build plugins to 0.6.3.
+
+### Fixed
+
+- An open Sealed Door no longer blocks the way: players can walk through it instead of having to crouch.
+- Crashes caused by another mod's broken mixin are no longer reported as NeroRuins crashes.
+
 ## [0.15.0] - 2026-12-24
 
 ### Added

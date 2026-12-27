@@ -2,8 +2,8 @@
 
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
-**Status:** beta — version `0.15.0`. Six ruin families with puzzles, guardians, per-player vaults,
-relics, data logs and expedition tools. Requires **Neroland Core 1.37.3**; most ruins generate on
+**Status:** beta — version `0.16.0`. Six ruin families with puzzles, guardians, per-player vaults,
+relics, data logs and expedition tools, and sealed sites to run again and again. Requires **Neroland Core 1.38.1**; most ruins generate on
 **Nerospace**'s worlds. Player documentation lives in the [wiki](wiki/Home.md).
 
 The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta, respectively.
@@ -25,17 +25,23 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
   Terminals to chart the next stop; Starlog Shards; the Atmosphere Core (Nerospace oxygen through the optional
   `compat/NerospaceCompat` bridge, Core energy); three Precursor relics; the Mars rover wreck and Pluto Origin
   Vault (`tools/precursor_trail_layout.py`). See [the wiki page](wiki/Precursor-Trail.md).
+- Sealed sites (`run/`, `gate/`): a Precursor Gate opened with one of five Expedition Keys leads a party into a site built
+  from the key's seed and tier, with guard, puzzle and side rooms, twists and the Warden Sentinel (`guardian/`). Rooms are
+  authored in `tools/sealed_site_layout.py`. See [the wiki page](wiki/Sealed-Sites.md).
+- Rolled relics with random bonuses, and the Relic Bench that rerolls them (`relic/`,
+  [wiki page](wiki/Relic-Bench.md)).
+- `/neroruins return` brings any player out of a sealed site.
 - Operator commands `/neroruins gallery [family]` and `/neroruins bench <structure> [samples]`.
 - A read-only NeroLink link module (`link/`, [USING-NEROLINK.md](USING-NEROLINK.md)): the requester's own
-  archive, expeditions, vault counts and milestones, with no coordinates.
+  archive, expeditions, vault counts, sealed site progress and milestones, with no coordinates.
 
 ## Build targets
 
 - **Minecraft:** 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8 (also 1.21.7), 1.21.10 (also 1.21.9), 1.21.11, 26.1, 26.1.1,
-  26.1.2, 26.2, 26.3 and 26.4
+  26.1.2, 26.2, 26.3, 26.4 and 26.4.1
 - **Minecraft 1.20 builds:** 1.20 through 1.20.6 on Fabric,
   1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge
-- **Loaders:** NeoForge, MinecraftForge/Forge, Fabric (57 build targets)
+- **Loaders:** NeoForge, MinecraftForge/Forge, Fabric (60 build targets)
 - **Java:** 17 for 1.20 through 1.20.4, 21 for 1.20.5 through 1.21.x,
   and 25 for 26.x
 - Mod id: `neroruins` · package `za.co.neroland.neroruins`
@@ -64,10 +70,10 @@ The 1.21.x cells build the same way, e.g. `./gradlew :neoforge:1.21.1:build`.
 ## Progression & quests
 
 NeroRuins reports explorer progress through **Neroland Core**: player-scope record gates
-(`neroruins:first_log`, `first_vault`, `puzzle_solver`, `codex/<chapter>`), the world threshold channel
+(`neroruins:first_log`, `first_vault`, `puzzle_solver`, `codex/<chapter>`, `first_site_cleared`, `site_tier_3`, `site_tier_5`), the world threshold channel
 `neroruins:vault_claimed` (scope = ruin type, rungs 1 / 10 / 50 — never a player or position) and the item
-tags `neroruins:relics` and `neroruins:keycards`. It also ships a **NeroQuests** chapter,
-`neroruins:expedition_notes` "Expedition Notes", that appears when NeroQuests is installed and is inert
+tags `neroruins:relics`, `neroruins:rolled_relics` and `neroruins:keycards`. It also ships three **NeroQuests**
+chapters (Expedition Notes, The Precursor Trail and Sealed Sites) that appear when NeroQuests is installed and are inert
 otherwise (NeroQuests is optional). Details: [wiki/Expedition-Notes.md](wiki/Expedition-Notes.md).
 
 ## Privacy & telemetry

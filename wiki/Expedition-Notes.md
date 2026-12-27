@@ -23,6 +23,13 @@ A second chapter, **The Precursor Trail**, follows the seven Starlog decodes in 
 then claiming the Origin Vault, with a side quest for bringing back a Precursor relic. Its rewards are
 experience. See [The Precursor Trail](Precursor-Trail.md).
 
+A third chapter, **Sealed Sites**, has six quests: build a Precursor Gate, make your first key, clear a site, clear one of
+tier 3 and one of tier 5, and bring a rolled relic to a Relic Bench. Its rewards are experience, a spare Expedition
+Key I and data shards. See [Sealed Sites](Sealed-Sites.md).
+
+With **NeroTrophies** installed you can also earn three trophies: Site Breaker (your first site), Deep Diver (tier 3)
+and Warden of Wardens (tier 5).
+
 ## Personal milestones
 
 Player-scope record gates in `data/neroruins/neroland_gates/`. They record that a player did something;
@@ -36,6 +43,9 @@ they never lock anything (vault locks and puzzle doors keep their own logic).
 | `neroruins:codex/<chapter>` | you have archived all six logs of that chapter |
 | `neroruins:trail/<world>` | you decode that world's Starlog ([Precursor Trail](Precursor-Trail.md); `luna`, `mars`, `cindara`, `nyxara`, `europa`, `titan`, `pluto`) |
 | `neroruins:trail/complete` | you claim the Origin Vault on Pluto |
+| `neroruins:first_site_cleared` | you are in a sealed site when its Warden falls |
+| `neroruins:site_tier_3` | the same, at tier 3 or higher |
+| `neroruins:site_tier_5` | the same, at tier 5 |
 
 ## World milestone
 
@@ -48,6 +58,7 @@ it says how much has been plundered, never where or by whom.
 
 - `neroruins:relics` — the nine relics.
 - `neroruins:precursor_relics` — the three Precursor relics (Rebreather, Gravity Anchor, Origin Lodestar).
+- `neroruins:rolled_relics`: the three relics with random bonuses (Lattice Sigil, Resonant Idol, Warden's Splinter).
 - `neroruins:keycards` — the three keycards.
 - `neroruins:sentinels` (entity types) — the three Sentinel marks.
 - `neroruins:family/<family>` (structures) — every structure of a ruin family, for example

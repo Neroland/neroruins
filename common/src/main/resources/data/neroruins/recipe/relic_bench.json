@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "#nerolandcore:materials/plasma_glass",
+    "R": "minecraft:amethyst_block",
+    "P": "#c:plates/nero_alloy",
+    "L": "minecraft:polished_deepslate"
+  },
+  "pattern": [
+    "GRG",
+    "PLP",
+    "L L"
+  ],
+  "result": {
+    "id": "neroruins:relic_bench",
+    "count": 1
+  }
+}

@@ -69,3 +69,5 @@ node_modules/
 *.log
 /neoforge/versions/1.20.4/logs
 /neoforge/versions/1.20.5/logs
+
+/neoforge/versions/*/logs

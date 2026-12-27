@@ -63,6 +63,7 @@ public final class NeroRuinsCommon {
         za.co.neroland.neroruins.registry.ModEntities.registerEntitySupport();
 
         RuinPlayerData.init();
+        za.co.neroland.neroruins.run.SiteRuns.init();
 
         // 7. Quest-hook listener on Neroland Core's gate events (the `mod_hook` rewards of the
         //    Expedition Notes quest pack). Pure Core contract: no quest mod is imported. Each loader's

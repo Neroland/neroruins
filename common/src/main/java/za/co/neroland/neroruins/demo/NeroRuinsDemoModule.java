@@ -23,6 +23,7 @@ import za.co.neroland.nerolandcore.demo.DemoRegistry;
 
 import za.co.neroland.neroruins.NeroRuinsCommon;
 import za.co.neroland.neroruins.command.GalleryCommands;
+import za.co.neroland.neroruins.gate.PrecursorGates;
 import za.co.neroland.neroruins.guardian.RuinSpawnerBlock;
 import za.co.neroland.neroruins.guardian.Sentinel;
 import za.co.neroland.neroruins.lattice.GlyphStoneBlock;
@@ -35,9 +36,10 @@ import za.co.neroland.neroruins.trail.AtmosphereCoreBlock;
 import za.co.neroland.neroruins.trail.AtmosphereCoreBlockEntity;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
 
-// NeroRuins' exhibit in a Neroland Core Nero Mods Demo world: five stops facing the path through the middle of the
+// NeroRuins' exhibit in a Neroland Core Nero Mods Demo world: six stops facing the path through the middle of the
 // plot. North: a Lattice Temple spire with a running Atmosphere Core, the three Sentinels in a glass cell, and Log
-// Terminals under the nine relics. South: the Glyph Lock and conduit puzzle rooms, cut open at the front and top.
+// Terminals under the nine relics. South: the Glyph Lock and conduit puzzle rooms, cut open at the front and top,
+// and between them an open Precursor Gate that leads nowhere, with a Warden Sentinel that cannot move or be hurt.
 // The spire, the antenna and the rooms are the templates ruins generate from. Fixed offsets only. The vaults are
 // exhibit copies: they pay out to everyone and store nothing about a visitor.
 public final class NeroRuinsDemoModule implements DemoModule {
@@ -97,6 +99,7 @@ public final class NeroRuinsDemoModule implements DemoModule {
         logs(ctx, 22);
         puzzleRoom(ctx, "puzzle_glyph", 3);
         sign(ctx, "glyphs", 8, 5, SOUTH_FRONT);
+        gate(ctx, 14);
         puzzleRoom(ctx, "puzzle_conduit", 19);
         sign(ctx, "conduits", 24, 5, SOUTH_FRONT);
     }
@@ -214,6 +217,20 @@ public final class NeroRuinsDemoModule implements DemoModule {
                 }
             }
         }
+    }
+
+    // The gate fills the gap between the two rooms, its core set into the floor; no key opens a site at it.
+    private static void gate(DemoBuildContext ctx, int x) {
+        int z = SOUTH_FRONT + 6;
+        for (int dx = 0; dx <= 4; dx++) {
+            for (int dz = 0; dz <= 8; dz++) {
+                ctx.set(ctx.at(x + dx, 0, SOUTH_FRONT + dz), dx % 4 == 0 || dz % 8 == 0
+                        ? ModBlocks.LATTICEWORK.get().defaultBlockState() : ModBlocks.LATTICE_FLOOR.get().defaultBlockState());
+            }
+        }
+        PrecursorGates.buildExhibit(ctx.level(), ctx.at(x + 2, 0, z), Direction.NORTH, ctx::set);
+        GalleryCommands.poseWarden(ctx.level(), ctx.at(x + 1, 1, SOUTH_FRONT + 3), 180.0F);
+        sign(ctx, "gate", x + 2, 6, SOUTH_FRONT);
     }
 
     // One ruin template with the processors generation uses; x and z are its north-west corner after turning.

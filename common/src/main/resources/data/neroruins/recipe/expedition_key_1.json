@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "minecraft:amethyst_shard",
+    "P": "#c:plates/nero_alloy",
+    "D": "neroruins:data_shard"
+  },
+  "pattern": [
+    " L ",
+    "PDP",
+    " P "
+  ],
+  "result": {
+    "id": "neroruins:expedition_key_1",
+    "count": 1
+  }
+}

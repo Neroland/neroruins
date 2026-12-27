@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:data_shard",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "neroruins:log_id": "neroruins:lattice.1"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:data_shard",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "neroruins:log_id": "neroruins:lattice.2"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:data_shard",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "neroruins:log_id": "neroruins:lattice.3"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:data_shard",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "neroruins:log_id": "neroruins:lattice.4"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:data_shard",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "neroruins:log_id": "neroruins:lattice.5"
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "neroruins:data_shard",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "neroruins:log_id": "neroruins:lattice.6"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

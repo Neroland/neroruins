@@ -9,7 +9,7 @@
 - **NeroRuins** — part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
   It ships six ruin families, puzzles, guardians, vaults, the data-log archive and expedition tools
   (see `README.md` and `wiki/`); add shared content under `common/` and wire it through each loader entry point.
-- **NeroLink link module** (`common/.../link/`, `USING-NEROLINK.md`): snapshot only, schema 1, registered LAST in
+- **NeroLink link module** (`common/.../link/`, `USING-NEROLINK.md`): snapshot only, schema 2, registered LAST in
   `NeroRuinsCommon.init()` and swallowing its own failures. Every player section reads only the requester's own
   rows through `RuinsLinkSource`; never a coordinate (not even the requester's own), a UUID, a name or another
   player's records. It stores nothing; bump `RuinsLinkModule.SCHEMA_VERSION` on any section shape change.
@@ -33,7 +33,8 @@
   Record; record gates `neroruins:trail/<world>` + `trail/complete`; Atmosphere Core and Precursor relics reach Nerospace
   only through `compat/nerospace/NerospaceBridge` (compileOnly on Nerospace's public `api` package, `isModLoaded` guard,
   never reflection). Host-world palettes: `worldgen/palette/` + `data/<ns>/neroruins/host_palettes/`.
-- Version: **0.15.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.37.3. 0.15.0 adds
+- Version: **0.16.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.38.1. 0.16.0 adds sealed
+  sites (see "Sealed-site invariants"). 0.15.0 added
   `demo/NeroRuinsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; it places ruin templates
   through `GalleryCommands.pieceSettings`, so a changed `puzzle_glyph`, `puzzle_conduit`, `lattice_temple_spire_0` or
   `bunker_antenna_dish` changes the exhibit; check it with `:fabric:26.4.1:captureDemo`). Its vaults are exhibit copies
@@ -44,6 +45,30 @@
   1.20.5-1.21.x, **Java 25** for 26.x.
   Mappings = official Mojang names (26.x ships de-obfuscated; 1.21.x Fabric is remapped). Source is written
   for 26.x; older lines use `//?` blocks and the `legacyRenames` list in `stonecutter.gradle.kts`.
+
+## Sealed-site invariants (0.16.0)
+
+`gate/` (ring, core, keys), `run/` (sites), `relic/` (rolled relics, bench), `guardian/Warden*` (boss). Player docs:
+`wiki/Sealed-Sites.md`, `wiki/Relic-Bench.md`.
+
+- **The way back comes first.** Save a player's way back before moving them into `neroruins:sealed_site`. Anyone found in
+  that world without an open site of their own goes home. A site is taken down only once everybody is out and the items
+  lying in it are stored.
+- **The layout is pure.** `SitePlan` works it out from the key's seed and tier alone. Never save it, and keep it stable:
+  a changed plan changes sites that are open across an update. `RunRules`, `WardenRules`, `RelicBonus` and `RelicRolls`
+  hold the numbers and are unit-tested.
+- **Chunks.** A plot is force-loaded only while its rooms are placed or cleared, one room a tick.
+- **One player store.** `RunLedger` (`neroruins:runs`) goes through Core's `SavedDataRecovery` and has erasure, export and
+  retention (`privacy.expeditionRetentionDays`). Never log a member, a gate position or a seed.
+- **Doors open from the entry side.** Every room on the way must be solvable with what is in it or before it.
+- **A spawner in a site is tied to its room** (`RuinSpawnerBlockEntity.prepare`): who wakes it and what holds it off is
+  counted in that room only, or a guard room could stall on Sentinels next door.
+- **Records only.** `first_site_cleared`, `site_tier_3` and `site_tier_5` are never read for access.
+- **Exhibits.** The gate and Warden in the gallery and demo world are for show (`exhibitOnly`): no site, no store row.
+- **Link.** The `runs` section carries no place, seed, run id or other player.
+- **Rooms are generated.** Edit `tools/sealed_site_layout.py` (`--check`), then run `tools/build_templates.py`; art comes
+  from `tools/gen_sealed_site_art.py`. `:fabric:26.4.1:playSites` plays whole sites in a real client
+  (`-Psites=1,4,5,death,left,restart` picks parts).
 
 ## Working rules
 
@@ -65,7 +90,7 @@
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
   (`:fabric:26.1.2 :fabric:26.2 :fabric:26.3 :neoforge:26.1.2 :neoforge:26.2 :neoforge:26.3 :forge:26.1.2 :forge:26.2 :forge:26.3`). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
-  live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions` lists every Minecraft line, 1.20 through 26.4.
+  live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions` lists every Minecraft line, 1.20 through 26.4.1.
 - **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
 - **Shared build conventions.** The scripts apply the `za.co.neroland.*` convention plugins from
   [neroland-gradle](https://github.com/Neroland/neroland-gradle) (`settings`, `controller`, `neoforge`, `forge`,

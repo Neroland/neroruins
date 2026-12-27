@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -18,13 +19,16 @@ import za.co.neroland.neroruins.data.ClaimLedger;
 import za.co.neroland.neroruins.data.ExpeditionRecord;
 import za.co.neroland.neroruins.lore.LogCatalog;
 import za.co.neroland.neroruins.progression.RuinMilestones;
+import za.co.neroland.neroruins.run.RunRules;
+import za.co.neroland.neroruins.run.Twist;
 
 /**
  * Pure JSON shaping for the link module's sections (schema {@value RuinsLinkModule#SCHEMA_VERSION}). Takes one
  * player's already-scoped records and writes what a companion client may see of them.
  *
  * <p><b>What is never written:</b> a coordinate (hub positions, vault positions), a player UUID or name, a held
- * reward's items or loot table, or anything about a player other than the one whose records were passed in.
+ * reward's or waiting stack's items, a loot table, a sealed site's
+ * seed, id or gate, or anything about a player other than the one whose records were passed in.
  * Worlds are named by dimension id only.
  */
 final class RuinsLinkJson {
@@ -200,6 +204,9 @@ final class RuinsLinkJson {
             gates.add(RuinMilestones.trailGate(world));
         }
         gates.add(RuinMilestones.TRAIL_COMPLETE);
+        gates.add(RuinMilestones.FIRST_SITE);
+        gates.add(RuinMilestones.SITE_TIER_3);
+        gates.add(RuinMilestones.SITE_TIER_5);
         return List.copyOf(gates);
     }
 
@@ -220,6 +227,35 @@ final class RuinsLinkJson {
         root.addProperty("open", opened);
         root.addProperty("total", gates.size());
         return root;
+    }
+
+    /**
+     * {@code runs}: the player's best sealed site tier, sites cleared and stacks waiting to be given back, and,
+     * only while they are in an open site, how that site stands. The party is a count.
+     */
+    static JsonObject runs(RuinsLinkSource.Runs runs) {
+        JsonObject root = new JsonObject();
+        root.addProperty("best_tier", runs.bestTier());
+        root.addProperty("clears", runs.clears());
+        root.addProperty("waiting_stacks", runs.waitingStacks());
+        root.addProperty("in_site", runs.inside().isPresent());
+        runs.inside().ifPresent(inside -> {
+            JsonObject site = new JsonObject();
+            site.addProperty("tier", inside.tier());
+            JsonArray twists = new JsonArray();
+            inside.twists().stream().sorted().map(RuinsLinkJson::twistId).forEach(twists::add);
+            site.add("twists", twists);
+            site.addProperty("minutes_left", Math.max(1, inside.ticksLeft() / RunRules.TICKS_PER_MINUTE));
+            site.addProperty("warden_beaten", inside.wardenBeaten());
+            site.addProperty("party_size", inside.partySize());
+            root.add("site", site);
+        });
+        return root;
+    }
+
+    /** The twist's id: the end of its lang key {@code twist.neroruins.<id>}. */
+    static String twistId(Twist twist) {
+        return twist.name().toLowerCase(Locale.ROOT);
     }
 
     private static JsonObject perDimension(Collection<ClaimLedger.Location> locations) {

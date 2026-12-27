@@ -38,8 +38,9 @@ class ObtainabilityTest {
         ids.addAll(Set.of("data_shard", "survey_keycard", "security_keycard", "command_keycard",
                 "surveyors_compass", "pale_survey_lens", "directors_seal", "field_recorder", "meridian_keystone",
                 "reach_thermal_core", "rootglass_vessel", "twilight_prism", "resonance_heart",
-                "sentinel_mk1_spawn_egg", "sentinel_mk2_spawn_egg", "sentinel_mk3_spawn_egg",
-                "starlog", "starlog_shard", "precursor_rebreather", "gravity_anchor", "origin_lodestar"));
+                "sentinel_mk1_spawn_egg", "sentinel_mk2_spawn_egg", "sentinel_mk3_spawn_egg", "warden_sentinel_spawn_egg",
+                "starlog", "starlog_shard", "precursor_rebreather", "gravity_anchor", "origin_lodestar",
+                "lattice_sigil", "resonant_idol", "wardens_splinter"));
         NEVER_CRAFTED = Set.copyOf(ids);
     }
 
@@ -97,7 +98,8 @@ class ObtainabilityTest {
         Set<String> never = tagValues("data/neroeconomy/tags/item/never_commodity.json");
         for (String id : List.of("surveyors_compass", "pale_survey_lens", "directors_seal", "field_recorder",
                 "meridian_keystone", "reach_thermal_core", "rootglass_vessel", "twilight_prism", "resonance_heart",
-                "data_shard", "starlog", "starlog_shard", "precursor_rebreather", "gravity_anchor", "origin_lodestar")) {
+                "data_shard", "starlog", "starlog_shard", "precursor_rebreather", "gravity_anchor", "origin_lodestar",
+                "lattice_sigil", "resonant_idol", "wardens_splinter")) {
             assertTrue(never.contains("neroruins:" + id), id + " missing from never_commodity");
         }
         assertTrue(tagValues("data/neroeconomy/tags/item/untradeable.json").contains("#neroruins:keycards"));
@@ -150,7 +152,8 @@ class ObtainabilityTest {
         List<Path> out = new ArrayList<>();
         out.add(shared());
         try (Stream<Path> dirs = Files.list(shared().getParent())) {
-            dirs.filter(p -> p.getFileName().toString().startsWith("resources-")).sorted().forEach(out::add);
+            dirs.filter(p -> p.getFileName().toString().startsWith("resources-"))
+                    .filter(p -> Files.isDirectory(p.resolve("data/neroruins/loot_table"))).sorted().forEach(out::add);
         }
         return out;
     }

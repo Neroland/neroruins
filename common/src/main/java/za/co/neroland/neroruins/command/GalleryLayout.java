@@ -25,6 +25,16 @@ public final class GalleryLayout {
     /** The Sentinel marks stand on the plate row, after the eighth plate. */
     public static final int SENTINEL_START_X = START_X + 8 * PLATE_SPACING + 2;
     public static final int SENTINELS = 3;
+    /** The sealed site corner, clear of the item wall: an open gate, a Warden, and the keys, relics and bench. */
+    public static final int SITE_ROW_Z = 14;
+    public static final int GATE_X = SENTINEL_START_X + 12;
+    /** Half the gate's width; it stands across x with its core in the floor. */
+    public static final int GATE_HALF_WIDTH = 2;
+    public static final int WARDEN_X = GATE_X + 6;
+    public static final int SITE_WALL_X = WARDEN_X + 4;
+    /** Five keys, then three rolled relics. */
+    public static final int SITE_WALL_FRAMES = 8;
+    public static final int BENCH_X = SITE_WALL_X + SITE_WALL_FRAMES + 1;
     public static final int ROW_WIDTH = 96;
     /** Template families, matched as name prefixes; the longest match wins (so no family can shadow a longer one). */
     public static final List<String> FAMILIES = List.of("bunker", "lattice_temple", "halcyon_ark", "survey_lab",
@@ -105,6 +115,7 @@ public final class GalleryLayout {
                 Math.max(START_X + Math.max(0, plates - 1) * PLATE_SPACING,
                         Math.max(START_X + Math.max(0, glyphs - 1) * GLYPH_SPACING, START_X + frameColumns - 1)));
         maxX = Math.max(maxX, SENTINEL_START_X + (SENTINELS - 1) * PLATE_SPACING);
+        maxX = Math.max(maxX, BENCH_X);
         int maxY = 5;
         List<Placement> placements = new ArrayList<>();
         int x = START_X;

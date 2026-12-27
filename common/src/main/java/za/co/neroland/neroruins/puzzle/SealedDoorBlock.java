@@ -62,6 +62,13 @@ public final class SealedDoorBlock extends Block {
         return state.getValue(HALF) == DoubleBlockHalf.LOWER ? THRESHOLD : LINTEL;
     }
 
+    /** An open door is not in the way: between threshold and lintel there is less room than a player needs. */
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return state.getValue(OPEN) ? net.minecraft.world.phys.shapes.Shapes.empty()
+                : net.minecraft.world.phys.shapes.Shapes.block();
+    }
+
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         BlockPos above = context.getClickedPos().above();

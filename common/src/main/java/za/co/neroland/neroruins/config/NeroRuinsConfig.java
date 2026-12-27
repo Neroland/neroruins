@@ -98,6 +98,27 @@ public final class NeroRuinsConfig {
             "relics.gravityAnchorGravityBoost", 0.35, 0.0, 1.0, true,
             "How much of the missing gravity a held Gravity Anchor restores on a low-gravity world (Minecraft 1.20.5+).");
 
+    // --- Sealed-site runs (server-authoritative) ---------------------------
+
+    public static final ConfigValue<Boolean> RUNS_ENABLED = SCHEMA.bool(
+            "runs.enabled", true, true, "Whether Expedition Keys open Precursor Gates.");
+    public static final ConfigValue<Integer> RUNS_MAX_ACTIVE = SCHEMA.intRange(
+            "runs.maxActive", 8, 1, 64, true, "How many sealed sites can be open at once on this server.");
+    public static final ConfigValue<Integer> RUN_PARTY_SIZE = SCHEMA.intRange(
+            "runs.partySize", 4, 1, 16, true, "How many players can enter one sealed site.");
+    public static final ConfigValue<Integer> RUN_TIME_LIMIT = SCHEMA.intRange(
+            "runs.timeLimitMinutes", 60, 5, 600, true, "Minutes a sealed site stays open.");
+    public static final ConfigValue<Integer> RUN_EMPTY_MINUTES = SCHEMA.intRange(
+            "runs.emptyMinutes", 5, 1, 60, true, "Minutes a sealed site stays open with nobody inside.");
+
+    public static final ConfigValue<Double> WARDEN_HEALTH = SCHEMA.doubleRange(
+            "runs.wardenHealthMultiplier", 1.0, 0.25, 4.0, true,
+            "Multiplier for the Warden Sentinel's health, applied when it appears (Minecraft caps health at 1024).");
+
+    public static final ConfigValue<Boolean> ROLLED_RELICS_ENABLED = SCHEMA.bool(
+            "relics.rolledEnabled", true, true,
+            "Whether a held Lattice Sigil, Resonant Idol or Warden's Splinter gives its rolled bonuses, and whether a beaten Warden leaves one.");
+
     private NeroRuinsConfig() {
     }
 

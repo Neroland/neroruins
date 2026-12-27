@@ -114,6 +114,24 @@ public final class ModBlocks {
             BLOCKS.register("relic_socket", key -> new za.co.neroland.neroruins.puzzle.RelicSocketBlock(fixture(key)
                     .lightLevel(state -> state.getValue(za.co.neroland.neroruins.puzzle.RelicSocketBlock.LIT) ? 12 : 3)));
 
+    /** The Relic Bench: an ordinary block players make and move. */
+    public static final RegistrationProvider.RegistryEntry<za.co.neroland.neroruins.relic.RelicBenchBlock> RELIC_BENCH =
+            BLOCKS.register("relic_bench", key -> new za.co.neroland.neroruins.relic.RelicBenchBlock(PropertiesCompat.block(key)
+                    //? if >=26.4 {
+                    .mapColor(MapColor.COLOR_BLACK).strength(3.5F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL)
+                    //?} else {
+                    /*.mapColor(MapColor.COLOR_BLACK).strength(3.5F).requiresCorrectToolForDrops().sound(SoundType.METAL)
+                    *///?}
+                    .noOcclusion().lightLevel(state -> 5)));
+
+    // The Precursor Gate (gate/): craftable, and also found standing in some ruins.
+    public static final RegistrationProvider.RegistryEntry<za.co.neroland.neroruins.gate.PrecursorGateFrameBlock> PRECURSOR_GATE_FRAME =
+            BLOCKS.register("precursor_gate_frame", key -> new za.co.neroland.neroruins.gate.PrecursorGateFrameBlock(gate(key)
+                    .lightLevel(state -> 3)));
+    public static final RegistrationProvider.RegistryEntry<za.co.neroland.neroruins.gate.PrecursorGateCoreBlock> PRECURSOR_GATE_CORE =
+            BLOCKS.register("precursor_gate_core", key -> new za.co.neroland.neroruins.gate.PrecursorGateCoreBlock(gate(key)
+                    .lightLevel(state -> state.getValue(za.co.neroland.neroruins.gate.PrecursorGateCoreBlock.OPEN) ? 13 : 5)));
+
     // Reinforced shells (decision 039): enclose every room behind a puzzle gate so it cannot be mined into.
     public static final RegistrationProvider.RegistryEntry<Block> REINFORCED_SURVEY_HULL =
             //? if >=26.4 {
@@ -151,6 +169,21 @@ public final class ModBlocks {
     *///?}
         return BLOCKS.register(name, key -> new Block(PropertiesCompat.block(key).mapColor(color)
                 .strength(-1.0F, 3600000.0F).sound(sound).noLootTable()));
+    }
+
+    private static Block.Properties gate(net.minecraft.resources.ResourceKey<Block> key) {
+        return PropertiesCompat.block(key).mapColor(MapColor.COLOR_BLACK).strength(8.0F, 1200.0F)
+                .requiresCorrectToolForDrops()
+                //? if >=26.3 {
+                .pushReaction(net.minecraft.world.level.material.PushReaction.IMMOVEABLE)
+                //?} else {
+                /*.pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+                *///?}
+                //? if >=26.4 {
+                .sound(BlockSoundSets.DEEPSLATE_BRICKS);
+                //?} else {
+                /*.sound(SoundType.DEEPSLATE_BRICKS);
+                *///?}
     }
 
     private static Block.Properties fixture(net.minecraft.resources.ResourceKey<Block> key) {

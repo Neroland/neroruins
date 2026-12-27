@@ -29,9 +29,9 @@ neroland {
     fabricLegacyAccessWidener = { "legacy.accesswidener" }
 
     // Mechanical renames for older lines, applied after Neroland Core's baseline.
-    rename("1.20.5", """\bprotected (VoxelShape getShape|BlockState rotate|BlockState mirror|RenderShape getRenderShape|void tick)\(""", "public \$1(")
+    rename("1.20.5", """\bprotected (VoxelShape getShape|VoxelShape getCollisionShape|BlockState rotate|BlockState mirror|RenderShape getRenderShape|void tick)\(""", "public \$1(")
     rename("1.20.5", """net\.minecraft\.world\.level\.chunk\.status\.ChunkStatus""", "net.minecraft.world.level.chunk.ChunkStatus")
-    rename("1.20.5", """\b(?:level|server)\.registryAccess\(\)\.createSerializationContext\(NbtOps\.INSTANCE\)""", "NbtOps.INSTANCE")
+    rename("1.20.5", """\b(?:level|server|site)\.registryAccess\(\)\.createSerializationContext\(NbtOps\.INSTANCE\)""", "NbtOps.INSTANCE")
     rename("1.20.5", """\bItemStack\.isSameItemSameComponents\(""", "ItemStack.isSameItemSameTags(")
     rename("1.20.5", """\.eyeHeight\(1\.6F \* scale\)""", "")
     rename("1.20.5", """mob\.finalizeSpawn\(server, server\.getCurrentDifficultyAt\(spot\), EntitySpawnReason\.SPAWNER, null\)""", "mob.finalizeSpawn(server, server.getCurrentDifficultyAt(spot), EntitySpawnReason.SPAWNER, null, null)")
@@ -39,6 +39,9 @@ neroland {
     rename("1.20.5", """Holder<MobEffect> effect""", "MobEffect effect")
     rename("1.20.3", """NbtIo\.readCompressed\(file, NbtAccounter\.unlimitedHeap\(\)\)""", "NbtIo.readCompressed(file.toFile())")
     rename("1.20.5", """\.getOrThrow\(\)""", ".result().orElseThrow()")
+    // 26.1 renamed ChunkPos.asLong(x, z) to pack and Entity.getTags() to entityTags().
+    rename("26.1", """\bChunkPos\.pack\(""", "ChunkPos.asLong(")
+    rename("26.1", """\.entityTags\(\)""", ".getTags()")
     // --- Entity renames (as NeroCreatures) ---
     // 1.21.2 moved the level into these entity calls (EntityType.create, hurt -> hurtServer,
     // doHurtTarget, spawnAtLocation) and EntityType.Builder.build takes the id as a string before it.

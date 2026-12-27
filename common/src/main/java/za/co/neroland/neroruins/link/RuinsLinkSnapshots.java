@@ -55,6 +55,7 @@ final class RuinsLinkSnapshots implements LinkSnapshotProvider {
                         RuinsLinkJson.vaults(source.claims(playerId), source.heldRewards(playerId));
                 case RuinsLinkModule.SECTION_MILESTONES ->
                         RuinsLinkJson.milestones(RuinsLinkJson.milestoneGates(), gate -> source.gateOpen(playerId, gate));
+                case RuinsLinkModule.SECTION_RUNS -> RuinsLinkJson.runs(source.runs(playerId));
                 default -> new JsonObject();
             };
         } catch (RuntimeException e) {

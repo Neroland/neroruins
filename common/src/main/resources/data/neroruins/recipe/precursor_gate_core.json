@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": "minecraft:polished_deepslate",
+    "G": "#nerolandcore:materials/plasma_glass",
+    "S": "#c:ingots/starsteel",
+    "R": "minecraft:amethyst_block"
+  },
+  "pattern": [
+    "LGL",
+    "SRS",
+    "LGL"
+  ],
+  "result": {
+    "id": "neroruins:precursor_gate_core",
+    "count": 1
+  }
+}

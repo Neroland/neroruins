@@ -1,0 +1,21 @@
+{
+  "title": "quest.neroruins.sealed_sites.craft_key.title",
+  "description": "quest.neroruins.sealed_sites.craft_key.desc",
+  "icon": "neroruins:expedition_key_1",
+  "prerequisites": [
+    "neroruins:sealed_sites/build_gate"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:craft_item",
+      "item": "neroruins:expedition_key_1",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 75
+    }
+  ]
+}

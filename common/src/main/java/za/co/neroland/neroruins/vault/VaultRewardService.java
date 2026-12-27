@@ -90,7 +90,7 @@ public final class VaultRewardService {
         ClaimLedger ledger = ClaimLedger.get(level.getServer());
         var location = location(level, cache.getBlockPos());
         long now = System.currentTimeMillis();
-        roll(solver, level, cache.getBlockPos(), cache.lootTable(), cache.structure(), ledger, location, now)
+        roll(solver, level, cache, ledger, location, now)
                 .ifPresent(rolled -> ledger.reserve(location, solver.getUUID(), policy.get(), now, rolled));
     }
 
@@ -140,7 +140,7 @@ public final class VaultRewardService {
     }
 
     /** Reads the ballast plates around a cache at the moment of the attempt. */
-    static boolean puzzleSolved(ServerLevel level, BlockPos pos) {
+    public static boolean puzzleSolved(ServerLevel level, BlockPos pos) {
         List<BallastPuzzle.Plate> plates = new ArrayList<>();
         for (BlockPos at : BlockPos.betweenClosed(pos.offset(-PUZZLE_RADIUS, -3, -PUZZLE_RADIUS),
                 pos.offset(PUZZLE_RADIUS, 3, PUZZLE_RADIUS))) {
@@ -154,7 +154,6 @@ public final class VaultRewardService {
 
     private static Result deliver(ServerPlayer player, ServerLevel level, VaultCacheBlockEntity cache) {
         BlockPos pos = cache.getBlockPos();
-        String tableId = cache.lootTable();
         Result available = availability(player, level, cache);
         if (available != Result.AVAILABLE && available != Result.RESERVED) return available;
         var server = level.getServer();
@@ -163,8 +162,7 @@ public final class VaultRewardService {
         long now = System.currentTimeMillis();
         Optional<ClaimLedger.Reservation> reservation = ledger.reservation(location, player.getUUID());
         if (reservation.isEmpty()) {
-            Optional<ClaimLedger.Reservation> rolled = roll(player, level, pos, tableId, cache.structure(), ledger,
-                    location, now);
+            Optional<ClaimLedger.Reservation> rolled = roll(player, level, cache, ledger, location, now);
             if (rolled.isEmpty()) return Result.UNAVAILABLE;
             var policy = VaultClaimPolicy.parse(NeroRuinsConfig.VAULT_MODE.get()).orElseThrow();
             if (!ledger.reserve(location, player.getUUID(), policy, now, rolled.get())) return Result.ALREADY_CLAIMED;
@@ -190,11 +188,13 @@ public final class VaultRewardService {
         return Result.CLAIMED;
     }
 
-    private static Optional<ClaimLedger.Reservation> roll(ServerPlayer player, ServerLevel level, BlockPos pos,
-            String tableId, String structure, ClaimLedger ledger, ClaimLedger.Location location, long now) {
-        Identifier table = Identifier.tryParse(tableId);
+    private static Optional<ClaimLedger.Reservation> roll(ServerPlayer player, ServerLevel level,
+            VaultCacheBlockEntity cache, ClaimLedger ledger, ClaimLedger.Location location, long now) {
+        BlockPos pos = cache.getBlockPos();
+        String structure = cache.structure();
+        Identifier table = Identifier.tryParse(cache.lootTable());
         Long previous = ledger.lastClaim(location, player.getUUID());
-        long seed = VaultLootSeed.forClaim(level.getSeed(), pos.asLong(), location.dimension(), table.toString(),
+        long seed = VaultLootSeed.forClaim(level.getSeed() ^ cache.salt(), pos.asLong(), location.dimension(), table.toString(),
                 player.getUUID(), previous);
         List<ItemStack> rewards;
         try {
@@ -243,7 +243,7 @@ public final class VaultRewardService {
         return new ArrayList<>(lootTable.getRandomItems(params, seed));
     }
 
-    private static List<ItemStack> decode(ServerLevel level, List<CompoundTag> items) {
+    public static List<ItemStack> decode(ServerLevel level, List<CompoundTag> items) {
         var ops = level.registryAccess().createSerializationContext(NbtOps.INSTANCE);
         List<ItemStack> result = new ArrayList<>(items.size());
         for (CompoundTag item : items) {

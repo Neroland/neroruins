@@ -267,6 +267,25 @@ def frieze(t, axis, fixed, start, end, y, seed):
 
 # ---------------------------------------------------------------- spine pieces
 
+GATE_FRAME = "neroruins:precursor_gate_frame"
+# Per hub variant: the frames that have fallen out of the ring, as (steps from the core, height), and where one lies.
+GATE_GAPS = (((-1, 4), (2, 3)), ((1, 4), (2, 4), (-2, 2)), ((0, 4), (-2, 3), (2, 1)))
+GATE_FALLEN = ((26, 42), (18, 42), (19, 38))
+
+
+def ruined_gate(t, x, floor, z, v):
+    """A Precursor Gate on the plaza, facing the way in. It is short of two or three frames, one of which lies near it."""
+    for dx in range(-2, 3):
+        for y in range(5):
+            if (abs(dx) == 2 or y in (0, 4)) and (dx, y) not in GATE_GAPS[v] + ((0, 0),):
+                pos = (x + dx, floor + y, z)
+                t.box(pos, pos, GATE_FRAME)
+    core = (x, floor, z)
+    t.box(core, core, {"id": "neroruins:precursor_gate_core", "properties": {"facing": "south", "open": "false"}})
+    fx, fz = GATE_FALLEN[v]
+    t.box((fx, floor + 1, fz), (fx, floor + 1, fz), GATE_FRAME)
+
+
 def citadel_hub(v, log):
     """The precinct ziggurat. Plaza at local south, ziggurat touching the north face; spine exit north."""
     t = T(f"lattice_temple_citadel_hub_{v}", (45, 28, 45))
@@ -304,6 +323,7 @@ def citadel_hub(v, log):
         t.box((x, base + 1, z), (x, base + 6 + v, z), L)
         t.box((x, base + 3, z), (x, base + 3, z), G(x * z + v))
         t.box((x, base + 7 + v, z), (x, base + 7 + v, z), C)
+    ruined_gate(t, 22, base, 40, v)
     # Salvage chests in the foyer.
     t.chest((10, base + 1, 3 + v), "lattice_temple_salvage")
     t.chest((34, base + 1, 27 - v), "lattice_temple_salvage")

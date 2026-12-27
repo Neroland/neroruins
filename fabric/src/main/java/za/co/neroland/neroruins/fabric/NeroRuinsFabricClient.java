@@ -25,10 +25,19 @@ public final class NeroRuinsFabricClient implements ClientModInitializer {
                 net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
                         za.co.neroland.neroruins.registry.ModBlockEntities.LOG_TERMINAL.get()),
                 terminal);
+        net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<
+                za.co.neroland.neroruins.gate.PrecursorGateBlockEntity, za.co.neroland.neroruins.client.PrecursorGateRenderer.State> gate =
+                context -> new za.co.neroland.neroruins.client.PrecursorGateRenderer();
+        net.minecraft.core.Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
+                        za.co.neroland.neroruins.registry.ModBlockEntities.PRECURSOR_GATE.get()), gate);
         screen(za.co.neroland.neroruins.registry.ModMenuTypes.VAULT_CACHE.get(),
                 za.co.neroland.neroruins.client.VaultCacheScreen::new);
         screen(za.co.neroland.neroruins.registry.ModMenuTypes.GLYPH_LOCK.get(),
                 za.co.neroland.neroruins.client.GlyphLockScreen::new);
+        screen(za.co.neroland.neroruins.registry.ModMenuTypes.RELIC_BENCH.get(),
+                za.co.neroland.neroruins.client.RelicBenchScreen::new);
         za.co.neroland.neroruins.client.GuardianRenderers.registerAll(
                 new za.co.neroland.neroruins.client.GuardianRenderers.Sink() {
             @Override
@@ -47,12 +56,18 @@ public final class NeroRuinsFabricClient implements ClientModInitializer {
         net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
                 za.co.neroland.neroruins.registry.ModBlockEntities.LOG_TERMINAL.get(),
                 context -> new za.co.neroland.neroruins.client.LogTerminalRenderer());
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(
+                za.co.neroland.neroruins.registry.ModBlockEntities.PRECURSOR_GATE.get(),
+                context -> new za.co.neroland.neroruins.client.PrecursorGateRenderer());
         net.minecraft.client.gui.screens.MenuScreens.register(
                 za.co.neroland.neroruins.registry.ModMenuTypes.VAULT_CACHE.get(),
                 za.co.neroland.neroruins.client.VaultCacheScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(
                 za.co.neroland.neroruins.registry.ModMenuTypes.GLYPH_LOCK.get(),
                 za.co.neroland.neroruins.client.GlyphLockScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(
+                za.co.neroland.neroruins.registry.ModMenuTypes.RELIC_BENCH.get(),
+                za.co.neroland.neroruins.client.RelicBenchScreen::new);
         za.co.neroland.neroruins.client.GuardianRenderers.registerAll(new za.co.neroland.neroruins.client.GuardianRenderers.Sink() {
             @Override
             public <E extends net.minecraft.world.entity.Entity> void register(net.minecraft.world.entity.EntityType<? extends E> type,

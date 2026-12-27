@@ -4,6 +4,8 @@
     "neroruins:latticework",
     "neroruins:lattice_floor",
     "neroruins:resonance_crystal_block",
-    "neroruins:glyph_stone"
+    "neroruins:glyph_stone",
+    "neroruins:precursor_gate_frame",
+    "neroruins:precursor_gate_core"
   ]
 }

@@ -1,0 +1,36 @@
+{
+  "title": "chapter.neroruins.sealed_sites.title",
+  "icon": "neroruins:precursor_gate_core",
+  "quests": [
+    {
+      "quest": "neroruins:sealed_sites/build_gate",
+      "x": 0,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:sealed_sites/craft_key",
+      "x": 2,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:sealed_sites/first_site",
+      "x": 4,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:sealed_sites/tier_3",
+      "x": 6,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:sealed_sites/tier_5",
+      "x": 8,
+      "y": 0
+    },
+    {
+      "quest": "neroruins:sealed_sites/relic_bench",
+      "x": 4,
+      "y": 2
+    }
+  ]
+}

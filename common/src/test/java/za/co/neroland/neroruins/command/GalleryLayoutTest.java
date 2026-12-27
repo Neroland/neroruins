@@ -65,6 +65,21 @@ class GalleryLayoutTest {
     }
 
     @Test
+    void theSealedSiteCornerIsClearedAndTouchesNothingElse() {
+        var plan = GalleryLayout.plan(0, 0, 16, 90, List.of());
+        int z = GalleryLayout.SITE_ROW_Z;
+        int west = GalleryLayout.GATE_X - GalleryLayout.GATE_HALF_WIDTH;
+        assertTrue(plan.bounds().contains(west, 0, z) && plan.bounds().contains(GalleryLayout.GATE_X, 4, z));
+        assertTrue(plan.bounds().contains(GalleryLayout.BENCH_X, 1, z));
+        assertTrue(west > GalleryLayout.START_X + plan.frameColumns(), "the gate stands clear of the item wall");
+        assertTrue(west > GalleryLayout.START_X + 15 * GalleryLayout.GLYPH_SPACING, "and of the glyphs");
+        assertTrue(z > GalleryLayout.PLATE_ROW_Z + 2 && z + 2 < GalleryLayout.TEMPLATE_START_Z);
+        assertTrue(GalleryLayout.WARDEN_X - 1 > GalleryLayout.GATE_X + GalleryLayout.GATE_HALF_WIDTH);
+        assertTrue(GalleryLayout.WARDEN_X + 1 < GalleryLayout.SITE_WALL_X);
+        assertEquals(8, GalleryLayout.SITE_WALL_FRAMES, "five keys and three rolled relics");
+    }
+
+    @Test
     void templatesBelongToTheLongestMatchingFamily() {
         assertEquals(Optional.of("bunker"), GalleryLayout.familyOf("bunker_hub_a"));
         assertEquals(Optional.of("bunker"), GalleryLayout.familyOf("bunker"));

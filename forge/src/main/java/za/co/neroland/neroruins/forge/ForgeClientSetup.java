@@ -30,6 +30,7 @@ public final class ForgeClientSetup {
             screen(ModMenuTypes.LOG_TERMINAL.get(), LogTerminalScreen::new);
             screen(ModMenuTypes.VAULT_CACHE.get(), za.co.neroland.neroruins.client.VaultCacheScreen::new);
             screen(ModMenuTypes.GLYPH_LOCK.get(), za.co.neroland.neroruins.client.GlyphLockScreen::new);
+            screen(ModMenuTypes.RELIC_BENCH.get(), za.co.neroland.neroruins.client.RelicBenchScreen::new);
             net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<
                     za.co.neroland.neroruins.terminal.LogTerminalBlockEntity,
                     za.co.neroland.neroruins.client.LogTerminalRenderer.State> terminal =
@@ -37,6 +38,13 @@ public final class ForgeClientSetup {
             registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
                     net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
                             za.co.neroland.neroruins.registry.ModBlockEntities.LOG_TERMINAL.get()), terminal);
+            net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<
+                    za.co.neroland.neroruins.gate.PrecursorGateBlockEntity,
+                    za.co.neroland.neroruins.client.PrecursorGateRenderer.State> gate =
+                    context -> new za.co.neroland.neroruins.client.PrecursorGateRenderer();
+            registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                    net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
+                            za.co.neroland.neroruins.registry.ModBlockEntities.PRECURSOR_GATE.get()), gate);
             za.co.neroland.neroruins.client.GuardianRenderers.registerAll(
                     new za.co.neroland.neroruins.client.GuardianRenderers.Sink() {
                 @Override
@@ -51,6 +59,7 @@ public final class ForgeClientSetup {
             /*MenuScreens.register(ModMenuTypes.LOG_TERMINAL.get(), LogTerminalScreen::new);
             MenuScreens.register(ModMenuTypes.VAULT_CACHE.get(), za.co.neroland.neroruins.client.VaultCacheScreen::new);
             MenuScreens.register(ModMenuTypes.GLYPH_LOCK.get(), za.co.neroland.neroruins.client.GlyphLockScreen::new);
+            MenuScreens.register(ModMenuTypes.RELIC_BENCH.get(), za.co.neroland.neroruins.client.RelicBenchScreen::new);
             *///?}
         });
     }
@@ -84,6 +93,8 @@ public final class ForgeClientSetup {
     /*private static void registerRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(za.co.neroland.neroruins.registry.ModBlockEntities.LOG_TERMINAL.get(),
                 context -> new za.co.neroland.neroruins.client.LogTerminalRenderer());
+        event.registerBlockEntityRenderer(za.co.neroland.neroruins.registry.ModBlockEntities.PRECURSOR_GATE.get(),
+                context -> new za.co.neroland.neroruins.client.PrecursorGateRenderer());
         za.co.neroland.neroruins.client.GuardianRenderers.registerAll(new za.co.neroland.neroruins.client.GuardianRenderers.Sink() {
             @Override
             public <E extends net.minecraft.world.entity.Entity> void register(net.minecraft.world.entity.EntityType<? extends E> type,

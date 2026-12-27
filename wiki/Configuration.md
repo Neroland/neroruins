@@ -20,11 +20,12 @@ Settings live in `config/neroruins.properties`, created on first launch.
 | `relics.rebreatherRadius` | `2` | Radius, `1`–`3` blocks, of a held Precursor Rebreather's air (Nerospace only). |
 | `relics.gravityAnchorKnockbackResistance` | `0.5` | Knockback resistance, `0.0`–`1.0`, a held Gravity Anchor adds. |
 | `relics.gravityAnchorGravityBoost` | `0.35` | Extra gravity, `0.0`–`1.0` (a share of normal), a held Gravity Anchor gives on a low-gravity world (Minecraft 1.20.5 and later). |
+| `relics.rolledEnabled` | `true` | [Rolled relics](Relic-Bench.md): winners of a sealed site get one, and a held one gives its bonuses. |
 | `vaults.enabled` | `true` | Allow vault claims. |
 | `vaults.mode` | `per_player` | `per_player`, `first_come` or `timed(hours)`. See [Puzzles](Puzzles.md#vault-modes). |
 | `archive.keepShards` | `false` | Keep data shards after reading them. |
 | `privacy.recordDiscoveryPositions` | `true` | Store the hub position of ruins a player enters in their own Expedition Record. |
-| `privacy.expeditionRetentionDays` | `365` | Days to keep discovery positions; `0` keeps them until erasure. |
+| `privacy.expeditionRetentionDays` | `365` | Days to keep discovery positions, and days after a player's last sealed site to keep their sealed site record with any items still waiting for them; `0` keeps both until erasure. |
 | `privacy.claimRetentionDays` | `0` | Days to keep vault claims; `0` keeps them until erasure. Expiring a claim makes that vault claimable again. |
 
 Turning a family off stops new generation; ruins already generated stay in the world.
@@ -33,5 +34,18 @@ These keys are present but have **no effect yet**: `guardians.enabled`, `traps.e
 `privacy.archiveRetention` and `pushNotifications.enabled`.
 
 Spawn tables, loot tables, biome tags and structure placement are data and can be changed with data packs.
+
+## Sealed sites
+
+All of these are server settings. See [Sealed Sites](Sealed-Sites.md).
+
+| Key | Default | Effect |
+| --- | --- | --- |
+| `runs.enabled` | `true` | Allow new sealed sites. Sites that are already open can be finished. |
+| `runs.maxActive` | `8` | How many sites may be open at once, `1` to `64`. |
+| `runs.partySize` | `4` | Players per site, `1` to `16`, counting whoever opened it. |
+| `runs.timeLimitMinutes` | `60` | How long a site stays open, `5` to `600` minutes. |
+| `runs.emptyMinutes` | `5` | How long a site with nobody inside stays open, `1` to `60` minutes. |
+| `runs.wardenHealthMultiplier` | `1.0` | The Warden Sentinel's health, `0.25` to `4.0` times normal. Minecraft caps health at 1024. |
 
 [Home](Home.md)

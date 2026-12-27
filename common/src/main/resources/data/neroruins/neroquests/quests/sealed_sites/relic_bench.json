@@ -1,0 +1,31 @@
+{
+  "title": "quest.neroruins.sealed_sites.relic_bench.title",
+  "description": "quest.neroruins.sealed_sites.relic_bench.desc",
+  "icon": "neroruins:relic_bench",
+  "prerequisites": [
+    "neroruins:sealed_sites/first_site"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:craft_item",
+      "item": "neroruins:relic_bench",
+      "count": 1
+    },
+    {
+      "type": "neroquests:collect_item",
+      "tag": "neroruins:rolled_relics",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 150
+    },
+    {
+      "type": "neroquests:item",
+      "item": "neroruins:data_shard",
+      "count": 2
+    }
+  ]
+}

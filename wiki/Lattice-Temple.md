@@ -22,6 +22,16 @@ fields and other satellites surround the citadel, out to roughly 200 blocks.
 The citadel tells the last chapter of the story; its logs follow the route in order, with the final
 entries deepest.
 
+### The ruined gate
+
+On the plaza stands a **Precursor Gate** the Architects left behind. Its core is in place, but two or three frames are
+gone from the ring, and one of them lies nearby. Put the fallen frame back, craft the one or two that are still missing,
+and the gate works like one you built yourself. See [Sealed Sites](Sealed-Sites.md).
+
+Only citadels in areas nobody has visited yet get a ruined gate.
+
+![A working Precursor Gate](https://raw.githubusercontent.com/Neroland/neroruins/main/art/sites/gate_tier_1.png)
+
 ## Complexes and wayshrines
 
 - **Complexes** have a guardian hall, a glyph gate and a vault. The Nyxara complex holds that chapter's logs,

@@ -9,10 +9,11 @@ import za.co.neroland.nerolandcore.entity.EntityRegistrationSupport;
 import za.co.neroland.nerolandcore.registry.RegistrationProvider;
 import za.co.neroland.neroruins.NeroRuinsCommon;
 import za.co.neroland.neroruins.guardian.Sentinel;
+import za.co.neroland.neroruins.guardian.WardenSentinel;
 import za.co.neroland.neroruins.platform.Services;
 
 /**
- * NeroRuins' entity types: the three Sentinel marks. Attributes ride Core's
+ * NeroRuins' entity types: the three Sentinel marks and the Warden Sentinel. Attributes ride Core's
  * {@link EntityRegistrationSupport} seam; {@link #registerEntitySupport()} must run after
  * {@link #init()} because Fabric applies attributes the moment they are declared.
  */
@@ -27,6 +28,14 @@ public final class ModEntities {
     /** Every Sentinel type, in mark order. */
     public static final List<RegistrationProvider.RegistryEntry<EntityType<Sentinel>>> SENTINELS =
             List.of(SENTINEL_MK1, SENTINEL_MK2, SENTINEL_MK3);
+
+    /** The boss of a sealed site. */
+    public static final RegistrationProvider.RegistryEntry<EntityType<WardenSentinel>> WARDEN_SENTINEL =
+            TYPES.register("warden_sentinel", key -> EntityType.Builder.<WardenSentinel>of(WardenSentinel::new, MobCategory.MONSTER)
+                    .sized(1.8F, 3.4F)
+                    //? if >=1.20.5
+                    .eyeHeight(2.9F)
+                    .fireImmune().clientTrackingRange(10).build(key));
 
     private ModEntities() { }
 
@@ -44,5 +53,6 @@ public final class ModEntities {
         entities.registerAttributes(SENTINEL_MK1, Sentinel.Mark.MK1::attributes);
         entities.registerAttributes(SENTINEL_MK2, Sentinel.Mark.MK2::attributes);
         entities.registerAttributes(SENTINEL_MK3, Sentinel.Mark.MK3::attributes);
+        entities.registerAttributes(WARDEN_SENTINEL, WardenSentinel::attributes);
     }
 }

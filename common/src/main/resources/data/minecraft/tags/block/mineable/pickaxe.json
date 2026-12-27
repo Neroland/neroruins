@@ -8,6 +8,9 @@
     "neroruins:lattice_floor",
     "neroruins:resonance_crystal_block",
     "neroruins:glyph_stone",
-    "neroruins:arc_grate"
+    "neroruins:arc_grate",
+    "neroruins:relic_bench",
+    "neroruins:precursor_gate_frame",
+    "neroruins:precursor_gate_core"
   ]
 }
