@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `privacy.expeditionRetentionDays` also covers the sealed site record.
 - Updated Nerospace (optional) to 2.23.1, NeoForge for 26.4.1 to 26.4.1.7-beta and NeoForm for 26.1.2 to 26.1.2-2.
 - Updated the Neroland build plugins to 0.6.3.
+- The build fetches Stonecutter from the Gradle plugin portal, so an outage of its own download server no longer stops a
+  release.
 
 ### Fixed
 
