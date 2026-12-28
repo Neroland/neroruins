@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Writes the art of the sealed sites (stdlib only, deterministic).
+"""Writes the art of the sealed sites (deterministic; needs Pillow).
 
 The Precursor Gate (frame, core, veil), the Relic Bench, the Expedition Keys, the three relics, the Warden
 Sentinel's spawn egg, and the Warden Sentinel itself: its 128 x 128 texture, its glow texture and the cube list of
 `client/WardenModel.java` (between the `gen:begin` / `gen:end` markers) all come from the one part table below, so
-the texture can never drift from the model. Block and item JSON is written here too. Run from the repository root:
+the texture can never drift from the model. Block and item JSON is written here too. Block
+textures are finished with the Neroland block style on the way to disk (`block_png.py`). Run from the repository root:
 
     python3 tools/gen_sealed_site_art.py          # write the PNGs, the JSON and the model's cube list
     python3 tools/gen_sealed_site_art.py --check  # fail if a file is missing or differs
@@ -18,6 +19,8 @@ import struct
 import sys
 import zlib
 from pathlib import Path
+
+import block_png
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "common/src/main/resources/assets/neroruins"
@@ -1416,11 +1419,16 @@ def main(argv):
     for name in sorted(files):
         path = ASSETS / name
         if check:
-            if not path.is_file() or path.read_bytes() != files[name]:
+            same = (block_png.matches(path, files[name]) if block_png.is_block(path)
+                    else path.is_file() and path.read_bytes() == files[name])
+            if not same:
                 stale.append(str(path.relative_to(ROOT)))
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(files[name])
+            if block_png.is_block(path):
+                block_png.write(path, files[name])
+            else:
+                path.write_bytes(files[name])
     current, wanted = model_source()
     if wanted is None:
         stale.append(str(MODEL_JAVA.relative_to(ROOT)) + " (missing, or without its gen:begin / gen:end markers)")
