@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-28
+
+### Changed
+
+- Block textures have new, slightly brighter shading: the Survey hull, latticework, doors, vault
+  caches, conduits, the Precursor Gate, the Relic Bench and more. Every block keeps its own colours. Glyph Stones, the
+  Resonance Crystal Block and the gate's glowing veil are unchanged.
+- Requires Neroland Core 1.39.2.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check`).
+
 ## [0.16.1] - 2026-12-27
 
 ### Fixed

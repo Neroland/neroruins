@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Writes the Precursor Trail textures (stdlib only, deterministic).
+"""Writes the Precursor Trail textures (deterministic; needs Pillow).
 
-Each texture is a 16 x 16 character grid plus a palette, so the art is reviewable as text and the PNG bytes are
-the same on every machine. Run from the repository root:
+Each texture is a 16 x 16 character grid plus a palette, so the art is reviewable as text. Block textures are finished
+with the Neroland block style on the way to disk (`block_png.py`). Run from the repository root:
 
     python3 tools/gen_trail_textures.py          # write the PNGs
     python3 tools/gen_trail_textures.py --check  # fail if a PNG is missing or differs
@@ -12,6 +12,8 @@ import struct
 import sys
 import zlib
 from pathlib import Path
+
+import block_png
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXTURES = ROOT / "common/src/main/resources/assets/neroruins/textures"
@@ -223,11 +225,16 @@ def main(argv):
         path = TEXTURES / (name + ".png")
         data = png(rows)
         if check:
-            if not path.is_file() or path.read_bytes() != data:
+            same = (block_png.matches(path, data) if block_png.is_block(path)
+                    else path.is_file() and path.read_bytes() == data)
+            if not same:
                 stale.append(str(path.relative_to(ROOT)))
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(data)
+            if block_png.is_block(path):
+                block_png.write(path, data)
+            else:
+                path.write_bytes(data)
     if stale:
         print("stale or missing textures (run tools/gen_trail_textures.py):")
         for path in stale:

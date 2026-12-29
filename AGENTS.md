@@ -33,7 +33,7 @@
   Record; record gates `neroruins:trail/<world>` + `trail/complete`; Atmosphere Core and Precursor relics reach Nerospace
   only through `compat/nerospace/NerospaceBridge` (compileOnly on Nerospace's public `api` package, `isModLoaded` guard,
   never reflection). Host-world palettes: `worldgen/palette/` + `data/<ns>/neroruins/host_palettes/`.
-- Version: **0.16.1** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.39.1. 0.16.0 adds sealed
+- Version: **0.17.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.39.2. 0.16.0 adds sealed
   sites (see "Sealed-site invariants"). 0.15.0 added
   `demo/NeroRuinsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; it places ruin templates
   through `GalleryCommands.pieceSettings`, so a changed `puzzle_glyph`, `puzzle_conduit`, `lattice_temple_spire_0` or
@@ -113,6 +113,10 @@
 
 - **Resources are HAND-AUTHORED in `common/src/main/resources`** — the multiloader does not run datagen.
   Validate JSON after edits.
+- **Block textures go through `tools/neroland_style.py`** (`save_block`; `--check`; the generators call it through
+  `tools/block_png.py`). It keeps every pixel's colour and only changes shading, with one fixed curve for every texture;
+  natural blocks (Glyph Stones and the Resonance Crystal Block here) and see-through ones (the gate's veil) are left as drawn.
+  Never run a hue change over a block.
 - **Platform seams via ServiceLoader (no Architectury).** Put loader-agnostic code in `common/`; ship one
   impl per loader plus a `META-INF/services` entry. Keep `common/` free of `net.neoforged.*` /
   `net.fabricmc.*` / `net.minecraftforge.*` imports.
