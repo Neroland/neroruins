@@ -8,7 +8,7 @@ The Minecraft 1.20 series is supported on Fabric from 1.20 through 1.20.6, Forge
 through 1.20.4 and on 1.20.6, and NeoForge on 1.20.2 through 1.20.6. Later builds cover 1.21.1, 1.21.3, 1.21.4,
 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1 on all three loaders.
 
-> **Version 0.19.0, beta.** New in this version: the [Expedition Hall](Colony-Expedition-Hall.md) for NeroColonies, and
+> **Version 0.18.0, beta.** New in this version: the [Expedition Hall](Colony-Expedition-Hall.md) for NeroColonies, and
 > ruins count towards NeroTrophies' Trophy Seasons. New since
 > 0.16.0: [Sealed Sites](Sealed-Sites.md), expeditions you can run again and again.
 > If anything breaks, please [report it](https://github.com/Neroland/neroruins/issues).
