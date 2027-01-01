@@ -2,7 +2,7 @@
 
 > Part of the Neroland sci-fi Minecraft mod ecosystem, built on **Neroland Core**.
 
-**Status:** beta — version `0.18.0`. Six ruin families with puzzles, guardians, per-player vaults,
+**Status:** beta — version `0.19.0`. Six ruin families with puzzles, guardians, per-player vaults,
 relics, data logs and expedition tools, and sealed sites to run again and again. Requires **Neroland Core 1.42.0**; most ruins generate on
 **Nerospace**'s worlds. Player documentation lives in the [wiki](wiki/Home.md).
 
@@ -14,6 +14,7 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
   in outpost, complex and citadel sizes, each a jigsaw hub with seeded satellite structures
   (`worldgen.structure.ComplexHub`, `worldgen.placement.SatellitePlacement`). Structure pieces are authored
   as JSON specs in `tools/templates/` and built into NBT by `tools/build_templates.py`.
+- An Expedition Hall for NeroColonies (data only; `tools/gen_colony_blueprints.py`): Nerans go on relic trips.
 - Six puzzle types seeded per instance by the `neroruins:puzzle_seed` processor (`puzzle/`), Sealed Doors,
   and reinforced unbreakable shells around gated rooms.
 - Guardians: the Sentinel entity, the Ruin Spawner with data-driven `spawn_tables/`, and the Arc Grate

@@ -657,5 +657,8 @@
   "season.neroruins.puzzles": "Solve puzzles in ruins",
   "season.neroruins.ruins": "Discover ruins",
   "season.neroruins.time.sealed_site": "Fastest sealed site",
-  "season.neroruins.time.deep_site": "Fastest sealed site of tier 3 or higher"
+  "season.neroruins.time.deep_site": "Fastest sealed site of tier 3 or higher",
+  "blueprint.neroruins.expedition_hall_1": "Expedition Hall I",
+  "blueprint.neroruins.expedition_hall_2": "Expedition Hall II",
+  "blueprint.neroruins.expedition_hall_3": "Expedition Hall III"
 }
