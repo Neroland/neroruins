@@ -1,0 +1,13 @@
+{
+  "icon": "neroruins:surveyors_compass",
+  "requires_mods": [
+    "neroruins"
+  ],
+  "deed": "neroruins:ruin_discovered",
+  "steps": [
+    2,
+    5,
+    12
+  ],
+  "daily": 3
+}

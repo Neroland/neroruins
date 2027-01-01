@@ -1,0 +1,7 @@
+{
+  "icon": "neroruins:precursor_gate_core",
+  "requires_mods": [
+    "neroruins"
+  ],
+  "deed": "neroruins:site_cleared"
+}

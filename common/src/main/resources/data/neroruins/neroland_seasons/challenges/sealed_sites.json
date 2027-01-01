@@ -1,0 +1,13 @@
+{
+  "icon": "neroruins:precursor_gate_core",
+  "requires_mods": [
+    "neroruins"
+  ],
+  "deed": "neroruins:site_cleared",
+  "steps": [
+    1,
+    3,
+    6
+  ],
+  "daily": 2
+}

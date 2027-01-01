@@ -44,6 +44,7 @@ All of these are optional, but the first one makes a big difference.
 - **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)** opens up most of the mod: all of its worlds have ruins, and the Precursor Trail runs through them.
 - **[NeroMaps](https://www.curseforge.com/minecraft/mc-mods/neromaps)** draws the ruins you have entered floor by floor, and vaults can hold pieces of a treasure chart.
 - **[NeroCreatures](https://www.curseforge.com/minecraft/mc-mods/nerocreatures)** adds its own creatures to the guardians.
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)** can build an Expedition Hall, whose Nerans go out to look for relics and always come home.
 - **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)** adds the Expedition Notes, Precursor Trail and Sealed Sites chapters.
 - **[NeroTrophies](https://www.curseforge.com/minecraft/mc-mods/nerotrophies)** has trophies for explorers, with three for sealed sites.
 

@@ -25,9 +25,11 @@ import za.co.neroland.neroruins.config.NeroRuinsConfig;
 import za.co.neroland.neroruins.data.ClaimLedger;
 import za.co.neroland.neroruins.data.VaultClaimPolicy;
 import za.co.neroland.neroruins.loot.ChartFragmentLoot;
+import za.co.neroland.neroruins.progression.RuinDeeds;
 import za.co.neroland.neroruins.progression.RuinMilestones;
 import za.co.neroland.neroruins.puzzle.BallastPlateBlock;
 import za.co.neroland.neroruins.puzzle.BallastPuzzle;
+import za.co.neroland.neroruins.run.SiteRuns;
 
 /**
  * Server-side vault claims. A claim is made in two steps so a retry can never re-roll: the first attempt
@@ -100,10 +102,12 @@ public final class VaultRewardService {
             if (!puzzleSolved(level, cache.getBlockPos())) return Result.SEALED;
             cache.unseal();
             RuinMilestones.puzzleSolver(player);
+            if (inRuin(level, cache.getBlockPos())) RuinDeeds.puzzleSolved(player);
         }
         Result result = deliver(player, level, cache);
         if (result == Result.CLAIMED && cache.puzzle()) {
             RuinMilestones.firstVault(player);
+            if (inRuin(level, cache.getBlockPos())) RuinDeeds.vaultClaimed(player);
             Identifier structure = Identifier.tryParse(cache.structure());
             if (structure != null && !cache.structure().isEmpty()) RuinMilestones.vaultClaimed(level.getServer(), structure);
             za.co.neroland.neroruins.trail.TrailLoot.claimed(player, level, cache.structure(), cache.lootTable());
@@ -137,6 +141,11 @@ public final class VaultRewardService {
         inventory.setChanged();
         player.inventoryMenu.broadcastChanges();
         return Result.CLAIMED;
+    }
+
+    /** Whether {@code pos} lies in a generated ruin or a sealed site, and not in a gallery or a build by hand. */
+    public static boolean inRuin(ServerLevel level, BlockPos pos) {
+        return SiteRuns.isSite(level) || !level.structureManager().getAllStructuresAt(pos).isEmpty();
     }
 
     /** Reads the ballast plates around a cache at the moment of the attempt. */

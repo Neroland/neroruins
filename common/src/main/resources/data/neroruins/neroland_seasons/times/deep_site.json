@@ -1,0 +1,7 @@
+{
+  "icon": "neroruins:expedition_key_5",
+  "requires_mods": [
+    "neroruins"
+  ],
+  "deed": "neroruins:deep_site_cleared"
+}

@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import za.co.neroland.neroruins.progression.RuinDeeds;
 import za.co.neroland.neroruins.progression.RuinMilestones;
 import za.co.neroland.neroruins.vault.VaultCacheBlockEntity;
 import za.co.neroland.neroruins.vault.VaultRewardService;
@@ -30,6 +31,11 @@ public final class PuzzleUnlock {
 
     /** Opens what the lock at {@code lock} controls. Returns whether anything was still closed. */
     public static boolean open(ServerLevel level, BlockPos lock, ServerPlayer solver) {
+        return open(level, lock, solver, List.of(solver));
+    }
+
+    /** The same for a puzzle that {@code together} solved as a group. */
+    public static boolean open(ServerLevel level, BlockPos lock, ServerPlayer solver, List<ServerPlayer> together) {
         boolean changed = false;
         List<VaultCacheBlockEntity> unsealed = new ArrayList<>();
         for (BlockPos at : BlockPos.betweenClosed(lock.offset(-HORIZONTAL_REACH, -VERTICAL_REACH, -HORIZONTAL_REACH),
@@ -50,6 +56,7 @@ public final class PuzzleUnlock {
         // A demo-world exhibit records nothing about the visitor who solved it.
         if (unsealed.stream().anyMatch(VaultCacheBlockEntity::exhibit)) return true;
         RuinMilestones.puzzleSolver(solver);
+        if (VaultRewardService.inRuin(level, lock)) together.forEach(RuinDeeds::puzzleSolved);
         for (VaultCacheBlockEntity cache : unsealed) VaultRewardService.holdForSolver(solver, level, cache);
         return true;
     }

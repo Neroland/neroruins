@@ -63,6 +63,7 @@ import za.co.neroland.neroruins.gate.PrecursorGateCoreBlock;
 import za.co.neroland.neroruins.guardian.RuinSpawnerBlock;
 import za.co.neroland.neroruins.guardian.RuinSpawnerBlockEntity;
 import za.co.neroland.neroruins.guardian.WardenSentinel;
+import za.co.neroland.neroruins.progression.RuinDeeds;
 import za.co.neroland.neroruins.progression.RuinMilestones;
 import za.co.neroland.neroruins.puzzle.PuzzleUnlock;
 import za.co.neroland.neroruins.registry.ModEntities;
@@ -517,7 +518,7 @@ public final class SiteRuns {
             here.forEach(player -> tell(player, Component.translatable("message.neroruins.site.room_cleared")));
         } else if (room.kind() == RoomKind.BALLAST) {
             BlockPos lock = SitePlacer.corner(run, room).offset(8, 1, 8);
-            if (VaultRewardService.puzzleSolved(site, lock)) PuzzleUnlock.open(site, lock, here.get(0));
+            if (VaultRewardService.puzzleSolved(site, lock)) PuzzleUnlock.open(site, lock, here.get(0), here);
         }
         if (SitePlacer.doorsOpen(site, run, index)) run.open |= 1 << index;
     }
@@ -642,6 +643,7 @@ public final class SiteRuns {
             award(ledger, run, player, RolledRelicItem.create(seed, run.tier));
         }
         RuinMilestones.siteCleared(player, run.tier);
+        RuinDeeds.siteCleared(player, run.tier, run.ticks);
         player.sendSystemMessage(Component.translatable("message.neroruins.site.won").withStyle(ChatFormatting.AQUA));
     }
 
