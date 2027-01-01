@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- The **Expedition Hall** for NeroColonies 1.15.0 and later: a building in three levels, made of Survey Hull, latticework
+- The **Expedition Hall** for NeroColonies 2.0.0 and later: a building in three levels, made of Survey Hull, latticework
   and Glyph Stones. Its Scouts go on relic trips and bring home ruin blocks, data shards and now and then a relic.
 
 ### Changed

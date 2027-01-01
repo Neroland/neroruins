@@ -1,7 +1,7 @@
 # Colony Expedition Hall
 
 The **Expedition Hall** is a building for [NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies). Its
-Scouts pack a lantern and some food, go out to look for relics and bring home what they find. It needs NeroColonies 1.15.0
+Scouts pack a lantern and some food, go out to look for relics and bring home what they find. It needs NeroColonies 2.0.0
 or later. Without NeroColonies nothing changes: the building is only data, and NeroRuins gets no new block or item from it.
 
 ![The three levels of the Expedition Hall](https://raw.githubusercontent.com/Neroland/neroruins/main/art/colony/neroruins_expedition_hall.png)
