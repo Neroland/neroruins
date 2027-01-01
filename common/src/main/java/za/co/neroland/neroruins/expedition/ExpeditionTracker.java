@@ -16,6 +16,7 @@ import za.co.neroland.neroruins.NeroRuinsCommon;
 import za.co.neroland.neroruins.config.NeroRuinsConfig;
 import za.co.neroland.neroruins.data.ClaimLedger;
 import za.co.neroland.neroruins.data.ExpeditionRecord;
+import za.co.neroland.neroruins.progression.RuinDeeds;
 import za.co.neroland.neroruins.progression.RuinMilestones;
 import za.co.neroland.neroruins.run.RunLedger;
 import za.co.neroland.neroruins.run.SiteRuns;
@@ -97,6 +98,7 @@ public final class ExpeditionTracker {
             var discovery = new ExpeditionRecord.Discovery(id.toString(), hub.family(), hub.sizeClass(),
                     level.dimension().identifier().toString(), position, System.currentTimeMillis());
             if (ExpeditionRecord.get(level.getServer()).discover(player.getUUID(), discovery)) {
+                RuinDeeds.ruinDiscovered(player);
                 player.connection.send(new ClientboundSetActionBarTextPacket(Component.translatable(
                         "message.neroruins.discovered", Component.translatable("family.neroruins." + hub.family()))));
             }

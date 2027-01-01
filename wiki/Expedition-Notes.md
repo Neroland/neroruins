@@ -30,6 +30,20 @@ Key I and data shards. See [Sealed Sites](Sealed-Sites.md).
 With **NeroTrophies** installed you can also earn three trophies: Site Breaker (your first site), Deep Diver (tier 3)
 and Warden of Wardens (tier 5).
 
+## Trophy Seasons
+
+On a server that runs **NeroTrophies'** Trophy Seasons, a season can draw these challenges:
+
+| Challenge | What counts |
+| --- | --- |
+| Clear sealed sites | you are inside when the Warden falls |
+| Claim vaults in ruins | you take what is in a puzzle vault |
+| Solve puzzles in ruins | you open a lock in a ruin or a sealed site |
+| Discover ruins | you enter a ruin that is not in your Expedition Record yet |
+
+The season also keeps the fastest sealed site, and the fastest of tier 3 or higher. The time runs from the moment the site
+opens. Galleries and the demo world do not count.
+
 ## Personal milestones
 
 Player-scope record gates in `data/neroruins/neroland_gates/`. They record that a player did something;

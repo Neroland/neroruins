@@ -1,0 +1,13 @@
+{
+  "icon": "neroruins:vault_cache",
+  "requires_mods": [
+    "neroruins"
+  ],
+  "deed": "neroruins:vault_claimed",
+  "steps": [
+    2,
+    6,
+    15
+  ],
+  "daily": 3
+}

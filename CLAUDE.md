@@ -33,7 +33,9 @@
   Record; record gates `neroruins:trail/<world>` + `trail/complete`; Atmosphere Core and Precursor relics reach Nerospace
   only through `compat/nerospace/NerospaceBridge` (compileOnly on Nerospace's public `api` package, `isModLoaded` guard,
   never reflection). Host-world palettes: `worldgen/palette/` + `data/<ns>/neroruins/host_palettes/`.
-- Version: **0.17.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.39.2. 0.16.0 adds sealed
+- Version: **0.18.0** (`mod_version` in `gradle.properties` is the source of truth). Core pin 1.42.0. 0.18.0 reports deeds
+  to Core (`progression/RuinDeeds`, every time, never from a gallery or exhibit; an id is never renamed) and ships season
+  challenges for NeroTrophies as data (`data/neroruins/neroland_seasons/`, `SeasonDataTest`). 0.16.0 adds sealed
   sites (see "Sealed-site invariants"). 0.15.0 added
   `demo/NeroRuinsDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; it places ruin templates
   through `GalleryCommands.pieceSettings`, so a changed `puzzle_glyph`, `puzzle_conduit`, `lattice_temple_spire_0` or

@@ -8,7 +8,7 @@ The Minecraft 1.20 series is supported on Fabric from 1.20 through 1.20.6, Forge
 through 1.20.4 and on 1.20.6, and NeoForge on 1.20.2 through 1.20.6. Later builds cover 1.21.1, 1.21.3, 1.21.4,
 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4 and 26.4.1 on all three loaders.
 
-> **Version 0.17.0, beta.** New in this version: new, slightly brighter shading on block textures. New since
+> **Version 0.18.0, beta.** New in this version: ruins count towards NeroTrophies' Trophy Seasons. New since
 > 0.16.0: [Sealed Sites](Sealed-Sites.md), expeditions you can run again and again.
 > If anything breaks, please [report it](https://github.com/Neroland/neroruins/issues).
 
@@ -18,7 +18,7 @@ The Minecraft 1.20.3 and 1.20.5 builds use NeoForge 20.3.8-beta and 20.5.21-beta
 
 - **Minecraft** 1.20 releases listed above, plus 1.21.1–1.21.11, 26.1.2, 26.2,
   26.3, 26.4 or 26.4.1 on NeoForge, Forge or Fabric.
-- **Neroland Core 1.39.2 or later** (below 2.0), on the same loader and
+- **Neroland Core 1.42.0 or later** (below 2.0), on the same loader and
   Minecraft release.
 - **Nerospace** (optional, but needed for most ruins): every Nerospace world has a headline ruin, and the
   Halcyon Ark generates in its station dimension; see [Ruins by world](Worlds.md). Without Nerospace only

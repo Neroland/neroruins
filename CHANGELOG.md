@@ -7,8 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2027-01-01
+
+### Added
+
+- Sealed sites, vaults, puzzles and newly found ruins count towards NeroTrophies' Trophy Seasons: four season challenges
+  and two fastest times (any sealed site, and one of tier 3 or higher).
+
+### Changed
+
+- Requires Neroland Core 1.42.0.
+
 ### Fixed
 
+- Errors that only follow from another mod's failed start are no longer sent as crash reports.
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
 
 ## [0.17.0] - 2026-12-28

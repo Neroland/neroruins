@@ -1,0 +1,13 @@
+{
+  "icon": "neroruins:glyph_lock",
+  "requires_mods": [
+    "neroruins"
+  ],
+  "deed": "neroruins:puzzle_solved",
+  "steps": [
+    3,
+    10,
+    25
+  ],
+  "daily": 5
+}
